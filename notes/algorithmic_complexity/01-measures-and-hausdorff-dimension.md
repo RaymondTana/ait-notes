@@ -43,7 +43,7 @@ $$
 \end{aligned}
 $$
 
-This outer measure is also sometimes denoted $\mathcal{H}^\rho_\infty$. While this method also produces an outer measure from a premeasure $\rho$ which agrees on null sets with $\mathcal{H}^\rho$, Rogers points out that only the results of Method II can be guaranteed to be additive on sets which are separated by positive distance {cite:p}`Rog70`. We proceed with Method II as our preferred way to produce outer measures from premeasures.
+This outer measure is also sometimes denoted $\mathcal{H}^\rho_\infty$. Rogers points out that only the results of Method II can be guaranteed to be additive on sets which are separated by positive distance {cite:p}`Rog70`. We proceed with Method II as our preferred way to produce outer measures from premeasures when discussing Hausdorff dimension. (But, Method I outer measures will be useful when discussing packing dimension below.)
 
 Cantor space: $2^\omega$, is a metric space when imbued with the standard metric,
 
@@ -210,7 +210,9 @@ $$
 
 Equality here holds exactly when deleting a $\mu$-null set $N$ from $X$ never lowers its Hausdorff dimension. Let's call a set $X$ **Hausdorff measure-regular** if there exists a metric outer measure $\mu$ on $\Omega$ with $0 < \mu(X) < \infty$ and $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim_{\operatorname{H}}(X)$.
 
-The following proposition gives two sufficient conditions for this:
+Replacing $\dim_{\operatorname{H}}$ with $\dim_{\operatorname{P}}$ throughout defines the **lower** and **upper packing dimensions** $\underline{\dim}_{\operatorname{P}}(\mu)$ and $\overline{\dim}_{\operatorname{P}}(\mu)$. Likewise, $X$ is **packing measure-regular** if some metric outer measure $\mu$ on $\Omega$ with $0 < \mu(X) < \infty$ has $\overline{\dim}_{\operatorname{P}}(\mu \llcorner X) = \dim_{\operatorname{P}}(X)$.
+
+The following proposition gives two sufficient conditions for measure-regularity:
 
 :::{prf:proposition} Implicit in the proof of Theorem 13 of {cite:t}`Stu21`
 :label: proposition:full_upper_dimension
@@ -230,9 +232,11 @@ We already have that $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) \leq s
 
 {cite:t}`Stu21` assumes these two conditions, for a metric outer measure $\mu$ with $0 < \mu(X) < \infty$, in his sufficient condition for the existence of optimal Hausdorff oracles.
 
-Note that while the first condition actually proves equality for lower Hausdorff dimension as well, the second condition does not control the lower dimension. To be concrete, suppose $s > 0$, that $\mathcal{H}^s(X) > 0$, and $x \in X$. Then $\mu := \mathcal{H}^s + \delta_x$ (where $\delta_x$ is the point mass at $x$) satisfies the second condition while $\underline{\dim}_{\operatorname{H}}(\mu \llcorner X) = 0$.
+The same statement and proof hold for $\mathcal{P}^s$ and $\dim_{\operatorname{P}}$, yielding packing measure-regularity: the proof uses only monotonicity and subadditivity, and that a set which is not $\mathcal{P}^t$-null has packing dimension at least $t$.
 
-Moreover, Hausdorff gauge-regularity implies Hausdorff measure-regularity.
+Note that while the first condition in Proposition [%s](#proposition:full_upper_dimension) additionally proves equality for lower Hausdorff dimension, the second condition does not control the lower dimension. To be concrete, suppose $s > 0$, that $\mathcal{H}^s(X) > 0$, and $x \in X$. Then $\mu := \mathcal{H}^s + \delta_x$ (where $\delta_x$ is the point mass at $x$) satisfies the second condition while $\underline{\dim}_{\operatorname{H}}(\mu \llcorner X) = 0$.
+
+Moreover, gauge-regularity implies measure-regularity.
 
 :::{prf:proposition}
 :label: proposition:gauge_regular_implies_regular
@@ -256,3 +260,5 @@ With this and the fact that $h(0) = 0$, it must be that any set $E$ of bounded d
 
 We've satisfied the first condition in Proposition [%s](#proposition:full_upper_dimension), so $\overline{\dim}_{\operatorname{H}}(\mathcal{H}^h \llcorner X) = \dim_{\operatorname{H}}(X)$. This implies that $X$ is Hausdorff measure-regular.
 :::
+
+The packing analogue works out similarly.
