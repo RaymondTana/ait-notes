@@ -252,15 +252,23 @@ The path towards proving Theorem [%s](#theorem:optimal_oracles_sufficient) for a
 
 :::{prf:proposition}
 :label: proposition:analytic_measure_regular
-Every nonempty analytic $X \subseteq \mathbb{R}^m$ is both Hausdorff measure-regular and packing measure-regular.
+Every nonempty analytic set $X \subseteq \mathbb{R}^m$ is both Hausdorff measure-regular and packing measure-regular.
 :::
 
 :::{prf:proof}
-Suppose $s := \dim_{\operatorname{H}} X > 0$, and take $t_k \uparrow s$. Then $\mathcal{H}^{t_k}(X) = \infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) gives compact sets $K_k \subseteq X$ with $0 < \mathcal{H}^{t_k}(K_k) < \infty$. Then
+Take $s_n \uparrow \dim_{\operatorname{H}} X > 0$. Then $\mathcal{H}^{s_n}(X) = +\infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) gives compact sets $K_n \subseteq X$ with $0 < \mathcal{H}^{s_n}(K_n) < +\infty$. Then
 $$
-\mu := \sum_{k \geq 1} 2^{-k} \frac{\mathcal{H}^{t_k} \llcorner K_k}{\mathcal{H}^{t_k}(K_k)}
+\mu := \sum_n 2^{-n - 1} \frac{\mathcal{H}^{s_n} \llcorner K_n}{\mathcal{H}^{s_n}(K_n)}
 $$
-is a metric outer measure with $\mu(X) = 1$. If $N \subseteq X$ is $\mu$-null, then each $\mathcal{H}^{t_k}(K_k \cap N) = 0$, so subadditivity gives $\mathcal{H}^{t_k}(K_k \setminus N) \geq \mathcal{H}^{t_k}(K_k) > 0$. Hence $\dim_{\operatorname{H}}(X \setminus N) \geq t_k$ for every $k$. For packing, repeat with $t_k \uparrow \dim_{\operatorname{P}} X$ and $\mathcal{P}^{t_k}$. If the dimension is $0$, a point mass at a point of $X$ works.
+is a metric outer measure with $\mu(X) = 1$. 
+
+If $E \subseteq X$ is $\mu$-null, then each $\mathcal{H}^{s_n}(K_n \cap E) = 0$, so subadditivity gives 
+$$
+\mathcal{H}^{s_n}(K_n \setminus E) = \mathcal{H}^{s_n}(K_n) > 0.
+$$
+Hence $\dim_{\operatorname{H}}(X \setminus E) \geq s_n$ for every $n$.
+
+Analogous steps work for the packing case.
 :::
 
 A quick consequence of Theorem [%s](#theorem:optimal_oracles_sufficient) and Proposition [%s](#proposition:full_upper_dimension) recovers Stull's Theorem 13: 
