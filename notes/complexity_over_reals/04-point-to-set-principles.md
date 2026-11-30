@@ -23,7 +23,7 @@ $$
 
 Notably, this implies that for each subset $X$, there exists an {term}`oracle` $B \in 2^{\leq \omega}$ which is powerful enough to simulate Hausdorff dimension by ML-$B$-$s$-tests. Any such oracle is called a **Hausdorff oracle** for $X$. 
 
-An analogous formula holds for classical {term}`packing dimension`, wapping weak effective dimension $\dim$ for {term}`strong dimension` $\operatorname{Dim}$:
+An analogous formula holds for classical {term}`packing dimension`, swapping weak effective dimension $\dim$ for {term}`strong dimension` $\operatorname{Dim}$:
 
 :::{prf:theorem} Strong Point-to-Set Principle; Theorem 2 of {cite:t}`LL18`
 :label: theorem:PTS_for_Packing_dimension

@@ -51,7 +51,7 @@ $$
 
 :::{prf:proposition} Propositions 4 and 27 of {cite:t}`Stu21`
 :label: proposition:full_dimensional_preservation
-Let $A$ be an oracle and $\dim_{\operatorname{H}}(X) > 0$. Then $A$ is an optimal Hausdorff oracle for $X$ if and only if $A$ is a Hausdorff oracle for $X$ and $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X)$ for every oracle $B$ and every $\varepsilon > 0$.
+Let $A$ be an oracle and $\dim_{\operatorname{H}}(X) > 0$. Then $A$ is an optimal Hausdorff oracle for $X$ if and only if $A$ is a Hausdorff oracle for $X$ and $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every oracle $B$ and every $\varepsilon > 0$.
 
 An analogous statement holds for optimal packing oracles, replacing all occurrences of $\dim_{\operatorname{H}}$ with $\dim_{\operatorname{P}}$.
 :::
@@ -177,7 +177,7 @@ for all large $r$, so $x \in N_X(A, B, \varepsilon)$.
 The exceptional set $E$ is $\nu$-null, so $\mu(X \setminus N_X(A, B, \varepsilon)) \leq \mu(X \cap E) = \nu(E) = 0$.
 :::
 
-:::{prf:theorem} Theorem 13, Lemmas 15, 17, 32, and Corollary 14 of {cite:t}`Stu21`
+:::{prf:theorem} Cf. Theorem 13, Lemmas 15, 17, 32, and Corollary 14 of {cite:t}`Stu21`
 :label: theorem:optimal_oracles_sufficient
 Over Euclidean space:
 1. Every {term}`weakly regular` set has optimal Hausdorff oracles.
@@ -221,7 +221,7 @@ $$
 \dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X).
 $$
 
-As $B$ and $\varepsilon$ were arbitrary, Proposition [%s](#proposition:full_dimensional_preservation) shows that $A$ is an optimal Hausdorff oracle for $X$.
+As $B$ and $\varepsilon$ were arbitrary, Proposition [%s](#proposition:full_dimensional_preservation) implies $A$ is an optimal Hausdorff oracle for $X$.
 
 3. **Hausdorff gauge-regular sets**
 
@@ -315,7 +315,7 @@ An analogous statement holds for packing oracles under $\dim_{\operatorname{P}}$
 :::{prf:proof}
 It is easy to see that additional oracle power on the Hausdorff oracle $A_0$ makes $A \oplus A_0$ a Hausdorff oracle for $X$, too.
 
-Given $B$ and $\varepsilon > 0$, apply the fitness of $A$ to the oracle $A_0 \oplus B$ with tolerance $\varepsilon / 2$. This gives $x \in X$ with $\dim^{A, A_0, B}(x) \geq \dim_{\operatorname{H}} X - \varepsilon / 2$ and, for all but finitely many $r$:
+Given $B$ and $\varepsilon > 0$, apply the fitness of $A$ to the additional oracle $A_0 \oplus B$ up to $\varepsilon / 2$. This gives $x \in X$ with $\dim^{A, A_0, B}(x) \geq \dim_{\operatorname{H}} X - \varepsilon / 2$ and, for all but finitely many $r$:
 
 $$
 \begin{aligned}
