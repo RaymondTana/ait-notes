@@ -61,7 +61,7 @@ Hitchcock further showed that this correspondence broke down immediately beyond 
 
 ## PTS and Local Dimensions of Measures
 
-Recall the Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere) from Section [%s](#section:Lifting_Prefix_Complexity_to_Reals), which established the asymptotic agreement between the life of prefix complexity to $\mathbb{R}^m$ and the quantity $-\log \nu(Q_r(x))$ for any finite Borel measure over $\mathbb{R}^m$. Dividing these results by the precision level suggests a local dimension notion over the dyadic cubes analogous to the form defined over Cantor space in Definition [%s](#definition:local_dimension). 
+Recall the Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere) from Section [%s](#section:Lifting_Prefix_Complexity_to_Reals), which established the asymptotic agreement between the lift of prefix complexity to $\mathbb{R}^m$ and the quantity $-\log \nu(Q_r(x))$ for any finite Borel measure over $\mathbb{R}^m$. Dividing these results by the precision level suggests a local dimension notion over the dyadic cubes analogous to the form defined over Cantor space in Definition [%s](#definition:local_dimension). 
 
 :::{prf:definition}
 :label: definition:dyadic_local_dimension
@@ -154,12 +154,12 @@ One might view the Hausdorff dimension result above as a Euclidean, ball-based c
 Here, we reproduce the proof of Miyabe's Hausdorff dimension formula.
 
 :::{prf:proof}
-Fix $\varphi$ and let $s := \sup_{x \in X} L^\varphi_r(x) / r$. Let's prove $\dim_{\operatorname{H}} X \leq s$. Consider any $s' > s$. Each $x \in X$ has infinitely many $r \in \omega$ with a name $\pi$ such that $x \in \varphi(\pi)$ of $\operatorname{diam} \varphi(\pi) \leq 2^{-r}$ and $\operatorname{len}(\pi) < s' \cdot r$. Thus,
+Fix $\varphi$ and let $s := \sup_{x \in X} \liminf_r L^\varphi_r(x) / r$. Let's prove $\dim_{\operatorname{H}} X \leq s$. Consider any $s' > s$. Each $x \in X$ has infinitely many $r \in \omega$ with a name $\pi$ such that $x \in \varphi(\pi)$ of $\operatorname{diam} \varphi(\pi) \leq 2^{-r}$ and $\operatorname{len}(\pi) < s' \cdot r$. Thus,
 $$
 \operatorname{diam}(\varphi(\pi))^{s'} < 2^{-\operatorname{len}(\pi)}.
 $$ 
 
-It must be that for every $N$, the balls $\varphi(\pi)$ with $\operatorname{len}(\pi) \geq N$ and $\operatorname{diam}(\varphi(\pi))^{s'} < 2^{-\operatorname{len}(\pi)}$ cover $X$, each with diameter less than $2^{-N/s'}$, and
+As the length of these witnessing names must tend to infinity, it follows that for every $N$, the balls $\varphi(\pi)$ with $\operatorname{len}(\pi) \geq N$ and $\operatorname{diam}(\varphi(\pi))^{s'} < 2^{-\operatorname{len}(\pi)}$ cover $X$, each with diameter less than $2^{-N/s'}$. They exhibit
 
 $$
 \begin{aligned}

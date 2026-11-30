@@ -351,5 +351,9 @@ $$
 N_X(A, B, \varepsilon) = \underbrace{N_Y(A, B, \varepsilon)}_{ = N_{X}(A, B, \varepsilon) \cap Y} \sqcup (\underbrace{N_X(A, B, \varepsilon) \setminus Y}_{\subseteq X \setminus Y}).
 $$
 
-The second term has dimension at most $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$. And countable stability implies $\dim_{\operatorname{H}}(N_Y(A, B, \varepsilon)) = \dim_{\operatorname{H}} Y$. So, by Proposition [%s](#proposition:witness_condition_is_free), $A$ is Hausdorff-fit for $Y$, too.
+The second term has dimension at most $\dim_{\operatorname{H}}(X \setminus Y) < \dim_{\operatorname{H}} X$. Using Proposition [%s](#proposition:witness_condition_is_free) on $X$, countable stability forces
+$$
+\dim_{\operatorname{H}}(N_Y(A, B, \varepsilon)) = \dim_{\operatorname{H}} X = \dim_{\operatorname{H}} Y.
+$$
+Now applying Proposition [%s](#proposition:witness_condition_is_free) to $Y$, we see that $A$ is Hausdorff-fit for $Y$, too.
 :::
