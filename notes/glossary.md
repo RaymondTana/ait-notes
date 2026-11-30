@@ -106,6 +106,9 @@ Cylinder set
 Dimension function
 : A non-negative, non-decreasing, right-continuous function $h$ on $[0, \infty)$ with $h(t) = 0$ exactly when $t = 0$. Also called a gauge. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
+Dimensions of a measure
+: The lower (respectively, upper) Hausdorff dimension of an outer measure $\mu$ is the infimum of the Hausdorff dimensions of the sets that are not $\mu$-null (respectively, of the $\mu$-conull sets). Its lower and upper packing dimensions are defined likewise with $\dim_{\operatorname{P}}$. See Definition [%s](#definition:Hausdorff_dimension_of_a_measure).
+
 Direct weight
 : The total premeasure $\operatorname{DW}_\rho(\mathcal{V})$ of the cylinders of a collection of strings. See Definition [%s](#definition:weights).
 
@@ -136,8 +139,11 @@ Entropy notion
 Epicurus’ Principle of Multiple Explanations
 : A principle of induction: every hypothesis consistent with all observations ought to keep some nonzero likelihood. See Section [%s](#reasoning:principles).
 
-Exact gauge
+Exact Hausdorff gauge
 : A dimension function $h$ with $0 < \mathcal{H}^h(X) < \infty$ for a given set $X$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+
+Exact packing gauge
+: A dimension function $h$ with $0 < \mathcal{P}^h(X) < \infty$ for a given set $X$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
 Expansive map
 : A map $f$ on Cantor space is $\alpha$-expansive if, for all but finitely many $r$, the first $r$ bits of an input determine at least $\alpha \cdot r$ bits of its output. See Section [%s](#section:Effective_Dimension_under_Uniformly_Continuous_Maps).
@@ -155,16 +161,16 @@ Gauge
 : Another name for a dimension function. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
 Hausdorff dimension
-: The infimum of $s \geq 0$ for which a set is null with repect to the $s$-dimensional outer Hausdorff measure. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+: The infimum of $s \geq 0$ for which a set is null with respect to the $s$-dimensional Hausdorff outer measure $\mathcal{H}^s$. See Definition [%s](#definition:Hausdorff_dimension).
 
 Hausdorff distance
 : The infimum of $\varepsilon > 0$ for which two sets are $\varepsilon$-close: every point of each lies within $\varepsilon$ of the other. See Section [%s](#section:Computability_Theory).
 
 Hausdorff gauge-regular
-: A set with an exact gauge $h$ such that $\liminf_{t \to 0^+} \log h(t) / \log t$ matches the Hausdorff dimension of the set. In particular, every $s$-set is Hausdorff gauge-regular. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+: A set with an exact Hausdorff gauge $h$ such that $\liminf_{t \to 0^+} \log h(t) / \log t$ matches the Hausdorff dimension of the set. In particular, every $s$-set is Hausdorff gauge-regular. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
 Hausdorff measure-regular
-: A set $X$ for which some metric outer measure $\mu$ with $0 < \mu(X) < \infty$ has $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim_{\operatorname{H}}(X)$; that is, deleting a $\mu$-null set from $X$ never lowers its Hausdorff dimension. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+: A set $X$ for which some metric outer measure $\mu$ with $0 < \mu(X) < \infty$ has $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim_{\operatorname{H}}(X)$; that is, deleting a $\mu$-null set from $X$ never lowers its Hausdorff dimension. See Definition [%s](#definition:measure_regular).
 
 Hausdorff oracle
 : An oracle that attains the minimum in the Point-to-Set Principle for a set's Hausdorff dimension. See Section [%s](#section:PTS).
@@ -241,6 +247,9 @@ Marstrand-Mattila Projection Theorem
 Martin-Löf test
 : A uniformly-c.e. sequence $(U_n)_n$ of sets of strings, each of which having direct weight at most $2^{-n}$; strong and vehement versions bound the prefix or vehement weight instead. See Definition [%s](#definition:tests).
 
+Method I outer measure
+: Rogers's outer measure $\mathcal{H}^\rho_{\operatorname{I}}$ induced by a premeasure $\rho$, using covers with no bound on the diameters of their elements. Packing outer measures arise this way. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+
 Method II outer measure
 : Rogers's outer measure $\mathcal{H}^\rho$ induced by a premeasure $\rho$, using covers of diameter at most $\delta$ (the $\delta$-contents $\mathcal{H}^\rho_\delta$) and letting $\delta \to 0$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
@@ -293,10 +302,19 @@ Oracle machine
 : A Turing machine that may also query, finitely often, the bits of an oracle during its computation; also called an oracle Turing machine or Turing functional. See Section [%s](#section:Computability_Theory).
 
 Packing dimension
-: The least value, over countable covers of a set by bounded sets, of the supremum of their upper box-counting dimensions. See Definition [%s](#definition:packing_dimension).
+: The infimum of $s \geq 0$ for which a set is null with respect to the $s$-dimensional packing outer measure $\mathcal{P}^s$. Equivalently, the infimum, over countable covers of the set by nonempty totally bounded sets, of the supremum of their upper box-counting dimensions. See Definition [%s](#definition:packing_dimension) and Theorem [%s](#theorem:packing_dimension_box_characterization).
+
+Packing gauge-regular
+: A set with an exact packing gauge $h$ such that $\liminf_{t \to 0^+} \log h(t) / \log t$ matches the packing dimension of the set. In particular, every set $X$ with $0 < \mathcal{P}^s(X) < \infty$ is packing gauge-regular. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+
+Packing measure-regular
+: A set $X$ for which some metric outer measure $\mu$ with $0 < \mu(X) < \infty$ has $\overline{\dim}_{\operatorname{P}}(\mu \llcorner X) = \dim_{\operatorname{P}}(X)$; that is, deleting a $\mu$-null set from $X$ never lowers its packing dimension. See Definition [%s](#definition:measure_regular).
 
 Packing oracle
 : An oracle that attains the minimum in the Point-to-Set Principle for packing dimension. See Section [%s](#section:PTS).
+
+Packing outer measure
+: The Method I outer measure $\mathcal{P}^h$ induced by the premeasure $\mathcal{P}^h_0$, which records the most expensive fine packings of a set by disjoint closed balls centered in it. See Definition [%s](#definition:packing_measure).
 
 Partial bi-computable
 : Both partial computable and partial co-computable. Abbreviated p.b.c. See Section [%s](#section:Prefix_Comlexity).
@@ -358,8 +376,11 @@ Reasoning
 Relativization
 : Generalizing notions or results from Turing machines to oracle machines with an arbitrary oracle. See Section [%s](#section:Computability_Theory).
 
+Restriction
+: The outer measure $\mu \llcorner X : E \mapsto \mu(E \cap X)$ obtained by restricting an outer measure $\mu$ to a set $X$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+
 s-set
-: A set for which the dimension function $h_s : t \mapsto t^s$ is an exact gauge; that is, a set $X$ with $0 < \mathcal{H}^s(X) < \infty$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+: A set for which the dimension function $h_s : t \mapsto t^s$ is an exact Hausdorff gauge; that is, a set $X$ with $0 < \mathcal{H}^s(X) < \infty$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
 Selection
 : Any procedure for selecting or preferring a hypothesis. See Section [%s](#reasoning:primitives).
@@ -418,9 +439,12 @@ Universal prior distribution
 Universal Turing machine
 : A Turing machine computing a universal partial computable function which simulates every other machine. See Section [%s](#section:Computability_Theory).
 
+Upper box-counting dimension
+: The exponential growth rate $\limsup_{\delta \to 0^+} \log N(X, \delta) / (-\log \delta)$ of the number $N(X, \delta)$ of open $\delta$-balls needed to cover a totally bounded set $X$. See Definition [%s](#definition:upper_box_counting_dimension).
+
 Vehement weight
 : The infimum of the direct weights of all collections of strings covering the open set generated by a set. See Definition [%s](#definition:weights).
 
 Weakly regular
-: A set whose Hausdorff and packing dimensions are equal. See Definition [%s](#definition:packing_dimension).
+: A set whose Hausdorff and packing dimensions are equal. See Section [%s](#section:Measures_and_Hausdorff_Dimension), just after Theorem [%s](#theorem:packing_dimension_box_characterization).
 :::

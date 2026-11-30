@@ -90,7 +90,7 @@ A countable collection $(X_i)_{i \in \omega}$ of sets **strongly covers** anothe
 
 Note that in Definition [%s](#definition:test_coverings), we consider $X$ to be covered by a Solovay-type test if that test strongly covers $X$ in the sense of Definition [%s](#definition:strongly_covers).
 
-We will also use the covering number $N(X, \delta)$ from Definition [%s](#definition:delta_ball_covering_number): the least number of $\delta$-balls covering a bounded set $X \subseteq \mathbb{R}^m$.
+We will also use the covering number $N(X, \delta)$ from Definition [%s](#definition:delta_ball_covering_number): the least number of open $\delta$-balls covering a bounded set $X \subseteq \mathbb{R}^m$.
 
 :::{prf:definition}
 :label: definition:C_delta_s_set

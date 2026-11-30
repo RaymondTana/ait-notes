@@ -95,4 +95,4 @@ The definability hierarchies of descriptive set theory are useful for studying G
 Every analytic set has a $\boldsymbol{\Sigma}^0_2$-definable (i.e., $F_\sigma$) subset with the same Hausdorff dimension.
 :::
 
-Similar holds for packing dimension.
+Similar holds for packing dimension {cite:p}`JP95`.

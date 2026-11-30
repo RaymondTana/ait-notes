@@ -58,7 +58,7 @@ $$
 
 ### Effectivizing Hausdorff Dimension itself
 
-One might also attempt to effectivize the definition of classical Hausdorff dimension directly. Suppose $\mathcal{U}$ is a Martin-Löf-$s$-test covering $X \subseteq 2^\omega$. Then, $\mathcal{U}$ acts as an effective witness to $X$ being $s$-null. In analogy with the definition of Hausdorff dimension in ([%s](#equation:definition_of_Hausdorff_dimension)), define the **effective Hausdorff dimension** of $X \in 2^\omega$ to be:
+One might also attempt to effectivize the definition of classical Hausdorff dimension directly. Suppose $\mathcal{U}$ is a Martin-Löf-$s$-test covering $X \subseteq 2^\omega$. Then, $\mathcal{U}$ acts as an effective witness to $X$ being $s$-null. In analogy with the definition of Hausdorff dimension in ([%s](#definition:Hausdorff_dimension)), define the **effective Hausdorff dimension** of $X \in 2^\omega$ to be:
 
 $$
 \begin{aligned}

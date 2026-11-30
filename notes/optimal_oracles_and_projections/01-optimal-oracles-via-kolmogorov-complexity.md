@@ -225,7 +225,7 @@ As $B$ and $\varepsilon$ were arbitrary, Proposition [%s](#proposition:full_dime
 
 3. **Hausdorff gauge-regular sets**
 
-Every Hausdorff gauge-regular set is Hausdorff measure-regular. If $h$ is the exact gauge witnessing gauge-regularity, then its associated Method II metric outer measure $\mathcal{H}^h$ witnesses measure-regularity.
+Every Hausdorff gauge-regular set is Hausdorff measure-regular. If $h$ is the exact Hausdorff gauge witnessing gauge-regularity, then its associated Method II metric outer measure $\mathcal{H}^h$ witnesses measure-regularity.
 
 4. **$s$-sets**
 
@@ -233,7 +233,7 @@ Every $s$-set is Hausdorff gauge-regular, as witnessed by the gauge $h_s$.
 
 5. **Compact sets**
 
-Define $s_n := \dim_{\operatorname{H}}(X) - \frac{1}{n}$ for $n \gg 1$. Since $s_n < \dim_{\operatorname{H}}(X)$, $X$ is not $s_n$-null, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) yields a sequence of $s_n$-sets $X_n \subset X$. By above, each $X_n$ has optimal Hausdorff oracles. So, by the third part of Theorem [%s](#theorem:optimal_oracles_closure), so does $\bigcup_n X_n \subseteq X$. But this set is of full dimension:
+Define $s_n := \dim_{\operatorname{H}}(X) - \frac{1}{n}$ for $n \gg 1$. Since $s_n < \dim_{\operatorname{H}}(X)$, we know $\mathcal{H}^{s_n}(X) = +\infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) yields a sequence of $s_n$-sets $X_n \subset X$. By above, each $X_n$ has optimal Hausdorff oracles. So, by the third part of Theorem [%s](#theorem:optimal_oracles_closure), so does $\bigcup_n X_n \subseteq X$. But this set is of full dimension:
 $$
 \dim_{\operatorname{H}} \left(\bigcup_n X_n \right)  = \sup_n \dim_{\operatorname{H}} X_n = \sup_n s_n = \dim_{\operatorname{H}}(X).
 $$
@@ -246,6 +246,21 @@ In $\mathbb{R}^m$, one may write any $\boldsymbol{\Sigma}^0_2$ set (i.e., $F_\si
 7. **Analytic sets**
 
 By Theorem [%s](#theorem:Sigma_0_2_subsets_dimension), $X$ has a $\boldsymbol{\Sigma}^0_2$ subset of the same Hausdorff dimension. By above, this subset has optimal Hausdorff oracles. So, by the second part of Theorem [%s](#theorem:optimal_oracles_closure), $X$ does too.
+:::
+
+The path towards proving Theorem [%s](#theorem:optimal_oracles_sufficient) for analytic sets (item 7) can be made dramatically shorter by observing the following:
+
+:::{prf:proposition}
+:label: proposition:analytic_measure_regular
+Every nonempty analytic $X \subseteq \mathbb{R}^m$ is both Hausdorff measure-regular and packing measure-regular.
+:::
+
+:::{prf:proof}
+Suppose $s := \dim_{\operatorname{H}} X > 0$, and take $t_k \uparrow s$. Then $\mathcal{H}^{t_k}(X) = \infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) gives compact sets $K_k \subseteq X$ with $0 < \mathcal{H}^{t_k}(K_k) < \infty$. Then
+$$
+\mu := \sum_{k \geq 1} 2^{-k} \frac{\mathcal{H}^{t_k} \llcorner K_k}{\mathcal{H}^{t_k}(K_k)}
+$$
+is a metric outer measure with $\mu(X) = 1$. If $N \subseteq X$ is $\mu$-null, then each $\mathcal{H}^{t_k}(K_k \cap N) = 0$, so subadditivity gives $\mathcal{H}^{t_k}(K_k \setminus N) \geq \mathcal{H}^{t_k}(K_k) > 0$. Hence $\dim_{\operatorname{H}}(X \setminus N) \geq t_k$ for every $k$. For packing, repeat with $t_k \uparrow \dim_{\operatorname{P}} X$ and $\mathcal{P}^{t_k}$. If the dimension is $0$, a point mass at a point of $X$ works.
 :::
 
 A quick consequence of Theorem [%s](#theorem:optimal_oracles_sufficient) and Proposition [%s](#proposition:full_upper_dimension) recovers Stull's Theorem 13: 
