@@ -59,6 +59,63 @@ $$
 
 Hitchcock further showed that this correspondence broke down immediately beyond this level of the {term}`lightface Borel hierarchy`.
 
+## PTS and Local Dimensions of Measures
+
+Recall the Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere) from Section [%s](#section:Lifting_Prefix_Complexity_to_Reals), which established the asymptotic agreement between the life of prefix complexity to $\mathbb{R}^m$ and the quantity $-\log \nu(Q_r(x))$ for any finite Borel measure over $\mathbb{R}^m$. Dividing these results by the precision level suggests a local dimension notion over the dyadic cubes analogous to the form defined over Cantor space in Definition [%s](#definition:local_dimension). 
+
+:::{prf:definition}
+:label: definition:dyadic_local_dimension
+Let $\nu$ be a finite Borel measure on $\mathbb{R}^m$ and $x \in \mathbb{R}^m$. The **lower** and **upper dyadic local dimensions** of $\nu$ at $x$ are
+$$
+\begin{aligned}
+\underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) &:= \liminf_{r \to \infty} \frac{-\log \nu(Q_r(x))}{r}, \quad \text{and}\\
+\overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) &:= \limsup_{r \to \infty} \frac{-\log \nu(Q_r(x))}{r}.
+\end{aligned}
+$$
+:::
+
+The asymptotic agreements from Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere) thus relate these dyadic local dimensions back to the effective dimensions over $\mathbb{R}^m$.
+
+:::{prf:corollary}
+:label: corollary:effective_vs_dyadic_local_dimension
+Let $\nu$ be a finite Borel measure on $\mathbb{R}^m$.
+1. Suppose $A$ lower-semicomputes $Q \mapsto \nu(Q)$ on $\mathcal{Q}^m$. Then for every $x \in \mathbb{R}^m$: we have 
+$$
+\begin{aligned} 
+\dim^A(x) \leq \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \quad \text{and} \quad \operatorname{Dim}^A(x) \leq \overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x).
+\end{aligned}
+$$
+2. For all oracles $A$ and for $\nu$-almost every $x$, we have
+$$
+\dim^A(x) \geq \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \quad \text{and} \quad \operatorname{Dim}^A(x) \geq \overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x).
+$$
+:::
+
+One might read this result as saying: an oracle which knows $\nu$ computes $\nu$-almost every point exactly as well as $\nu$ predicts, and no oracle can do better on a $\nu$-positive set. Combined with the point-to-set principles, we deduce Billingsley's lemma.
+
+:::{prf:theorem} Billingsley's Lemma, dyadic form; cf. Lemma 1.4.1 of {cite:t}`BP17`
+:label: theorem:dyadic_Billingsley
+Let $\nu$ be a finite Borel measure on $\mathbb{R}^m$, $X \subseteq \mathbb{R}^m$, and $s \geq 0$.
+1. $(\forall x \in X) [\underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \leq s] \implies \dim_{\operatorname{H}} X  \leq s$.
+2. $\nu(X) > 0$ and $(\forall x \in X) [\underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \geq s] \implies \dim_{\operatorname{H}} X \geq s$.
+
+The same holds with $\overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}}$ and $\dim_{\operatorname{P}}$.
+:::
+
+
+:::{prf:proof}
+1. Since $\mathcal{Q}^m$ is countable, some oracle $A$ lower-semicomputes $Q \mapsto \nu(Q)$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), $\dim^A(x) \leq s$ on $X$, so applying Theorem [%s](#theorem:PTS_for_H_dimension):
+$$
+\dim_{\operatorname{H}} X \leq \sup_{x \in X} \dim^A(x) \leq s.
+$$
+
+2. Fix any oracle $A$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), the set of $x$ with $\dim^A(x) < \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x)$ is contained in a $\nu$-null set $E$. Since $\nu(X) > 0$, some $x \in X \setminus E$ has $\dim^A(x) \geq s$. As $A$ was arbitrary, Theorem [%s](#theorem:PTS_for_H_dimension) gives $\dim_{\operatorname{H}} X \geq s$.
+
+For packing, use $\operatorname{Dim}$ and Theorem [%s](#theorem:PTS_for_Packing_dimension).
+:::
+
+Billingsley's Lemma contributes to the "local-to-global" theme of the point-to-set principles: how $\nu$ behaves on dyadic cubes local to the points of a set implies a global property about that set.
+
 ## PTS by Coding on Balls
 
 K. Miyabe observed that the point-to-set principle factors into a purely classical coding theorem, followed by an encoding of countable data into an oracle {cite:p}`Miy26`.
@@ -97,19 +154,31 @@ One might view the Hausdorff dimension result above as a Euclidean, ball-based c
 Here, we reproduce the proof of Miyabe's Hausdorff dimension formula.
 
 :::{prf:proof}
-Fix $\varphi$ and let $\alpha = \sup_{x \in X} L^\varphi_r(x) / r$.
+Fix $\varphi$ and let $s := \sup_{x \in X} L^\varphi_r(x) / r$. Let's prove $\dim_{\operatorname{H}} X \leq s$. Consider any $s' > s$. Each $x \in X$ has infinitely many $r \in \omega$ with a name $\pi$ such that $x \in \varphi(\pi)$ of $\operatorname{diam} \varphi(\pi) \leq 2^{-r}$ and $\operatorname{len}(\pi) < s' \cdot r$. Thus,
+$$
+\operatorname{diam}(\varphi(\pi))^{s'} < 2^{-\operatorname{len}(\pi)}.
+$$ 
 
-*Lower bound*: To prove $\dim_{\operatorname{H}} X \leq \alpha$, consider any $t > \alpha$. Each $x \in X$ has infinitely many $r$ with a name $\pi$ such that $x \in \varphi(\pi)$, $\operatorname{diam} \varphi(\pi) \leq 2^{-r}$, and $\operatorname{len}(\pi) < tr$, so that $\operatorname{diam}(\varphi(\pi))^t < 2^{-\operatorname{len}(\pi)}$. A fixed name denotes a ball of fixed positive diameter, so it witnesses only finitely many $r$, and the lengths of the witnessing names tend to infinity. So for every $N$, the balls $\varphi(\pi)$ with $\operatorname{len}(\pi) \geq N$ and $\operatorname{diam}(\varphi(\pi))^t < 2^{-\operatorname{len}(\pi)}$ cover $X$, each with diameter less than $2^{-N/t}$, and
+It must be that for every $N$, the balls $\varphi(\pi)$ with $\operatorname{len}(\pi) \geq N$ and $\operatorname{diam}(\varphi(\pi))^{s'} < 2^{-\operatorname{len}(\pi)}$ cover $X$, each with diameter less than $2^{-N/s'}$, and
 
 $$
 \begin{aligned}
-\mathcal{H}^t_{2^{-N/t}}(X) \leq \sum_{\pi \in D,\ \operatorname{len}(\pi) \geq N} 2^{-\operatorname{len}(\pi)} \longrightarrow 0
+\mathcal{H}^{s'}_{2^{-N/s'}}(X) \leq \sum_{\pi \in D,\ \operatorname{len}(\pi) \geq N} 2^{-\operatorname{len}(\pi)} \longrightarrow 0
 \end{aligned}
 $$
 
-by the {term}`Kraft Inequality`. Hence $\mathcal{H}^t(X) = 0$.
+by the {term}`Kraft Inequality` [%s](#theorem:kraft_inequality). Hence $\mathcal{H}^{s'}(X) = 0$ and so $\dim_{\operatorname{H}} X \leq s$.
 
-*Attainable*: Let $s := \dim_{\operatorname{H}} X$ and $t_k := s + 1/k$. Since $\mathcal{H}^{t_k}(X) = 0$, cover $X$ by rational closed balls $\overline{B}$ with $\operatorname{diam} \overline{B} \leq 2^{-k}$ and $\sum (\operatorname{diam} \overline{B})^{t_k} \leq 2^{-k}$. Request a name of length $\ceil{t_k \log (1 / \operatorname{diam} \overline{B})}$ for each such ball. The requests have total Kraft weight at most $\sum_k 2^{-k} \leq 1$, so the countable Kraft inequality (Lemma 3.6 of {cite:t}`Miy26`) provides a prefix-free code $\varphi$ with these lengths. Given $x \in X$ and $k$, choose $\overline{B} \ni x$ from the $k$-th cover and let $r := \floor{\log(1 / \operatorname{diam} \overline{B})} \geq k$. Then $L^\varphi_r(x) / r < t_k + (t_k + 1)/k$, so $\liminf_r L^\varphi_r(x) / r \leq s$.
+Now let's show $\dim_{\operatorname{H}} X$ is attainable. Let $s_n := \dim_{\operatorname{H}} X + \frac{1}{n}$. Each $\mathcal{H}^{s_n}(X) = 0$, so there exists a cover $\mathsf{B}_n$ of $X$ by rational closed balls $\overline{B}$ with, say, $\operatorname{diam} \overline{B} \leq 2^{-n}$ and $\sum (\operatorname{diam} \overline{B})^{s_n} \leq 2^{-n}$. We might encode these covers into a prefix-free code $\varphi$ by requesting for each such $\overline{B}$ a name of length $\ceil{s_n \cdot \log (1 / \operatorname{diam} \overline{B})}$. These requests have total Kraft weight at most 
+$$
+\sum_n \sum_{\overline{B} \in \mathsf{B}_n} 2^{-\ceil{s_n \cdot \log (1 / \operatorname{diam} \overline{B})}} \leq \sum_n 2^{-n} \leq 1,
+$$
+so the countable Kraft inequality (Lemma 3.6 of {cite:t}`Miy26`) guarantees such a $\varphi$. 
+
+Given $x \in X$ and $n \in \omega$, choose $x \in \overline{B} \in \mathsf{B}_n$ and let $r := \floor{\log(1 / \operatorname{diam} \overline{B})} \geq n$. Then,
+$$
+\frac{L^\varphi_r(x)}{r} < s_n + \frac{s_n + 1}{n} \implies \liminf_r \frac{L^\varphi_r(x)}{r} \leq \dim_{\operatorname{H}} X.
+$$
 :::
 
 The effective version follows by rationalizing a minimizing code and storing it in an oracle.
@@ -117,7 +186,7 @@ The effective version follows by rationalizing a minimizing code and storing it 
 :::{prf:lemma} Lemmas 5.2 and 5.4 of {cite:t}`Miy26`
 :label: lemma:rationalize_and_encode_ball_codes
 1. For every prefix-free ball code $\varphi$, there is a rational prefix-free ball code $\varphi'$ with $L^{\varphi'}_r(x) \leq L^\varphi_{r+1}(x)$ for all $x$ and $r$.
-2. For every rational prefix-free ball code $\varphi$, there is an oracle $A$ with $L^{\mathbf{U}^A}_r(x) \leq L^\varphi_r(x) + O(1)$ for all $x$ and $r$.
+2. For every rational prefix-free ball code $\varphi$, there is an oracle $A$ with $L^{\mathbf{U}^A}_r(x) \leq^+ L^\varphi_r(x)$ for all $x$ and $r$.
 :::
 
 One can prove the first part by enlargening each ball of the original ball code to a rational closed ball of less than twice its diameter. For the second part: it suffices to encode both the domain and graph of the ball code.

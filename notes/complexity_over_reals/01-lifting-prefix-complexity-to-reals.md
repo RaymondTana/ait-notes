@@ -420,6 +420,7 @@ $$
 -\log \nu(Q_r(x)) = K^A_r(x) \pm o(r).
 \end{aligned}
 $$
+
 ---
 
 In summary, we have shown a number of results for lifts of Kolmogorov complexity to the reals:

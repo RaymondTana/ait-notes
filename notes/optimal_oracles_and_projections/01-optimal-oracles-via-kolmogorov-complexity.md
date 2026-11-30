@@ -140,7 +140,7 @@ The following are results of {cite:t}`Stu21` related to having optimal oracles. 
 :label: theorem:optimal_oracles_closure
 
 1. If $A$ is an optimal Hausdorff oracle for $X$, then so is $A \oplus B$ for every oracle $B$.
-2. If $Y \subseteq X$ has $\dim_{\operatorname{H}}(Y) = \dim_{\operatorname{H}}(X)$ and $Y$ has optimal Hausdorff oracles, then $X$ has optimal Hausdorff oracles.
+2. If $Y \subseteq X$ has $\dim_{\operatorname{H}} Y = \dim_{\operatorname{H}} X$ and $Y$ has optimal Hausdorff oracles, then $X$ has optimal Hausdorff oracles.
 3. If $X = \bigcup_{n \in \omega} X_n$ and each $X_n$ has optimal Hausdorff oracles, then $X$ has optimal Hausdorff oracles.
 
 Analogous statements hold for optimal packing oracles under $\dim_{\operatorname{P}}$.
@@ -307,7 +307,7 @@ A fit oracle need not be a Hausdorff oracle. For example, let $A$ be an optimal 
 The following hold for any oracle $A$.
 
 1. If $A$ is Hausdorff-fit for $X$ and $A_0$ is a Hausdorff oracle for $X$, then $A \oplus A_0$ is an optimal Hausdorff oracle for $X$. In particular, $X$ has optimal Hausdorff oracles if and only if some oracle is Hausdorff-fit for $X$.
-2. If $\dim_{\operatorname{H}}(X) > 0$, then $A$ is Hausdorff-fit for $X$ if and only if $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X)$ for every oracle $B$ and every $\varepsilon > 0$.
+2. If $\dim_{\operatorname{H}}(X) > 0$, then $A$ is Hausdorff-fit for $X$ if and only if $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every oracle $B$ and every $\varepsilon > 0$.
 
 An analogous statement holds for packing oracles under $\dim_{\operatorname{P}}$.
 :::
@@ -315,7 +315,7 @@ An analogous statement holds for packing oracles under $\dim_{\operatorname{P}}$
 :::{prf:proof}
 It is easy to see that additional oracle power on the Hausdorff oracle $A_0$ makes $A \oplus A_0$ a Hausdorff oracle for $X$, too.
 
-Given $B$ and $\varepsilon > 0$, apply the fitness of $A$ to the oracle $A_0 \oplus B$ with tolerance $\varepsilon / 2$. This gives $x \in X$ with $\dim^{A, A_0, B}(x) \geq \dim_{\operatorname{H}}(X) - \varepsilon / 2$ and, for all but finitely many $r$:
+Given $B$ and $\varepsilon > 0$, apply the fitness of $A$ to the oracle $A_0 \oplus B$ with tolerance $\varepsilon / 2$. This gives $x \in X$ with $\dim^{A, A_0, B}(x) \geq \dim_{\operatorname{H}} X - \varepsilon / 2$ and, for all but finitely many $r$:
 
 $$
 \begin{aligned}
@@ -334,3 +334,22 @@ $$
 \end{aligned}
 $$
 
+Hausdorff fitness clarifies another simple condition for determining whether a set has optimal oracles. Essentially, the portion of $X$ carrying its Hausdorff dimension is also what determines whether $X$ has optimal oracles.
+
+:::{prf:proposition}
+:label: proposition:optimal_oracles_remove_lower_dimensional
+Let $Y \subseteq X$ with $\dim_{\operatorname{H}}(X \setminus Y) < \dim_{\operatorname{H}} X$. Then $X$ has optimal Hausdorff oracles if and only if $Y$ does. 
+
+An analogous statement holds for having optimal packing oracles under $\dim_{\operatorname{P}}$.
+:::
+
+:::{prf:proof}
+($\impliedby$): By countable stability, it must be that $\dim_{\operatorname{H}} Y = \dim_{\operatorname{H}} X > 0$. Then the second part of Theorem [%s](#theorem:optimal_oracles_closure) applies.
+
+($\implies$): Let $A$ be Hausdorff-fit for $X$, and fix $B$ and $\varepsilon > 0$. Then 
+$$
+N_X(A, B, \varepsilon) = \underbrace{N_Y(A, B, \varepsilon)}_{ = N_{X}(A, B, \varepsilon) \cap Y} \sqcup (\underbrace{N_X(A, B, \varepsilon) \setminus Y}_{\subseteq X \setminus Y}).
+$$
+
+The second term has dimension at most $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$. And countable stability implies $\dim_{\operatorname{H}}(N_Y(A, B, \varepsilon)) = \dim_{\operatorname{H}} Y$. So, by Proposition [%s](#proposition:witness_condition_is_free), $A$ is Hausdorff-fit for $Y$, too.
+:::
