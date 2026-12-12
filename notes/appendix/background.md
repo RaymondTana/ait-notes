@@ -14,7 +14,7 @@ Let $0 < n < m$ and $X \subseteq \mathbb{R}^m$ be analytic. Then,
 
 $$
 \begin{aligned}
-\dim_{\operatorname{H}} \pi_V(X) = \min \seq{\dim_{\operatorname{H}} X, n} \qquad \text{for $\gamma_{m, n}$-almost all $V \in G(m, n)$}.
+\dim_{\operatorname{H}} \pi_V(X) \geq \min \seq{\dim_{\operatorname{H}} X, n} \qquad \text{for $\gamma_{m, n}$-almost all $V \in G(m, n)$}.
 \end{aligned}
 $$
 :::

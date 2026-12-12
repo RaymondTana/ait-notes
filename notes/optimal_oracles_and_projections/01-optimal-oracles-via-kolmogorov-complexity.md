@@ -150,23 +150,23 @@ Oracles can encode information about measures by, for instance, encoding countab
 
 :::{prf:lemma} Cf. Lemma 12 of {cite:t}`Stu21`
 :label: lemma:preservation_set_conull
-Let $\mu$ be a metric outer measure on $\mathbb{R}^m$ with $0 < \mu(X) < \infty$. Then there exists an oracle $A$ such that for every oracle $B$ and every $\varepsilon > 0$, the set $N_X(A, B, \varepsilon)$ is $\mu$-conull in $X$.
+Let $\mu$ be a metric outer measure on $\mathbb{R}^m$ with $0 < \mu(X) < +\infty$. Then there exists an oracle $A$ such that for every oracle $B$ and every $\varepsilon > 0$, the set $N_X(A, B, \varepsilon)$ is $\mu$-conull in $X$.
 :::
 
 :::{prf:proof}
-We claim that any oracle $A$ which can lower-semicompute the map $Q \mapsto \mu(X \cap Q)$ on $\mathcal{Q}^m$ suffices.
+We claim that any oracle $A$ which can lower-semicompute the map $\mu \llcorner X$ on the domain $\mathcal{Q}^m$ suffices.
 
-Since $\mu$ is metric, every Borel set is $\mu$-measurable, so $\nu(E) := \mu(X \cap E)$ defines a finite Borel measure on $\mathbb{R}^m$. By Lemma [%s](#lemma:coding_bound_from_measure) applied to $\nu$, there is a constant $c$ such that for all $x \in \mathbb{R}^m$ and all $r \gg 1$,
+Since $\mu$ is metric, every Borel set is $\mu$-measurable, so $\mu \llcorner X$ defines a finite Borel measure on $\mathbb{R}^m$. By Lemma [%s](#lemma:coding_bound_from_measure) applied to $\nu = \mu \llcorner X$, there is a constant $c$ such that for all $x \in \mathbb{R}^m$ and all $r \gg 1$,
 
 $$
 \begin{aligned}
-K^A_r(x) \leq -\log \mu(X \cap Q_r(x)) + c \log r.
+K^A_r(x) \leq -\log \left[(\mu \llcorner X)(Q_r(x)) \right] + c \log r.
 \end{aligned}
 $$
 
-By Lemma [%s](#lemma:measure_bound_almost_everywhere) applied to $\nu$ relative to $A \oplus B$, after enlarging $c$, for $\nu$-almost every $x$ (call the exceptional set $E$) and all sufficiently large $r$ we have 
+By Lemma [%s](#lemma:measure_bound_almost_everywhere) applied to $\nu = \mu \llcorner X$ relative to $A \oplus B$, after enlarging $c$, for $(\mu \llcorner X)$-almost every $x$ (call the exceptional set $E$) and all sufficiently large $r$ we have 
 $$
-K^{A, B}_r(x) \geq -\log \mu(X \cap Q_r(x)) - c \log r.
+K^{A, B}_r(x) \geq -\log\left[(\mu \llcorner X)(Q_r(x)) \right] - c \log r.
 $$ 
 Thus,
 $$
@@ -174,7 +174,10 @@ K^{A, B}_r(x) \geq K^A_r(x) - 2c \log r \geq K^A_r(x) - \varepsilon r
 $$ 
 for all large $r$, so $x \in N_X(A, B, \varepsilon)$. 
 
-The exceptional set $E$ is $\nu$-null, so $\mu(X \setminus N_X(A, B, \varepsilon)) \leq \mu(X \cap E) = \nu(E) = 0$.
+The exceptional set $E$ is $(\mu \llcorner X)$-null, so 
+$$
+\mu(X \setminus N_X(A, B, \varepsilon)) \leq \mu(X \cap E) = (\mu \llcorner X)(E) = 0.
+$$
 :::
 
 :::{prf:theorem} Cf. Theorem 13, Lemmas 15, 17, 32, and Corollary 14 of {cite:t}`Stu21`
@@ -275,7 +278,7 @@ A quick consequence of Theorem [%s](#theorem:optimal_oracles_sufficient) and Pro
 
 :::{prf:corollary} Theorem 13 of {cite:t}`Stu21`
 :label: corollary:Stull_measure_conditions
-Let $s := \dim_{\operatorname{H}}(X)$ and let $\mu$ be a metric outer measure with $0 < \mu(X) < \infty$. If either
+Let $s := \dim_{\operatorname{H}}(X)$ and let $\mu$ be a metric outer measure with $0 < \mu(X) < +\infty$. If either
 1. $\mu \ll \mathcal{H}^{s - \varepsilon}$ for every $0 < \varepsilon \leq s$, or 
 2. $\mathcal{H}^s \ll \mu$ and $\mathcal{H}^s(X) > 0$,
 

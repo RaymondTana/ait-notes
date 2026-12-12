@@ -91,13 +91,13 @@ $$
 $$
 :::
 
-One might read this result as saying: an oracle which knows $\nu$ computes $\nu$-almost every point exactly as well as $\nu$ predicts, and no oracle can do better on a $\nu$-positive set. Combined with the point-to-set principles, we deduce Billingsley's lemma.
+One might read this result as saying: an oracle which knows $\nu$ computes $\nu$-almost every point exactly as well as $\nu$ predicts, and no oracle can do better on a set of positive outer measure $\nu^*$. Combined with the point-to-set principles, we deduce Billingsley's lemma.
 
 :::{prf:theorem} Billingsley's Lemma, dyadic form; cf. Lemma 1.4.1 of {cite:t}`BP17`
 :label: theorem:dyadic_Billingsley
 Let $\nu$ be a finite Borel measure on $\mathbb{R}^m$, $X \subseteq \mathbb{R}^m$, and $s \geq 0$.
 1. $(\forall x \in X) [\underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \leq s] \implies \dim_{\operatorname{H}} X  \leq s$.
-2. $\nu(X) > 0$ and $(\forall x \in X) [\underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \geq s] \implies \dim_{\operatorname{H}} X \geq s$.
+2. $\nu^*(X) > 0$ and $(\forall x \in X) [\underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \geq s] \implies \dim_{\operatorname{H}} X \geq s$.
 
 The same holds with $\overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}}$ and $\dim_{\operatorname{P}}$.
 :::
@@ -109,7 +109,7 @@ $$
 \dim_{\operatorname{H}} X \leq \sup_{x \in X} \dim^A(x) \leq s.
 $$
 
-2. Fix any oracle $A$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), the set of $x$ with $\dim^A(x) < \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x)$ is contained in a $\nu$-null set $E$. Since $\nu(X) > 0$, some $x \in X \setminus E$ has $\dim^A(x) \geq s$. As $A$ was arbitrary, Theorem [%s](#theorem:PTS_for_H_dimension) gives $\dim_{\operatorname{H}} X \geq s$.
+2. Fix any oracle $A$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), the set of $x$ with $\dim^A(x) < \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x)$ is contained in a $\nu$-null set $E$. Since $\nu^*(X) > 0$, some $x \in X \setminus E$ has $\dim^A(x) \geq s$. As $A$ was arbitrary, Theorem [%s](#theorem:PTS_for_H_dimension) gives $\dim_{\operatorname{H}} X \geq s$.
 
 For packing, use $\operatorname{Dim}$ and Theorem [%s](#theorem:PTS_for_Packing_dimension).
 :::
