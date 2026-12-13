@@ -51,3 +51,23 @@
   padding: 0.75em 1em;
   border-left: 3px solid #ccc;
 }
+
+/* Lightweight dropdowns (e.g. proof sketches or details inside proofs). */
+details.myst-dropdown.subtle {
+  background: transparent;
+  box-shadow: none;
+  border-left: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 0;
+  margin: 0.75em 0;
+}
+details.myst-dropdown.subtle > summary.myst-dropdown-header {
+  background: transparent;
+  font-size: 0.95em;
+  font-weight: 500;
+  padding: 0.15em 0.6em;
+  min-height: 0;
+  opacity: 0.8;
+}
+details.myst-dropdown.subtle > .myst-dropdown-body {
+  padding: 0.25em 0.75em;
+}

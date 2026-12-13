@@ -24,68 +24,67 @@ An oracle $A$ is an **optimal Hausdorff oracle** for $X$ if:
 
 1. $A$ is a Hausdorff oracle for $X$; and
 2. for every oracle $B$ and every $\varepsilon > 0$, there is a point $x \in X$ such that $\dim^{A, B}(x) \geq \dim_{\operatorname{H}}(X) - \varepsilon$ and
-
-$$
-\begin{aligned}
-(\forall^\infty r) \brk{K^{A, B}_r(x) \geq K^A_r(x) - \varepsilon r}.
-\end{aligned}
-$$
+    $$
+    \begin{aligned}
+    (\forall^\infty r) \brk{K^{A, B}_r(x) \geq K^A_r(x) - \varepsilon r}.
+    \end{aligned}
+    $$
 
 We say that $X$ **has optimal Hausdorff oracles** if there exists an optimal Hausdorff oracle for $X$.
 
 An analogous formulation defines **optimal packing oracles** via packing oracles and effective packing dimension $\operatorname{Dim}$.
 :::
 
-Notice that the second condition asks only for a single point whose complexity the additional oracle $B$ can't reduce by a linear amount at almost every precision. It turns out that this is equivalent to asking the same for *many* such points. Let's collect all the points satisfying this second condition into a set.
+Notice that the second condition asks only for a single point whose complexity the additional oracle $B$ can't reduce by a linear amount at almost every precision. It turns out that this is equivalent to asking the same for *many* such points—that is, removing the points where $B$ *can* linearly improve on $A$ should leave a full-dimensional subset of $X$. Let's collect those "improvable" points into a set.
 
 :::{prf:definition}
-:label: definition:preservation_set
-For oracles $A$, $B$ and $\varepsilon > 0$, denote
+:label: definition:improvement_set
+For oracles $A$, $B$, and $\varepsilon > 0$, the **improvement set** of $X$ is
 
 $$
 \begin{aligned}
-N_X(A, B, \varepsilon) := \set{x \in X}{(\forall^\infty r) \brk{K^{A, B}_r(x) \geq K^A_r(x) - \varepsilon r}}.
+N_X(A, B, \varepsilon) := \set{x \in X}{(\exists^\infty r) \brk{K^{A, B}_r(x) < K^A_r(x) - \varepsilon r}}.
 \end{aligned}
 $$
 :::
 
 :::{prf:proposition} Propositions 4 and 27 of {cite:t}`Stu21`
 :label: proposition:full_dimensional_preservation
-Let $A$ be an oracle and $\dim_{\operatorname{H}}(X) > 0$. Then $A$ is an optimal Hausdorff oracle for $X$ if and only if $A$ is a Hausdorff oracle for $X$ and $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every oracle $B$ and every $\varepsilon > 0$.
+Let $A$ be an oracle and $\dim_{\operatorname{H}}(X) > 0$. Then $A$ is an optimal Hausdorff oracle for $X$ if and only if $A$ is a Hausdorff oracle for $X$ and $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every oracle $B$ and every $\varepsilon > 0$.
 
 An analogous statement holds for optimal packing oracles, replacing all occurrences of $\dim_{\operatorname{H}}$ with $\dim_{\operatorname{P}}$.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 Let $s := \dim_{\operatorname{H}}(X)$, and fix an oracle $B$ and $\varepsilon > 0$.
 
-($\impliedby$) Applying the Point-to-Set Principle (Theorem [%s](#theorem:PTS_for_H_dimension)) to $N_X(A, B, \varepsilon)$ yields:
+($\impliedby$): Applying the Point-to-Set Principle (Theorem [%s](#theorem:PTS_for_H_dimension)) to $X \setminus N_X(A, B, \varepsilon)$ yields:
 
 $$
-0 < s = \dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) \leq \sup_{x \in N_X(A, B, \varepsilon)} \dim^{A, B}(x).
+0 < s = \dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) \leq \sup_{x \in X \setminus N_X(A, B, \varepsilon)} \dim^{A, B}(x).
 $$
 
-so $N_X(A, B, \varepsilon)$ has elements $x \in X$ with $\dim^{A, B}(x) \geq s - \varepsilon$, each of which serves the second condition in Definition [%s](#definition:optimal_oracles).
+So $X \setminus N_X(A, B, \varepsilon)$ has elements $x$ with $\dim^{A, B}(x) \geq s - \varepsilon$, each of which serves the second condition in Definition [%s](#definition:optimal_oracles).
 
-($\implies$) Suppose instead that $d := \dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) < s$. Then let $C$ be a Hausdorff oracle for $N_X(A, B, \varepsilon)$ and fix $0 < \delta < \min\seq{\varepsilon, s - d}$. 
+($\implies$): Suppose instead that $d := \dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) < s$. Then let $C$ be a Hausdorff oracle for $X \setminus N_X(A, B, \varepsilon)$ and fix $0 < \delta < \min\seq{\varepsilon, s - d}$. 
 
-The second condition of Definition [%s](#definition:optimal_oracles), applied to the additional oracle $B \oplus C$ and tolerance $\delta$, guarantees $\exists x \in X$ with $\dim^{A, B, C}(x) \geq s - \delta$ with
+The second condition of Definition [%s](#definition:optimal_oracles), applied to the additional oracle $B \oplus C$ and tolerance $\delta$, guarantees $\exists x \in X$ with $\dim^{A, B, C}(x) \geq s - \delta$ and
 
 $$K^{A, B, C}_r(x) \geq K^A_r(x) - \delta r \quad (\forall^\infty r).$$
 
-Does $x \stackrel{?}{\in} N_X(A, B, \varepsilon)$? If so, then by the Point-to-Set Principle (Theorem [%s](#theorem:PTS_for_H_dimension)),
-$$
-s - \delta \leq \dim^{A, B, C}(x) \leq \dim^C(x) \leq d,
-$$ 
-a contradiction to $d < s - \delta$. Otherwise, for infinitely many $r \in \omega$,
+Does $x \stackrel{?}{\in} N_X(A, B, \varepsilon)$? If so, then for infinitely many $r \in \omega$,
 
 $$
 \begin{aligned}
-K^A_r(x) - \delta r \leq K^{A, B, C}_r(x) \leq^+ K^{A, B}_r(x) <^+ K^A_r(x) - \varepsilon r,
+K^A_r(x) - \delta r \leq K^{A, B, C}_r(x) \leq^+ K^{A, B}_r(x) < K^A_r(x) - \varepsilon r,
 \end{aligned}
 $$
 
-a contradiction to $\delta < \varepsilon$.
+a contradiction to $\delta < \varepsilon$. Otherwise, $x \in X \setminus N_X(A, B, \varepsilon)$, so by the Point-to-Set Principle (Theorem [%s](#theorem:PTS_for_H_dimension)),
+$$
+s - \delta \leq \dim^{A, B, C}(x) \leq \dim^C(x) \leq d,
+$$ 
+a contradiction to $d < s - \delta$.
 
 The proof for optimal packing oracles follows the same form.
 :::
@@ -93,25 +92,24 @@ The proof for optimal packing oracles follows the same form.
 We can't ask much more from the statement of Proposition [%s](#proposition:full_dimensional_preservation).
 
 :::{prf:observation}
-:label: observation:preservation_set_observations
+:label: observation:improvement_set_observations
+Let $A$ be an oracle and $X \subseteq \mathbb{R}^m$.
 
-**No single point may serve every additional oracle**. 
+1. **No single point may serve every additional oracle:** if $\dim_{\operatorname{H}} X > 0$, no $x \in X$ witnesses the second condition of Definition [%s](#definition:optimal_oracles) for every oracle $B$ and $\varepsilon > 0$.
+2. **Few points can have their complexity under $A$ always preserved:** for every $\varepsilon > 0$,
+    $$
+    \dim_{\operatorname{H}}\Big(X \setminus \bigcup_B N_X(A, B, \varepsilon)\Big) \leq \dim_{\operatorname{P}}\Big(X \setminus \bigcup_B N_X(A, B, \varepsilon)\Big) \leq \varepsilon.
+    $$
+    In particular, when $A$ is optimal and $\dim_{\operatorname{H}} X > 0$, although each $X \setminus N_X(A, B, \varepsilon)$ is full-dimensional, the set $N_X(A, B, \varepsilon)$ must change with $B$.
+:::
 
-In particular, $\dim^{A, x}(x) = 0$ precludes $x$ from serving against itself: $B := x$.
-
-**Few points can have their complexity under the original oracle always preserved**.
-
-For a fixed $\varepsilon > 0$, the condition $x \in N_X(A, x, \varepsilon)$ implies
-$$
-K^A_r(x) \leq K^{A, x}_r(x) + \varepsilon r \leq^+ K(r) + \varepsilon r\quad (\forall^\infty r),
-$$
-
-so, $\operatorname{dim}^A(x) \leq \operatorname{Dim}^A(x) \leq \varepsilon$. That already shows that every $x \in X$ which lies in $N_X(A, B, \varepsilon)$ for all $B$ has $\operatorname{Dim}^A(x) \leq \varepsilon$. By the Point-to-Set Principle for packing dimension (Theorem [%s](#theorem:PTS_for_Packing_dimension)), this implies 
-$$
-\dim_{\operatorname{H}}\Big(\bigcap_B N_X(A, B, \varepsilon)\Big) \leq \dim_{\operatorname{P}}\Big(\bigcap_B N_X(A, B, \varepsilon)\Big) \leq \varepsilon.
-$$
-
-So, although each $N_X(A, B, \varepsilon)$ is full-dimensional, that set must change with $B$.
+:::{dropdown} Proof
+1. Taking $B := x$ gives $\dim^{A, x}(x) = 0$, which precludes $x$ from serving against itself whenever $\varepsilon < \dim_{\operatorname{H}} X$.
+2. Fix $\varepsilon > 0$. The condition $x \notin N_X(A, x, \varepsilon)$ implies
+    $$
+    K^A_r(x) \leq K^{A, x}_r(x) + \varepsilon r \leq^+ K(r) + \varepsilon r\quad (\forall^\infty r),
+    $$
+    so $\dim^A(x) \leq \operatorname{Dim}^A(x) \leq \varepsilon$. That already shows that every $x \in X$ avoiding $N_X(A, B, \varepsilon)$ for all $B$ (i.e., lying in $X \setminus \bigcup_B N_X(A, B, \varepsilon)$) has $\operatorname{Dim}^A(x) \leq \varepsilon$. Applying the Point-to-Set Principle for packing dimension (Theorem [%s](#theorem:PTS_for_Packing_dimension)) gives the desired bound.
 :::
 
 Additionally, Proposition [%s](#proposition:full_dimensional_preservation) ignores dimension zero sets. That case is trivial.
@@ -123,7 +121,7 @@ Every non-empty $X \subseteq \mathbb{R}^m$ with $\dim_{\operatorname{H}}(X) = 0$
 Similar for optimal packing oracles.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 Take $x_0 \in X$ and a Hausdorff oracle $A_0$ for $X$. Put $A := A_0 \oplus x_0$, which is still a Hausdorff oracle for $X$.
 
 Fix $B$ and $\varepsilon > 0$. Trivially, $\dim^{A, B}(x_0) \geq 0 = \dim_{\operatorname{H}}(X)$. Since $A$ computes $x_0$, we have for all but finitely many $r \in \omega$ that:
@@ -146,14 +144,14 @@ The following are results of {cite:t}`Stu21` related to having optimal oracles. 
 Analogous statements hold for optimal packing oracles under $\dim_{\operatorname{P}}$.
 :::
 
-Oracles can encode information about measures by, for instance, encoding countably much information on how they assign measure to sets. The following result by D. Stull uses this idea to find a strong enough oracle making $N_X(A, B, \varepsilon)$ take up most of $X$.
+Oracles can encode information about measures by, for instance, encoding countably much information on how they assign measure to sets. The following result by D. Stull uses this idea to find a strong enough oracle making $N_X(A, B, \varepsilon)$ $\mu$-null.
 
 :::{prf:lemma} Cf. Lemma 12 of {cite:t}`Stu21`
-:label: lemma:preservation_set_conull
-Let $\mu$ be a metric outer measure on $\mathbb{R}^m$ with $0 < \mu(X) < +\infty$. Then there exists an oracle $A$ such that for every oracle $B$ and every $\varepsilon > 0$, the set $N_X(A, B, \varepsilon)$ is $\mu$-conull in $X$.
+:label: lemma:improvement_set_null
+Let $\mu$ be a metric outer measure on $\mathbb{R}^m$ with $0 < \mu(X) < +\infty$. Then there exists an oracle $A$ such that for every oracle $B$ and every $\varepsilon > 0$, the set $N_X(A, B, \varepsilon)$ is $\mu$-null.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 We claim that any oracle $A$ which can lower-semicompute the map $\mu \llcorner X$ on the domain $\mathcal{Q}^m$ suffices.
 
 Since $\mu$ is metric, every Borel set is $\mu$-measurable, so $\mu \llcorner X$ defines a finite Borel measure on $\mathbb{R}^m$. By Lemma [%s](#lemma:coding_bound_from_measure) applied to $\nu = \mu \llcorner X$, there is a constant $c$ such that for all $x \in \mathbb{R}^m$ and all $r \gg 1$,
@@ -172,17 +170,18 @@ Thus,
 $$
 K^{A, B}_r(x) \geq K^A_r(x) - 2c \log r \geq K^A_r(x) - \varepsilon r
 $$ 
-for all large $r$, so $x \in N_X(A, B, \varepsilon)$. 
+for all large $r$, so $x \notin N_X(A, B, \varepsilon)$. 
 
 The exceptional set $E$ is $(\mu \llcorner X)$-null, so 
 $$
-\mu(X \setminus N_X(A, B, \varepsilon)) \leq \mu(X \cap E) = (\mu \llcorner X)(E) = 0.
+\mu(N_X(A, B, \varepsilon)) \leq \mu(X \cap E) = (\mu \llcorner X)(E) = 0.
 $$
 :::
 
 :::{prf:theorem} Cf. Theorem 13, Lemmas 15, 17, 32, and Corollary 14 of {cite:t}`Stu21`
 :label: theorem:optimal_oracles_sufficient
 Over Euclidean space:
+
 1. Every {term}`weakly regular` set has optimal Hausdorff oracles.
 2. Every {term}`Hausdorff measure-regular` set has optimal Hausdorff oracles.
 3. Every {term}`Hausdorff gauge-regular` set has optimal Hausdorff oracles. 
@@ -191,64 +190,61 @@ Over Euclidean space:
 6. Every $\boldsymbol{\Sigma}^0_2$ set has optimal Hausdorff oracles.
 7. Every [analytic set](https://en.wikipedia.org/wiki/Analytic_set) has optimal Hausdorff oracles.
 :::
-Let's recreate their proofs.
-:::{prf:proof}
+
+:::{dropdown} Proof
 Many of these are simple consequences of the others. Let $X \subseteq \mathbb{R}^m$ be the set in question. By Observation [%s](#observation:dimension_zero_optimal_oracles), we may assume $\dim_{\operatorname{H}}(X) > 0$.
-1. **Weakly regular sets**
 
-Let $s := \dim_{\operatorname{H}}(X) = \dim_{\operatorname{P}}(X)$. We claim that the join $A_{\operatorname{H}} \oplus A_{\operatorname{P}}$ of any Hausdorff oracle $A_{\operatorname{H}}$ and any packing oracle $A_{\operatorname{P}}$ for $X$ is itself an optimal Hausdorff oracle for $X$. 
+1. **Weakly regular sets:**
 
-It's obvious by the Point-to-Set Principle (Theorem [%s](#theorem:PTS_for_H_dimension)) that the more powerful oracle $A_{\operatorname{H}} \oplus A_{\operatorname{P}}$ is still a Hausdorff oracle for $X$.
+    Let $s := \dim_{\operatorname{H}}(X) = \dim_{\operatorname{P}}(X)$. We claim that the join $A_{\operatorname{H}} \oplus A_{\operatorname{P}}$ of any Hausdorff oracle $A_{\operatorname{H}}$ and any packing oracle $A_{\operatorname{P}}$ for $X$ is itself an optimal Hausdorff oracle for $X$. 
 
-Now fix an oracle $B$ and $\varepsilon > 0$. Apply the Point-to-Set Principle again but to the oracle $A_{\operatorname{H}} \oplus A_{\operatorname{P}} \oplus B$ to pick an $x \in X$ with $\dim^{A_{\operatorname{H}}, A_{\operatorname{P}}, B}(x) > s - \tfrac{\varepsilon}{4}$; and derive for $r \gg 1$:
+    It's obvious by the Point-to-Set Principle (Theorem [%s](#theorem:PTS_for_H_dimension)) that the more powerful oracle $A_{\operatorname{H}} \oplus A_{\operatorname{P}}$ is still a Hausdorff oracle for $X$.
 
-$$
-\begin{aligned}
-K_r^{A_{\operatorname{H}}, A_{\operatorname{P}}}(x) &\leq^+ K_r^{A_{\operatorname{P}}}(x)\\
-&\leq \dim_{\operatorname{P}}(X) \cdot r + \frac{1}{4} \varepsilon r\\
-&= \dim_{\operatorname{H}}(X) \cdot r + \frac{1}{4} \varepsilon r\\
-&< \dim^{A_{\operatorname{H}}, A_{\operatorname{P}}, B}(x) \cdot r + \frac{1}{2} \varepsilon r\\
-&\leq K_r^{A_{\operatorname{H}}, A_{\operatorname{P}}, B}(x) + \varepsilon r.
-\end{aligned}
-$$
+    Now fix an oracle $B$ and $\varepsilon > 0$. Apply the Point-to-Set Principle again but to the oracle $A_{\operatorname{H}} \oplus A_{\operatorname{P}} \oplus B$ to pick an $x \in X$ with $\dim^{A_{\operatorname{H}}, A_{\operatorname{P}}, B}(x) > s - \tfrac{\varepsilon}{4}$; and derive for $r \gg 1$:
+    $$
+    \begin{aligned}
+    K_r^{A_{\operatorname{H}}, A_{\operatorname{P}}}(x) &\leq^+ K_r^{A_{\operatorname{P}}}(x)\\
+    &\leq \dim_{\operatorname{P}}(X) \cdot r + \frac{1}{4} \varepsilon r\\
+    &= \dim_{\operatorname{H}}(X) \cdot r + \frac{1}{4} \varepsilon r\\
+    &< \dim^{A_{\operatorname{H}}, A_{\operatorname{P}}, B}(x) \cdot r + \frac{1}{2} \varepsilon r\\
+    &\leq K_r^{A_{\operatorname{H}}, A_{\operatorname{P}}, B}(x) + \varepsilon r.
+    \end{aligned}
+    $$
+    This shows $A_{\operatorname{H}} \oplus A_{\operatorname{P}}$ is an optimal Hausdorff oracle.
 
-This shows $A_{\operatorname{H}} \oplus A_{\operatorname{P}}$ is an optimal Hausdorff oracle.
+2. **Hausdorff measure-regular sets:**
 
-2. **Hausdorff measure-regular sets**
+    Let $\mu$ witness the Hausdorff measure-regularity of $X$. Let $A_\mu$ be an oracle guaranteed by Lemma [%s](#lemma:improvement_set_null) for $\mu$ and $X$, let $A_{\operatorname{H}}$ be a Hausdorff oracle for $X$ (which exists by the Point-to-Set Principle [%s](#theorem:PTS_for_H_dimension)), and let $A := A_{\operatorname{H}} \oplus A_\mu$. This more powerful oracle $A$ is still a Hausdorff oracle for $X$.
 
-Let $\mu$ witness the Hausdorff measure-regularity of $X$. Let $A_\mu$ be an oracle guaranteed by Lemma [%s](#lemma:preservation_set_conull) for $\mu$ and $X$, let $A_{\operatorname{H}}$ be a Hausdorff oracle for $X$ (which exists by the Point-to-Set Principle [%s](#theorem:PTS_for_H_dimension)), and let $A := A_{\operatorname{H}} \oplus A_\mu$. This more powerful oracle $A$ is still a Hausdorff oracle for $X$.
+    Now fix an oracle $B$ and $\varepsilon > 0$. By Lemma [%s](#lemma:improvement_set_null) and its proof, the set $N_X(A, B, \varepsilon)$ is $\mu$-null. Since $X$ is Hausdorff measure-regular, deleting a $\mu$-null set from $X$ does not lower its Hausdorff dimension, so
+    $$
+    \dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X).
+    $$
+    As $B$ and $\varepsilon$ were arbitrary, Proposition [%s](#proposition:full_dimensional_preservation) implies $A$ is an optimal Hausdorff oracle for $X$.
 
-Now fix an oracle $B$ and $\varepsilon > 0$. By Lemma [%s](#lemma:preservation_set_conull) and its proof, the set $X \setminus N_X(A, B, \varepsilon)$ is $\mu$-null. Since $X$ is Hausdorff measure-regular, deleting a $\mu$-null set from $X$ does not lower its Hausdorff dimension, so
+3. **Hausdorff gauge-regular sets:**
 
-$$
-\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X).
-$$
+    Every Hausdorff gauge-regular set is Hausdorff measure-regular. If $h$ is the exact Hausdorff gauge witnessing gauge-regularity, then its associated Method II metric outer measure $\mathcal{H}^h$ witnesses measure-regularity.
 
-As $B$ and $\varepsilon$ were arbitrary, Proposition [%s](#proposition:full_dimensional_preservation) implies $A$ is an optimal Hausdorff oracle for $X$.
+4. **$s$-sets:**
 
-3. **Hausdorff gauge-regular sets**
+    Every $s$-set is Hausdorff gauge-regular, as witnessed by the gauge $h_s$.
 
-Every Hausdorff gauge-regular set is Hausdorff measure-regular. If $h$ is the exact Hausdorff gauge witnessing gauge-regularity, then its associated Method II metric outer measure $\mathcal{H}^h$ witnesses measure-regularity.
+5. **Compact sets:**
 
-4. **$s$-sets**
+    Define $s_n := \dim_{\operatorname{H}}(X) - \frac{1}{n}$ for $n \gg 1$. Since $s_n < \dim_{\operatorname{H}}(X)$, we know $\mathcal{H}^{s_n}(X) = +\infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) yields a sequence of $s_n$-sets $X_n \subset X$. By above, each $X_n$ has optimal Hausdorff oracles. So, by the third part of Theorem [%s](#theorem:optimal_oracles_closure), so does $\bigcup_n X_n \subseteq X$. But this set is of full dimension:
+    $$
+    \dim_{\operatorname{H}} \left(\bigcup_n X_n \right) = \sup_n \dim_{\operatorname{H}} X_n = \sup_n s_n = \dim_{\operatorname{H}}(X).
+    $$
+    So, by the second part of Theorem [%s](#theorem:optimal_oracles_closure), $X$ also has optimal Hausdorff oracles.
 
-Every $s$-set is Hausdorff gauge-regular, as witnessed by the gauge $h_s$.
+6. **$\boldsymbol{\Sigma}^0_2$ sets:**
 
-5. **Compact sets**
+    In $\mathbb{R}^m$, one may write any $\boldsymbol{\Sigma}^0_2$ set (i.e., $F_\sigma$ set) as the countable union of compact subsets. Since we have just shown that compact subsets have optimal Hausdorff oracles, we need only apply the third part of Theorem [%s](#theorem:optimal_oracles_closure) to finish.
 
-Define $s_n := \dim_{\operatorname{H}}(X) - \frac{1}{n}$ for $n \gg 1$. Since $s_n < \dim_{\operatorname{H}}(X)$, we know $\mathcal{H}^{s_n}(X) = +\infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) yields a sequence of $s_n$-sets $X_n \subset X$. By above, each $X_n$ has optimal Hausdorff oracles. So, by the third part of Theorem [%s](#theorem:optimal_oracles_closure), so does $\bigcup_n X_n \subseteq X$. But this set is of full dimension:
-$$
-\dim_{\operatorname{H}} \left(\bigcup_n X_n \right)  = \sup_n \dim_{\operatorname{H}} X_n = \sup_n s_n = \dim_{\operatorname{H}}(X).
-$$
-So, by the second part of Theorem [%s](#theorem:optimal_oracles_closure), $X$ also has optimal Hausdorff oracles.
+7. **Analytic sets:**
 
-6. **$\boldsymbol{\Sigma}^0_2$ sets**
-
-In $\mathbb{R}^m$, one may write any $\boldsymbol{\Sigma}^0_2$ set (i.e., $F_\sigma$ set) as the countable union of compact subsets. Since we have just shown that compact subsets have optimal Hausdorff oracles, we need only apply the third part of Theorem [%s](#theorem:optimal_oracles_closure) to finish.
-
-7. **Analytic sets**
-
-By Theorem [%s](#theorem:Sigma_0_2_subsets_dimension), $X$ has a $\boldsymbol{\Sigma}^0_2$ subset of the same Hausdorff dimension. By above, this subset has optimal Hausdorff oracles. So, by the second part of Theorem [%s](#theorem:optimal_oracles_closure), $X$ does too.
+    By Theorem [%s](#theorem:Sigma_0_2_subsets_dimension), $X$ has a $\boldsymbol{\Sigma}^0_2$ subset of the same Hausdorff dimension. By above, this subset has optimal Hausdorff oracles. So, by the second part of Theorem [%s](#theorem:optimal_oracles_closure), $X$ does too.
 :::
 
 The path towards proving Theorem [%s](#theorem:optimal_oracles_sufficient) for analytic sets (item 7) can be made dramatically shorter by observing the following:
@@ -258,7 +254,7 @@ The path towards proving Theorem [%s](#theorem:optimal_oracles_sufficient) for a
 Every nonempty analytic set $X \subseteq \mathbb{R}^m$ is both Hausdorff measure-regular and packing measure-regular.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 Take $s_n \uparrow \dim_{\operatorname{H}} X > 0$. Then $\mathcal{H}^{s_n}(X) = +\infty$, so Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) gives compact sets $K_n \subseteq X$ with $0 < \mathcal{H}^{s_n}(K_n) < +\infty$. Then
 $$
 \mu := \sum_n 2^{-n - 1} \frac{\mathcal{H}^{s_n} \llcorner K_n}{\mathcal{H}^{s_n}(K_n)}
@@ -279,6 +275,7 @@ A quick consequence of Theorem [%s](#theorem:optimal_oracles_sufficient) and Pro
 :::{prf:corollary} Theorem 13 of {cite:t}`Stu21`
 :label: corollary:Stull_measure_conditions
 Let $s := \dim_{\operatorname{H}}(X)$ and let $\mu$ be a metric outer measure with $0 < \mu(X) < +\infty$. If either
+
 1. $\mu \ll \mathcal{H}^{s - \varepsilon}$ for every $0 < \varepsilon \leq s$, or 
 2. $\mathcal{H}^s \ll \mu$ and $\mathcal{H}^s(X) > 0$,
 
@@ -333,30 +330,29 @@ A fit oracle need not be a Hausdorff oracle. For example, let $A$ be an optimal 
 The following hold for any oracle $A$.
 
 1. If $A$ is Hausdorff-fit for $X$ and $A_0$ is a Hausdorff oracle for $X$, then $A \oplus A_0$ is an optimal Hausdorff oracle for $X$. In particular, $X$ has optimal Hausdorff oracles if and only if some oracle is Hausdorff-fit for $X$.
-2. If $\dim_{\operatorname{H}}(X) > 0$, then $A$ is Hausdorff-fit for $X$ if and only if $\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every oracle $B$ and every $\varepsilon > 0$.
+2. If $\dim_{\operatorname{H}}(X) > 0$, then $A$ is Hausdorff-fit for $X$ if and only if $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every oracle $B$ and every $\varepsilon > 0$.
 
 An analogous statement holds for packing oracles under $\dim_{\operatorname{P}}$.
 :::
 
-:::{prf:proof}
-It is easy to see that additional oracle power on the Hausdorff oracle $A_0$ makes $A \oplus A_0$ a Hausdorff oracle for $X$, too.
+:::{dropdown} Proof
+1. It is easy to see that additional oracle power on the Hausdorff oracle $A_0$ makes $A \oplus A_0$ a Hausdorff oracle for $X$, too.
 
-Given $B$ and $\varepsilon > 0$, apply the fitness of $A$ to the additional oracle $A_0 \oplus B$ up to $\varepsilon / 2$. This gives $x \in X$ with $\dim^{A, A_0, B}(x) \geq \dim_{\operatorname{H}} X - \varepsilon / 2$ and, for all but finitely many $r$:
+    Given $B$ and $\varepsilon > 0$, apply the fitness of $A$ to the additional oracle $A_0 \oplus B$ up to $\varepsilon / 2$. This gives $x \in X$ with $\dim^{A, A_0, B}(x) \geq \dim_{\operatorname{H}} X - \varepsilon / 2$ and, for all but finitely many $r$:
+    $$
+    \begin{aligned}
+    K^{A, A_0, B}_r(x) \geq K^A_r(x) - \tfrac{\varepsilon}{2} r \geq^+ K^{A, A_0}_r(x) - \tfrac{\varepsilon}{2} r \geq K^{A, A_0}_r(x) - \varepsilon r.
+    \end{aligned}
+    $$
 
-$$
-\begin{aligned}
-K^{A, A_0, B}_r(x) \geq K^A_r(x) - \tfrac{\varepsilon}{2} r \geq^+ K^{A, A_0}_r(x) - \tfrac{\varepsilon}{2} r \geq K^{A, A_0}_r(x) - \varepsilon r.
-\end{aligned}
-$$
-
-For the second part, the proof of Proposition [%s](#proposition:full_dimensional_preservation) never uses the first condition of Definition [%s](#definition:optimal_oracles).
+2. The proof of Proposition [%s](#proposition:full_dimensional_preservation) never uses the first condition of Definition [%s](#definition:optimal_oracles).
 :::
 
 So, for sets of positive dimension, having optimal Hausdorff oracles amounts to a single condition:
 
 $$
 \begin{aligned}
-(\exists A)(\forall B)(\forall \varepsilon > 0) \brk{\dim_{\operatorname{H}}(N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X)}.
+(\exists A)(\forall B)(\forall \varepsilon > 0) \brk{\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}}(X)}.
 \end{aligned}
 $$
 
@@ -369,17 +365,17 @@ Let $Y \subseteq X$ with $\dim_{\operatorname{H}}(X \setminus Y) < \dim_{\operat
 An analogous statement holds for having optimal packing oracles under $\dim_{\operatorname{P}}$.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 ($\impliedby$): By countable stability, it must be that $\dim_{\operatorname{H}} Y = \dim_{\operatorname{H}} X > 0$. Then the second part of Theorem [%s](#theorem:optimal_oracles_closure) applies.
 
-($\implies$): Let $A$ be Hausdorff-fit for $X$, and fix $B$ and $\varepsilon > 0$. Then 
+($\implies$): Let $A$ be Hausdorff-fit for $X$, and fix $B$ and $\varepsilon > 0$. Since $N_Y(A, B, \varepsilon) = N_X(A, B, \varepsilon) \cap Y$, we have
 $$
-N_X(A, B, \varepsilon) = \underbrace{N_Y(A, B, \varepsilon)}_{ = N_{X}(A, B, \varepsilon) \cap Y} \sqcup (\underbrace{N_X(A, B, \varepsilon) \setminus Y}_{\subseteq X \setminus Y}).
+X \setminus N_X(A, B, \varepsilon) = \underbrace{\bigl(Y \setminus N_Y(A, B, \varepsilon)\bigr)}_{= (X \setminus N_X(A, B, \varepsilon)) \cap Y} \sqcup \underbrace{\bigl((X \setminus N_X(A, B, \varepsilon)) \setminus Y\bigr)}_{\subseteq X \setminus Y}.
 $$
 
 The second term has dimension at most $\dim_{\operatorname{H}}(X \setminus Y) < \dim_{\operatorname{H}} X$. Using Proposition [%s](#proposition:witness_condition_is_free) on $X$, countable stability forces
 $$
-\dim_{\operatorname{H}}(N_Y(A, B, \varepsilon)) = \dim_{\operatorname{H}} X = \dim_{\operatorname{H}} Y.
+\dim_{\operatorname{H}}(Y \setminus N_Y(A, B, \varepsilon)) = \dim_{\operatorname{H}} X = \dim_{\operatorname{H}} Y.
 $$
 Now applying Proposition [%s](#proposition:witness_condition_is_free) to $Y$, we see that $A$ is Hausdorff-fit for $Y$, too.
 :::
