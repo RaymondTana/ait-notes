@@ -400,17 +400,24 @@ $$
 \mathcal{S}_r := \set{Q \in \mathcal{Q}^n_r}{(\exists x \in Q) \left[\nu(Q) < 2^{-K(r)} \cdot 2^{-K^A_r(x)} \right]}.
 $$
 
-For each $Q \in \mathcal{S}_r$, fix such an $x_Q$, together with a rational $q_Q \in B_{2^{-r}}(x_Q)$ minimizing $K^A(q_Q)$. Each ball $B_{2^{-r}}(q)$ lies in a box of side-length $2^{1-r}$, which meets at most $3^n$ cubes from $\mathcal{Q}^n_r$. Thus, if $q = q_Q$, then $x_Q \in Q \cap B_{2^{-r}}(q)$, meaning $Q$ meets the box. Hence each rational $q$ equals $q_Q$ for at most $3^n$ cubes $Q \in \mathcal{S}_r$. Then by applying the Kraft Inequality ([%s](#theorem:kraft_inequality)) twice,
+Consider $Q \in \mathcal{S}_r$ with its guaranteed $x = x_Q$ together with a rational $q_Q$ minimizing $K^A\left(B_{2^{-r}}(x_Q)\right)$.
+
+Notice that any ball of radius $2^{-r}$ lies in a box of side-length $2 \cdot 2^{-r}$, which meets at most $3^n$ dyadic cubes from $\mathcal{Q}^n_r$. In particular, $x_Q \in Q \cap B_{2^{-r}}(q_Q)$ implies $Q$ must meet these many cubes, too.
+
+Let $\textstyle\bigcup \mathcal{S}_r$ denote the union $\bigcup_{Q \in \mathcal{S}_r} Q$ of all the elements of $\mathcal{S}_r$ as subsets of $\mathbb{R}^n$. By applying countable sub-additivity of $\nu$ and the Kraft Inequality ([%s](#theorem:kraft_inequality)), we deduce
 
 $$
 \begin{aligned}
-\nu\p{\textstyle\bigcup \mathcal{S}_r} \leq \sum_{Q \in \mathcal{S}_r} \nu(Q) &\leq 2^{-K(r)} \sum_{Q \in \mathcal{S}_r} 2^{-K^A(q_Q)}\\
+\nu(\textstyle\bigcup \mathcal{S}_r) \leq \sum_{Q \in \mathcal{S}_r} \nu(Q) &\leq 2^{-K(r)} \sum_{Q \in \mathcal{S}_r} 2^{-K^A(q_Q)}\\
 &\leq 3^n \cdot 2^{-K(r)} \sum_{q \in \mathbb{Q}^n} 2^{-K^A(q)} \leq 3^n \cdot 2^{-K(r)},\\
-\implies \sum_{r \in \omega} \nu\p{\textstyle\bigcup \mathcal{S}_r} &\leq 3^n \sum_{r \in \omega} 2^{-K(r)} \leq 3^n.
+\implies \sum_r \nu(\textstyle\bigcup \mathcal{S}_r) &\leq 3^n \sum_r 2^{-K(r)} \leq 3^n.
 \end{aligned}
 $$
 
-By summability, the Borel–Cantelli Lemma guarantees that $\nu$-almost every $x$ lies in $\bigcup \mathcal{S}_r$ for only finitely many $r$. For such $x$ and all large $r$, $Q_r(x) \notin \mathcal{S}_r$, so $\nu(Q_r(x)) \geq 2^{-K(r)} \cdot 2^{-K^A_r(x)}$.
+By summability, the Borel–Cantelli Lemma guarantees that $\nu$-almost every $x$ lies in $\textstyle\bigcup \mathcal{S}_r$ for only finitely many $r$. Thus, for $\nu$-a.e. $x$, we have $Q_r(x) \notin \mathcal{S}_r$ for $r \gg 1$, giving 
+$$
+\nu(Q_r(x)) \geq 2^{-K(r)} \cdot 2^{-K^A_r(x)}.
+$$
 :::
 
 So if $A$ is strong enough to lower-semicompute $\nu$ on $\mathcal{Q}^n$, then combining Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere), for $\nu$-almost every $x$ and all sufficiently large $r$,
