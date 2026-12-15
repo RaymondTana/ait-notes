@@ -495,8 +495,8 @@ Let $X \subseteq \mathbb{R}^m$ be nonempty.
 
 1. $\dim_{\operatorname{opt}} X$ is attained by some oracle $A$.
 2. $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$.
-3. $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$ iff $X$ has optimal Hausdorff oracles.
-4. $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$.
+3. $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$.
+4. $X$ is {term}`optimality-regular` if and only if $X$ has optimal Hausdorff oracles.
 :::
 
 :::{dropdown} Proof
@@ -508,9 +508,9 @@ Let $X \subseteq \mathbb{R}^m$ be nonempty.
 
 2. The inequality is immediate from $X \setminus N_X(A, B, \varepsilon) \subseteq X$. 
 
-3. Observation [%s](#observation:dimension_zero_optimal_oracles) handles the $\dim_{\operatorname{H}} X = 0$ case. Otherwise, by the first part, equality means that some oracle $A$ has $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every $B$ and $\varepsilon > 0$. By Proposition [%s](#proposition:witness_condition_is_free), this says exactly that $A$ is Hausdorff-{term}`fit <Fit oracle>` for $X$, which is equivalent to $X$ having optimal Hausdorff oracles.
+3. Let $\mu$ be an $s$-Frostman measure with $s > 0$ to which $X$ is visible. Lemma [%s](#lemma:improvement_set_null) applied to the metric outer measure $\mu^*$ yields an oracle $A$ for which $N_X(A, B, \varepsilon)$ is $\mu^*$-null for every $B$ and $\varepsilon > 0$. Then, by subadditivity, $\mu^*(X \setminus N_X(A, B, \varepsilon)) = \mu^*(X) > 0$. So, the mass distribution principle [%s](#lemma:mass_distribution_principle) gives $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) \geq s$.
 
-4. Let $\mu$ be an $s$-Frostman measure with $s > 0$ to which $X$ is visible. Lemma [%s](#lemma:improvement_set_null) applied to the metric outer measure $\mu^*$ yields an oracle $A$ for which $N_X(A, B, \varepsilon)$ is $\mu^*$-null for every $B$ and $\varepsilon > 0$. Then, by subadditivity, $\mu^*(X \setminus N_X(A, B, \varepsilon)) = \mu^*(X) > 0$. So, the mass distribution principle [%s](#lemma:mass_distribution_principle) gives $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) \geq s$.
+4. Observation [%s](#observation:dimension_zero_optimal_oracles) handles the $\dim_{\operatorname{H}} X = 0$ case. Otherwise, by the first part, equality means that some oracle $A$ has $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every $B$ and $\varepsilon > 0$. By the second part of Proposition [%s](#proposition:witness_condition_is_free), this says exactly that $A$ is Hausdorff-{term}`fit <Fit oracle>` for $X$, which by the first part of Proposition [%s](#proposition:witness_condition_is_free) is equivalent to $X$ having optimal Hausdorff oracles.
 :::
 
 In algorithmic terms, for an $s$-Frostman measure $\mu$, an oracle which {term}`lower-semicomputes <Lower-semicomputable>` $\mu$ on $\mathcal{Q}^m$ cannot be improved at $\mu$-almost every point (see Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere)), and removing the $\mu$-null set from $X$ on which the oracle can be improved still leaves a set of Hausdorff dimension at least $s$.
@@ -535,7 +535,7 @@ Call a set $X \subseteq \mathbb{R}^m$ **universally null** if $\mu^*(X) = 0$ for
 
 Any $s$-Frostman measure with $s > 0$ has no atoms, so it assigns $X$ zero outer measure. Hence $\dim_{\operatorname{Frost}} X = 0$. So, $X$ is not Frostman-regular. By Theorem [%s](#theorem:frostman_regular_iff_measure_regular), this is the same as saying $X$ is not Hausdorff measure-regular.
 
-On the other hand, $m = \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X \leq m$, so $X$ is {term}`weakly regular` and thus has optimal Hausdorff oracles by Theorem [%s](#theorem:optimal_oracles_sufficient). By the third part of Proposition [%s](#proposition:optimality_dimension_properties), $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X = m$.
+On the other hand, $m = \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X \leq m$, so $X$ is {term}`weakly regular` and thus has optimal Hausdorff oracles by Theorem [%s](#theorem:optimal_oracles_sufficient). By the fourth part of Proposition [%s](#proposition:optimality_dimension_properties), $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X = m$.
 :::
 
 So weak regularity supplies optimal Hausdorff oracles even for sets that lose all their dimension under the deletion of $\mu$-null sets (Theorem [%s](#theorem:frostman_regular_iff_measure_regular))—a genuinely different route not explained by the regularities-via-Frostman measures described here.
@@ -610,6 +610,6 @@ $$
 
 Each involves evaluating the Hausdorff dimension of the remainder of $X$ after subtracting a null set. While $N$ may be an arbitrary $\mu$-null set when evaluating Frostman dimension, $N$ ranges over a much narrower family of "improvement sets" $N_X(A, B, \varepsilon)$ when evaluating optimality dimension. 
 
-Using the oracle from the fourth part of Proposition [%s](#proposition:optimality_dimension_properties) (in which $A$ lower-semicomputes $\mu$), it holds that $N_X(A, B, \varepsilon)$ is $\mu$-null. This yielded $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$. But Proposition [%s](#proposition:universally_null_example) shows that restricting the allowed deletions genuinely enlarges the class of regular sets.
+Using the oracle from the third part of Proposition [%s](#proposition:optimality_dimension_properties) (in which $A$ lower-semicomputes $\mu$), it holds that $N_X(A, B, \varepsilon)$ is $\mu$-null. This yielded $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$. But Proposition [%s](#proposition:universally_null_example) shows that restricting the allowed deletions genuinely enlarges the class of regular sets.
 
 It is from this perspective that we say: it is apparent that any classical characterization of optimal oracles will have to live in the gap between $\dim_{\operatorname{Frost}}$ and $\dim_{\operatorname{H}}$.

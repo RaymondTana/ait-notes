@@ -10,3 +10,4 @@ In particular, we study *optimal oracles*, a characteristic of a set first intro
 
 - [Optimal Oracles via Kolmogorov Complexity](#section:Optimal_Oracles_via_Kolmogorov_Complexity): Stull's definitions in the language of AIT, their equivalent full-dimensional forms, and what is known about which sets have optimal oracles.
 - [Frostman Measures and Null Sets](#section:Frostman_Measures_and_Regularity): the measures behind classical projection theorems, and four dimensions whose agreements separate analytic sets, measure-regular sets, and sets with optimal oracles.
+- [A Classical Characterization of Optimality Dimension](#section:Classical_Characterization_of_Optimality): exponentially $\mu$-null sets, a classical characterization of optimality dimension and optimal Hausdorff oracles, and a classical proof of Marstrand's projection theorem from it.

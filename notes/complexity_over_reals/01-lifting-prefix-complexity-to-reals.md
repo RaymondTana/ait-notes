@@ -400,21 +400,21 @@ $$
 \mathcal{S}_r := \set{Q \in \mathcal{Q}^n_r}{(\exists x \in Q) \left[\nu(Q) < 2^{-K(r)} \cdot 2^{-K^A_r(x)} \right]}.
 $$
 
-Consider $Q \in \mathcal{S}_r$ with its guaranteed $x = x_Q$ together with a rational $q_Q$ minimizing $K^A\left(B_{2^{-r}}(x_Q)\right)$.
+Consider $Q \in \mathcal{S}_r$ with its guaranteed $x = x_Q$ together with a rational $q_Q$ witnessing $K^A\left(B_{2^{-r}}(x_Q)\right)$.
 
-Notice that any ball of radius $2^{-r}$ lies in a box of side-length $2 \cdot 2^{-r}$, which meets at most $3^n$ dyadic cubes from $\mathcal{Q}^n_r$. In particular, $x_Q \in Q \cap B_{2^{-r}}(q_Q)$ implies $Q$ must meet these many cubes, too.
+Notice that any ball of radius $2^{-r}$ lies in a box of side-length $2 \cdot 2^{-r}$, which meets at most $3^n$ dyadic cubes from $\mathcal{Q}^n_r$. In particular, $x_Q \in Q \cap B_{2^{-r}}(q_Q)$ implies for any $q \in \mathbb{Q}^n$, every $Q \in \mathcal{S}_r$ with $q_Q = q$ must meet $B_{2^{-r}}(q)$. So, each rational $q \in \mathbb{Q}^n$ can only serve as $q_Q$ for at most $3^n$ elements $Q \in \mathcal{S}_r$.
 
 Let $\textstyle\bigcup \mathcal{S}_r$ denote the union $\bigcup_{Q \in \mathcal{S}_r} Q$ of all the elements of $\mathcal{S}_r$ as subsets of $\mathbb{R}^n$. By applying countable sub-additivity of $\nu$ and the Kraft Inequality ([%s](#theorem:kraft_inequality)), we deduce
 
 $$
 \begin{aligned}
-\nu(\textstyle\bigcup \mathcal{S}_r) \leq \sum_{Q \in \mathcal{S}_r} \nu(Q) &\leq 2^{-K(r)} \sum_{Q \in \mathcal{S}_r} 2^{-K^A(q_Q)}\\
+\nu \p{\textstyle\bigcup \mathcal{S}_r} \leq \sum_{Q \in \mathcal{S}_r} \nu(Q) &\leq 2^{-K(r)} \sum_{Q \in \mathcal{S}_r} 2^{-K^A(q_Q)}\\
 &\leq 3^n \cdot 2^{-K(r)} \sum_{q \in \mathbb{Q}^n} 2^{-K^A(q)} \leq 3^n \cdot 2^{-K(r)},\\
-\implies \sum_r \nu(\textstyle\bigcup \mathcal{S}_r) &\leq 3^n \sum_r 2^{-K(r)} \leq 3^n.
+\implies \sum_r \nu \p{\textstyle\bigcup \mathcal{S}_r} &\leq 3^n \sum_r 2^{-K(r)} \leq 3^n.
 \end{aligned}
 $$
 
-By summability, the Borel–Cantelli Lemma guarantees that $\nu$-almost every $x$ lies in $\textstyle\bigcup \mathcal{S}_r$ for only finitely many $r$. Thus, for $\nu$-a.e. $x$, we have $Q_r(x) \notin \mathcal{S}_r$ for $r \gg 1$, giving 
+By summability, the Borel-Cantelli Lemma guarantees that the set of points {term}`strongly covered <Strongly covers>` by $\bigl(\bigcup \mathcal{S}_r\bigr)_{r \in \omega}$ is $\nu$-null. That is, $\nu$-almost every $x$ lies in $\bigcup \mathcal{S}_r$ for only finitely many $r$. Thus, for $\nu$-a.e. $x$, we have $Q_r(x) \notin \mathcal{S}_r$ for $r \gg 1$, giving 
 $$
 \nu(Q_r(x)) \geq 2^{-K(r)} \cdot 2^{-K^A_r(x)}.
 $$
