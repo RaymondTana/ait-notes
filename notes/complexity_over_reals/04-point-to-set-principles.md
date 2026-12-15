@@ -103,11 +103,11 @@ The same holds with $\overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}}$ and $\d
 :::
 
 
-:::{prf:proof}
+:::{dropdown} Proof
 1. Since $\mathcal{Q}^m$ is countable, some oracle $A$ lower-semicomputes $Q \mapsto \nu(Q)$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), $\dim^A(x) \leq s$ on $X$, so applying Theorem [%s](#theorem:PTS_for_H_dimension):
-$$
-\dim_{\operatorname{H}} X \leq \sup_{x \in X} \dim^A(x) \leq s.
-$$
+   $$
+   \dim_{\operatorname{H}} X \leq \sup_{x \in X} \dim^A(x) \leq s.
+   $$
 
 2. Fix any oracle $A$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), the set of $x$ with $\dim^A(x) < \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x)$ is contained in a $\nu$-null set $E$. Since $\nu^*(X) > 0$, some $x \in X \setminus E$ has $\dim^A(x) \geq s$. As $A$ was arbitrary, Theorem [%s](#theorem:PTS_for_H_dimension) gives $\dim_{\operatorname{H}} X \geq s$.
 
@@ -153,7 +153,7 @@ One might view the Hausdorff dimension result above as a Euclidean, ball-based c
 
 Here, we reproduce the proof of Miyabe's Hausdorff dimension formula.
 
-:::{prf:proof}
+:::{dropdown} Proof
 Fix $\varphi$ and let $s := \sup_{x \in X} \liminf_r L^\varphi_r(x) / r$. Let's prove $\dim_{\operatorname{H}} X \leq s$. Consider any $s' > s$. Each $x \in X$ has infinitely many $r \in \omega$ with a name $\pi$ such that $x \in \varphi(\pi)$ of $\operatorname{diam} \varphi(\pi) \leq 2^{-r}$ and $\operatorname{len}(\pi) < s' \cdot r$. Thus,
 $$
 \operatorname{diam}(\varphi(\pi))^{s'} < 2^{-\operatorname{len}(\pi)}.
@@ -203,7 +203,7 @@ $$
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 Each $\mathbf{U}^A$ is a prefix-free ball code, so Theorem [%s](#theorem:ball_code_characterization) gives "$\geq$". For the reverse, take a minimizing code, rationalize it, and encode it into an oracle by Lemma [%s](#lemma:rationalize_and_encode_ball_codes).
 :::
 
@@ -277,7 +277,7 @@ $$
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 ($\Leftarrow$): Each $\mathbf{U}^A$ is a prefix-free ball code, so appeal to Theorem [%s](#theorem:ball_code_nullity).
 
 ($\Rightarrow$): Suppose $\mathcal{H}^s(X) = 0$ and let $\varphi$ be the code guaranteed by Theorem [%s](#theorem:ball_code_nullity). Rationalize it, changing $L^\varphi_r(x) - sr$ by at most $s$. Then, encode it into an oracle $B$ by Lemma [%s](#lemma:rationalize_and_encode_ball_codes). Exchanging this $L^\varphi_r(x)$ for $L^{\mathbf{U}^B}_r(x)$ introduces at most $O(1)$ error. Thus, $\liminf_r (L^{\mathbf{U}^B}_r(x) - sr) = -\infty$ for every $x \in X$.

@@ -240,7 +240,7 @@ The same holds when $h$ is an exact packing gauge for $X$, bounding $\dim_{\oper
 
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 If $0 < \eta < \liminf_{t \to 0^+} \log h(t) / \log t$, then $h(t) \leq t^\eta$ for all sufficiently small $t > 0$. Thus, for sufficiently small $\delta > 0$,
 $$
 \begin{aligned}
@@ -323,7 +323,7 @@ we may conclude that $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim
 The same holds with $\mathcal{P}$ and $\dim_{\operatorname{P}}$ throughout, concluding $X$ to be packing measure-regular.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 We already have that $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) \leq s$. Now we prove the other direction for each condition. 
 
 1. If $\mu(E \cap X) > 0$ for some $E \subseteq \Omega$, then $E \cap X$ is not $(s - \varepsilon)$-null, so $\dim_{\operatorname{H}} E \geq s - \varepsilon$ for every $0 < \varepsilon \leq s$. Hence $s \leq \underline{\dim}_{\operatorname{H}}(\mu \llcorner X) \leq \overline{\dim}_{\operatorname{H}}(\mu \llcorner X)$. 
@@ -343,7 +343,7 @@ Suppose $X \subseteq \Omega$ is Hausdorff gauge-regular, witnessed by the exact 
 Likewise, if $X$ is packing gauge-regular, witnessed by $h$, then $\overline{\dim}_{\operatorname{P}}(\mathcal{P}^h \llcorner X) = \dim_{\operatorname{P}} X$, and $X$ is packing measure-regular.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 We naturally have $0 < \mathcal{H}^h(X) < \infty$ since $h$ is exact for $X$. 
 
 Now, let $s := \dim_{\operatorname{H}} X$. We claim that the Method II metric outer measure $\mu = \mathcal{H}^h$ associated with $h$ witnesses $X$ being Hausdorff measure-regular. 

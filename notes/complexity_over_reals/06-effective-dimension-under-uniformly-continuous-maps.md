@@ -125,72 +125,75 @@ Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s 
 :::
 ::::
 
-:::{prf:proof}
-We start by proving (i). Let $p_{f(x)}^* \in B_{2^{-r}}(f(x))$, $p_x^* \in B_{2^{-\mu(r + 1)}}(x)$ and $q^* \in B_{2^{-s}}(y)$ be $K$-minimizers in their respective open balls. Since $f$ is computable, there is an {term}`oracle` {term}`prefix-free` Turing machine $M$ which approximates $f$ arbitrarily well at $p^*_x$ when given $p^*_x$ as an oracle; say, such that for any $r \in \omega$ we have $\abs{M^{p^*_x}(r) - f(p^*_x)} \leq 2^{-(r + 1)}$. Since $\mu$ is a modulus for $f$, $M$ also approximates $f$ arbitrarily well at $x$ when given $p^*_x$ as an oracle, since for any $r$,
+::::{dropdown} Proof
+:::{div}
+:class: roman-list
+1. Let $p_{f(x)}^* \in B_{2^{-r}}(f(x))$, $p_x^* \in B_{2^{-\mu(r + 1)}}(x)$ and $q^* \in B_{2^{-s}}(y)$ be $K$-minimizers in their respective open balls. Since $f$ is computable, there is an {term}`oracle` {term}`prefix-free` Turing machine $M$ which approximates $f$ arbitrarily well at $p^*_x$ when given $p^*_x$ as an oracle; say, such that for any $r \in \omega$ we have $\abs{M^{p^*_x}(r) - f(p^*_x)} \leq 2^{-(r + 1)}$. Since $\mu$ is a modulus for $f$, $M$ also approximates $f$ arbitrarily well at $x$ when given $p^*_x$ as an oracle, since for any $r$,
 
-$$
-\begin{aligned}
-\abs{M^{p^*_x}(r) - f(x)} \leq \abs{M^{p^*_x}(r) - f(p^*_x)} + \abs{f(p^*_x) - f(x)} \leq 2^{-(r + 1)} + 2^{-(r + 1)} = 2^{-r}.
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   \abs{M^{p^*_x}(r) - f(x)} \leq \abs{M^{p^*_x}(r) - f(p^*_x)} + \abs{f(p^*_x) - f(x)} \leq 2^{-(r + 1)} + 2^{-(r + 1)} = 2^{-r}.
+   \end{aligned}
+   $$
 
-We use $M^{p^*_x}(r) \in B_{2^{-r}}(f(x))$ to conclude:
+   We use $M^{p^*_x}(r) \in B_{2^{-r}}(f(x))$ to conclude:
 
-$$
-\begin{aligned}
-\KcAt{r \mid s}{f(x)}{y} &= \Kc{p^*_{f(x)}}{q^*} & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]\\
-&\leq\Kc{p^*_{f(x)}}{M^{p^*_x}(r)} +  \Kc{M^{p^*_x}(r)}{q^*}\\
-&\leq \Kc{M^{p^*_x}(r)}{q^*} & [\text{Corollary~\ref{corollary:K_minimizer_not_complex}}]\\
-&\leq \Kc{p^*_x}{q^*} & [\text{Theorem~\ref{theorem:bounded_computable_output}}]\\
-&= \KcAt{\mu(r + 1) \mid s}{x}{y}. & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   \KcAt{r \mid s}{f(x)}{y} &= \Kc{p^*_{f(x)}}{q^*} & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]\\
+   &\leq\Kc{p^*_{f(x)}}{M^{p^*_x}(r)} +  \Kc{M^{p^*_x}(r)}{q^*}\\
+   &\leq \Kc{M^{p^*_x}(r)}{q^*} & [\text{Corollary~\ref{corollary:K_minimizer_not_complex}}]\\
+   &\leq \Kc{p^*_x}{q^*} & [\text{Theorem~\ref{theorem:bounded_computable_output}}]\\
+   &= \KcAt{\mu(r + 1) \mid s}{x}{y}. & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]
+   \end{aligned}
+   $$
 
-So, if $f$ is indeed Lipschitz continuous, then there is a computable modulus for $f$ of the form $\mu(r) = r + O(1)$, giving
+   So, if $f$ is indeed Lipschitz continuous, then there is a computable modulus for $f$ of the form $\mu(r) = r + O(1)$, giving
 
-$$
-\begin{aligned}
-\dim(f(x) \mid y) &= \liminf_{r \to \infty} \frac{K_{r \mid r}(f(x) \mid y)}{r}\\
-&\leq \liminf_{r \to \infty} \frac{K_{\mu(r + 1) \mid r}(x \mid y)}{r}\\
-&= \liminf_{r \to \infty} \frac{K_{r + O(1) \mid r}(x \mid y)}{r}\\
-&= \liminf_{r \to \infty} \frac{K_{r \mid r}(x \mid y)}{r} & [\text{Lemma~\ref{lemma:linearity_with_condition}(i)}]\\
-&= \dim(x \mid y).
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   \dim(f(x) \mid y) &= \liminf_{r \to \infty} \frac{K_{r \mid r}(f(x) \mid y)}{r}\\
+   &\leq \liminf_{r \to \infty} \frac{K_{\mu(r + 1) \mid r}(x \mid y)}{r}\\
+   &= \liminf_{r \to \infty} \frac{K_{r + O(1) \mid r}(x \mid y)}{r}\\
+   &= \liminf_{r \to \infty} \frac{K_{r \mid r}(x \mid y)}{r} & [\text{Lemma~\ref{lemma:linearity_with_condition}(i)}]\\
+   &= \dim(x \mid y).
+   \end{aligned}
+   $$
 
-The proof of (ii) is similar. This time, let $p^* \in B_{2^{-r}}(x)$, $q_y^* \in B_{2^{-\mu(s + 1)}}(y)$, and $q_{f(y)}^* \in B_{2^{-s}}(f(y))$ be $K$-minimizers in their respective open balls. Since $f$ is computable, there is an oracle prefix-free Turing machine $M$ which approximates $f$ arbitrarily well at $q^*_y$ when given $q^*_y$ as an oracle: $\abs{M^{q^*_y}(s) - f(q^*_y)} \leq 2^{-(s + 1)}$. Since $\mu$ is a modulus for $f$, we get that $M$ also approximates $f$ arbitrarily well at $y$ when given $q^*_x$ as an oracle:
+1. The proof of the second part is similar. This time, let $p^* \in B_{2^{-r}}(x)$, $q_y^* \in B_{2^{-\mu(s + 1)}}(y)$, and $q_{f(y)}^* \in B_{2^{-s}}(f(y))$ be $K$-minimizers in their respective open balls. Since $f$ is computable, there is an oracle prefix-free Turing machine $M$ which approximates $f$ arbitrarily well at $q^*_y$ when given $q^*_y$ as an oracle: $\abs{M^{q^*_y}(s) - f(q^*_y)} \leq 2^{-(s + 1)}$. Since $\mu$ is a modulus for $f$, we get that $M$ also approximates $f$ arbitrarily well at $y$ when given $q^*_x$ as an oracle:
 
-$$
-\begin{aligned}
-\abs{M^{q^*_y}(s) - f(y)} \leq \abs{M^{q^*_y}(s) - f(q^*_s)} + \abs{f(q^*_s) - f(y)} \leq 2^{-(s + 1)} + 2^{-(s + 1)} = 2^{-s}.
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   \abs{M^{q^*_y}(s) - f(y)} \leq \abs{M^{q^*_y}(s) - f(q^*_s)} + \abs{f(q^*_s) - f(y)} \leq 2^{-(s + 1)} + 2^{-(s + 1)} = 2^{-s}.
+   \end{aligned}
+   $$
 
-We use $M^{q^*_y}(s) \in B_{2^{-s}}(f(y))$ to conclude:
+   We use $M^{q^*_y}(s) \in B_{2^{-s}}(f(y))$ to conclude:
 
-$$
-\begin{aligned}
-\KcAt{r \mid \mu(s + 1)}{x}{y} &= \Kc{p^*}{q^*_y} & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]\\
-&= \Kc{p^*}{M^{q^*_y}(s)} + \Kc{M^{q^*_y}(s)}{q^*_y}\\
-&\leq \Kc{p^*}{M^{q^*_y}(s)} + \Kc{q^*_y}{q^*_y} & [\text{Theorem~\ref{theorem:bounded_computable_output}}]\\
-&\leq \Kc{p^*}{q^*_{f(y)}} + \Kc{q^*_{f(y)}}{M^{q^*_y}(s)} \\
-&= \Kc{p^*}{q^*_{f(y)}} & [\text{Corollary~\ref{corollary:K_minimizer_not_complex}}]\\
-&= \KcAt{r \mid s}{x}{f(y)}. & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   \KcAt{r \mid \mu(s + 1)}{x}{y} &= \Kc{p^*}{q^*_y} & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]\\
+   &= \Kc{p^*}{M^{q^*_y}(s)} + \Kc{M^{q^*_y}(s)}{q^*_y}\\
+   &\leq \Kc{p^*}{M^{q^*_y}(s)} + \Kc{q^*_y}{q^*_y} & [\text{Theorem~\ref{theorem:bounded_computable_output}}]\\
+   &\leq \Kc{p^*}{q^*_{f(y)}} + \Kc{q^*_{f(y)}}{M^{q^*_y}(s)} \\
+   &= \Kc{p^*}{q^*_{f(y)}} & [\text{Corollary~\ref{corollary:K_minimizer_not_complex}}]\\
+   &= \KcAt{r \mid s}{x}{f(y)}. & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]
+   \end{aligned}
+   $$
 
-So, if $f$ is indeed Lipschitz continuous, then there is a computable modulus for $f$ of the form $\mu(r) = r + O(1)$, giving
+   So, if $f$ is indeed Lipschitz continuous, then there is a computable modulus for $f$ of the form $\mu(r) = r + O(1)$, giving
 
-$$
-\begin{aligned}
-\dim(x \mid y) &= \liminf_{r \to \infty} \frac{K_{r \mid r}(x \mid y)}{r}\\
-&= \liminf_{r \to \infty} \frac{K_{r \mid r + O(1)}(x \mid y)}{r} & [\text{Lemma~\ref{lemma:linearity_with_condition}(ii)}]\\
-&= \liminf_{r \to \infty} \frac{K_{r \mid \mu(r + 1)}(x \mid y)}{r} \\
-&\leq \liminf_{r \to \infty} \frac{K_{r \mid r}(x \mid f(y))}{r}\\
-&= \dim(x \mid f(y)).
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   \dim(x \mid y) &= \liminf_{r \to \infty} \frac{K_{r \mid r}(x \mid y)}{r}\\
+   &= \liminf_{r \to \infty} \frac{K_{r \mid r + O(1)}(x \mid y)}{r} & [\text{Lemma~\ref{lemma:linearity_with_condition}(ii)}]\\
+   &= \liminf_{r \to \infty} \frac{K_{r \mid \mu(r + 1)}(x \mid y)}{r} \\
+   &\leq \liminf_{r \to \infty} \frac{K_{r \mid r}(x \mid f(y))}{r}\\
+   &= \dim(x \mid f(y)).
+   \end{aligned}
+   $$
 :::
+::::
 
 Analogous results hold for when the inverse of a function is computable and uniformly continuous.
 
@@ -234,7 +237,7 @@ Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s 
 :::
 ::::
 
-::::{prf:proof}
+::::{dropdown} Proof
 Both parts follow by applying the corresponding result in the previous lemma.
 
 :::{div}
@@ -268,7 +271,7 @@ Let $m, n \in \omega$, $x \in \mathbb{R}^m$, and $y \in \mathbb{R}^n$.
 :::
 ::::
 
-::::{prf:proof}
+::::{dropdown} Proof
 We combine Lemmas [%s](#lemma:forward_data_processing_conditional) and [%s](#lemma:reverse_data_processing_conditional),
 
 :::{div}

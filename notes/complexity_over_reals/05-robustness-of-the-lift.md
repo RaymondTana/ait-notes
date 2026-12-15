@@ -64,7 +64,7 @@ $$
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 The first inequality follows by definition. Unpacking the notation, it suffices to show that for any fixed $q \in B_{2^{-s}}(y) \cap \mathbb{Q}^n$,
 
 $$
@@ -111,7 +111,7 @@ $$
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 The first inequality follows by definition. Unpacking the notation, it suffices to show for any fixed $p \in B_{2^{-r}}(x) \cap \mathbb{Q}^m$ that
 
 $$
@@ -144,7 +144,7 @@ $$
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 In one direction, we have that $\restrict{y}{s}$ is a rational in a ball about $y$ of radius $2^{-s} \sqrt{n}$. So, $\restrict{y}{s}$ is considered in the evaluation of $\mathcal{K}_{s + \log \sqrt{n}}(p \mid y)$. We appeal to linear sensitivity [%s](#minmax_linear_sensitivity_in_s) in $s$ and use the fact that $\restrict{y}{s} \in B_{2^{-s} \sqrt{n}}(y) \cap \mathbb{Q}^n$ to bound $\mathcal{K}_s(p \mid y)$ from below:
 
 $$
@@ -185,7 +185,7 @@ $$
 
 We could prove this lemma directly using the linear sensitivity of $\mathcal{K}$ in $r$ in Lemma [%s](#minmax_linear_sensitivity_in_r). But there is a simpler proof using dyadic truncation.
 
-:::{prf:proof}
+:::{dropdown} Proof
 Dropping the logarithmic terms in the precision-levels and norms, and using the definitions of $K$ and $\mathcal{K}$:
 
 $$
@@ -250,7 +250,7 @@ $$
 where equality holds up to the logarithmic factors given by ([%s](#equation:logarithmic_factors)).
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 Let $(p^*, q^*)$ be the $K$-minimizers for $x$ and $y$ at precisions $r$ and $s$, respectively. Additionally, let $(p', q')$ denote a witness pair to $\KcAt{r \mid s}{x}{y}$, and $(p'', q'')$ the same for $\KcaltAt{r \mid s}{x}{y}$. Then, dropping any logarithmic terms,
 
 $$
@@ -281,7 +281,7 @@ Let $m, n, \ell \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, $z \in 
 :::
 ::::
 
-:::{prf:proof}
+::::{dropdown} Proof
 We have two competing notions of $K$-minimizer, now: either unconditional, or conditioned on some extra information $\zeta \in 2^{< \omega}$. Let $p^* \in \mathbb{Q}^m$ be a $K$-minimizer of $B_{2^{-r}}(x)$ and $p^*_\zeta \in \mathbb{Q}^m$ a witness to $K_r(x \mid \zeta)$. We first show that, no matter $\zeta$, the $K$-minimizer $p^*$ also approximately minimizes $K_r(x \mid \zeta)$. By definition,
 
 ```{math}
@@ -306,46 +306,49 @@ K(p^*_\zeta \mid p, \zeta) &\leq K(p^*_\zeta \mid p^*, \zeta) & [\text{Lemma~\re
 \end{aligned}
 ```
 
-Now, we assert $K_{r, s \mid t}(x, y \mid z) \approx K(p^*, q^* \mid w^*)$. Call $w'$ a maximizing witness to $z$ in the definition of $K_{r, s \mid t}(x, y \mid z)$, and let $(p^*_{w'}, q^*_{w'})$ be minimizing witnesses of $K_r(x \mid w')$ and $K_{s}(y \mid w')$, respectively. We follow very similar steps to the proof of Proposition [%s](#lemma:conditional_K_minimizers_suffice). In one direction:
+:::{div}
+:class: roman-list
+1. We assert $K_{r, s \mid t}(x, y \mid z) \approx K(p^*, q^* \mid w^*)$. Call $w'$ a maximizing witness to $z$ in the definition of $K_{r, s \mid t}(x, y \mid z)$, and let $(p^*_{w'}, q^*_{w'})$ be minimizing witnesses of $K_r(x \mid w')$ and $K_{s}(y \mid w')$, respectively. We follow very similar steps to the proof of Proposition [%s](#lemma:conditional_K_minimizers_suffice). In one direction:
 
-$$
-\begin{aligned}
-K_{r, s \mid t}(x, y \mid z) = K_{r, s}(x, y \mid w') &= K(p^*_{w'}, q^*_{w'} \mid w') & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]\\
-&= K(p^*_{w'} \mid w') + K(q^*_{w'} \mid p^*_{w'}, w')\\
-&= K(p^* \mid w') + K(q^*_{w'} \mid p^*_{w'}, w') & [\text{(\ref{K_minimizer_with_condition})}]\\
-&\leq K(p^* \mid w') + K(q^*_{w'} \mid p^*, w') & [\text{Lemma~\ref{K_minimizers_know_least}}]\\
-&= K(q^*_{w'} \mid w') + K(p^* \mid q^*_{w'}, w')\\
-&\leq K(q^* \mid w') + K(p^* \mid q^*, w') & [\text{Lemma~\ref{K_minimizers_know_least}}]\\
-&= K(p^*, q^* \mid w')\\
-&\leq K(p^*, q^* \mid w^*). & [\text{Lemma~\ref{K_minimizers_know_least}}]
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   K_{r, s \mid t}(x, y \mid z) = K_{r, s}(x, y \mid w') &= K(p^*_{w'}, q^*_{w'} \mid w') & [\text{Proposition~\ref{lemma:conditional_K_minimizers_suffice}}]\\
+   &= K(p^*_{w'} \mid w') + K(q^*_{w'} \mid p^*_{w'}, w')\\
+   &= K(p^* \mid w') + K(q^*_{w'} \mid p^*_{w'}, w') & [\text{(\ref{K_minimizer_with_condition})}]\\
+   &\leq K(p^* \mid w') + K(q^*_{w'} \mid p^*, w') & [\text{Lemma~\ref{K_minimizers_know_least}}]\\
+   &= K(q^*_{w'} \mid w') + K(p^* \mid q^*_{w'}, w')\\
+   &\leq K(q^* \mid w') + K(p^* \mid q^*, w') & [\text{Lemma~\ref{K_minimizers_know_least}}]\\
+   &= K(p^*, q^* \mid w')\\
+   &\leq K(p^*, q^* \mid w^*). & [\text{Lemma~\ref{K_minimizers_know_least}}]
+   \end{aligned}
+   $$
 
-In the reverse direction:
+   In the reverse direction:
 
-$$
-\begin{aligned}
-K(p^*, q^* \mid w^*) &\leq K(p^*, q^* \mid w')\\
-&= K(p^* \mid w') + K(q^* \mid p^*, w')\\
-&\leq K(p^*_{w'} \mid w') + K(q^* \mid p^*_{w'}, w') + K(p^*_{w'} \mid p^*, w') & [\text{(\ref{K_minimizer_with_condition})}]\\
-&= K(q^* \mid w') + K(p^*_{w'} \mid q^*, w') & [\text{(\ref{K_minimizers_with_condition_know_least_when_conditioned})}]\\
-&\leq K(q^*_{w'} \mid w') + K(p^*_{w'} \mid q^*_{w'}, w') + K(q^*_{w'} \mid q^*, w') & [\text{(\ref{K_minimizer_with_condition})}]\\
-&= K(p^*_{w'}, q^*_{w'} \mid w') & [\text{(\ref{K_minimizers_with_condition_know_least_when_conditioned})}]\\
-&= K_{r, s \mid t}(x, y \mid z).
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   K(p^*, q^* \mid w^*) &\leq K(p^*, q^* \mid w')\\
+   &= K(p^* \mid w') + K(q^* \mid p^*, w')\\
+   &\leq K(p^*_{w'} \mid w') + K(q^* \mid p^*_{w'}, w') + K(p^*_{w'} \mid p^*, w') & [\text{(\ref{K_minimizer_with_condition})}]\\
+   &= K(q^* \mid w') + K(p^*_{w'} \mid q^*, w') & [\text{(\ref{K_minimizers_with_condition_know_least_when_conditioned})}]\\
+   &\leq K(q^*_{w'} \mid w') + K(p^*_{w'} \mid q^*_{w'}, w') + K(q^*_{w'} \mid q^*, w') & [\text{(\ref{K_minimizer_with_condition})}]\\
+   &= K(p^*_{w'}, q^*_{w'} \mid w') & [\text{(\ref{K_minimizers_with_condition_know_least_when_conditioned})}]\\
+   &= K_{r, s \mid t}(x, y \mid z).
+   \end{aligned}
+   $$
 
-Finally, we move on to proving $K_{r \mid s, t}(x \mid y, z) \approx K(p^* \mid q^*, w^*)$. Let $(q', w')$ be a pair of rationals witnesses for $y$ and $z$ in evaluating $K_{r \mid s, t}(x \mid y, z)$, and let $p^*_{q', w'} \in B_{2^{-r}}(x) \cap \mathbb{Q}^m$ minimize $K_{r}(x \mid q', w')$. Then,
+1. Next, we prove $K_{r \mid s, t}(x \mid y, z) \approx K(p^* \mid q^*, w^*)$. Let $(q', w')$ be a pair of rationals witnesses for $y$ and $z$ in evaluating $K_{r \mid s, t}(x \mid y, z)$, and let $p^*_{q', w'} \in B_{2^{-r}}(x) \cap \mathbb{Q}^m$ minimize $K_{r}(x \mid q', w')$. Then,
 
-$$
-\begin{aligned}
-K_{r \mid s, t}(x \mid y, z) \leq K(p^* \mid q', w') &\leq K(p^* \mid q^*, w^*) & [\text{Lemma~\ref{K_minimizers_know_least}}]\\
-&\leq K(p^* \mid q', w')\\
-&= K(p^*_{q', w'} \mid q', w')& [\text{(\ref{K_minimizer_with_condition})}]\\
-&\leq \Kc{p'}{q', w'} = K_{r \mid s, t}(x \mid y, z).
-\end{aligned}
-$$
+   $$
+   \begin{aligned}
+   K_{r \mid s, t}(x \mid y, z) \leq K(p^* \mid q', w') &\leq K(p^* \mid q^*, w^*) & [\text{Lemma~\ref{K_minimizers_know_least}}]\\
+   &\leq K(p^* \mid q', w')\\
+   &= K(p^*_{q', w'} \mid q', w')& [\text{(\ref{K_minimizer_with_condition})}]\\
+   &\leq \Kc{p'}{q', w'} = K_{r \mid s, t}(x \mid y, z).
+   \end{aligned}
+   $$
 :::
+::::
 
 Note that Lemma [%s](#maxmin_truncation_for_r_s) stated with extra conditional information follows from an identical proof to the unconditional version. So, corresponding linear sensitivities hold for $K_{r, s \mid t}(x, y \mid z)$; and dyadic truncation also approximates prefix complexity well in this more general case: $K_{r, s \mid t}(x, y \mid z) \approx K(\restrict{x}{r}, \restrict{y}{s} \mid \restrict{z}{t})$.
 
@@ -372,7 +375,7 @@ K_{r, s \mid t}(x, y \mid z) = K_{r \mid t}(x \mid z) + K_{s \mid r, t}(y \mid x
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 We simply follow the approximate equalities from the previous result:
 
 $$

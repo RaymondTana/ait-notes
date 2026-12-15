@@ -159,7 +159,7 @@ K^A(Q) - O_m(1) \leq K^A(\ulcorner Q \urcorner) \leq K^A(Q) + K(r) + O_m(1).
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 The left inequality follows from the fact that the center of $Q$ is a rational element of $Q$, which is computable from $\ulcorner Q \urcorner$ and $m$. 
 
 The right inequality follows from the fact that, for any rational $q \in \mathbb{Q}^m$, a description of $Q_r(q)$ is computable from $r$, $q$, and $m$.
@@ -188,7 +188,7 @@ $$
 where $o(r)$ is a sub-linear term in $r$ independent of $A$ and $x$.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 By Lemma [%s](#maxmin_truncation_for_r), it suffices to show $H_r(x) = K(\restrict{x}{r}) \pm o(r)$.
 
 Suppose we are given any dyadic cube $Q \subseteq B_{2^{-r}}(x)$. In particular, its center is rational and computable from $\ulcorner Q \urcorner$, and approximates $\restrict{x}{r}$ to a precision $O(2^{-r})$. Thus,
@@ -248,7 +248,7 @@ $$
 for some fixed $o(r)$ term in $r$ independent of $A$ and $x$.
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 Take any $q \in B_{2^{-r}}(x) \cap \mathbb{Q}^m$ minimizing $K(q)$. By a small geometric argument, at most $3^m$ dyadic cubes from $\mathcal{Q}^m_r$ may pass within $\pm 2^{-r}$ of $q$ along each axis simultaneously. So we may compute the rational center of $Q_r(x)$ using $q$, $r$, $m$ and an index of $Q_r(x)$ in a standard computable enumeration of these $3^m$ cubes. This shows $K(Q_r(x)) \leq K_r(x) + o(r)$.
 
 In the other direction, take any $q \in Q_r(x) \cap \mathbb{Q}^m$ minimizing $K(q)$, and let $d := \ceil{\log \sqrt{m}}$. Of course, $q$ and $r$ compute $Q_r(q) = Q_r(x)$. And they list its $2^{md}$ subcubes in $\mathcal{Q}^m_{r + d}$. The unique subcube containing $x$ has a center which lies within $\frac{\sqrt{m}}{2} 2^{-(r + d)} \leq 2^{-(r + 1)}$ of $x$. Thus, descriptions for $q$, $r$, and an $md$-bit index produce a rational in $B_{2^{-r}}(x)$. This shows $K_r(x) \leq K(Q_r(x)) + o(r)$.
@@ -280,7 +280,7 @@ K^A_r(x) \leq L^{\mathbf{U}^A}_r(x) + c \qquad \text{and} \qquad L^{\mathbf{U}^A
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 If $\mathbf{U}^A(\pi) = \overline{B}_\delta(q)$ witnesses $L^{\mathbf{U}^A}_r(x)$, then $\norm{x - q} \leq \delta \leq 2^{-(r+1)} < 2^{-r}$, so a program that outputs the center $q$ witnesses the first inequality. Conversely, if $\norm{x - q} < 2^{-(r + 1)}$, then a program for $q$ together with a self-delimiting description of $r$ names $\overline{B}_{2^{-(r + 1)}}(q)$, which contains $x$ and has diameter $2^{-r}$. Then apply Lemma [%s](#lemma:linearity_r_no_condition) with $\Delta r = 1$. 
 :::
 
@@ -359,7 +359,8 @@ K^A_r(x) \leq -\log \nu(Q_r(x)) + K(r) + c.
 \end{aligned}
 $$
 :::
-:::{prf:proof}
+
+:::{dropdown} Proof
 Fix a rational $M \geq \nu(\mathbb{R}^n)$, and put for each $Q \in \mathcal{Q}^n$:
 $$
 m(Q) := 2^{-K(\operatorname{depth}(Q))} \cdot \frac{\nu(Q)}{M}.
@@ -394,7 +395,7 @@ $$
 $$
 :::
 
-:::{prf:proof}
+:::{dropdown} Proof
 For each $r \in \omega$, let 
 $$
 \mathcal{S}_r := \set{Q \in \mathcal{Q}^n_r}{(\exists x \in Q) \left[\nu(Q) < 2^{-K(r)} \cdot 2^{-K^A_r(x)} \right]}.
