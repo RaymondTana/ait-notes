@@ -111,7 +111,7 @@ In particular, $X$ has optimal Hausdorff oracles if and only if there is a finit
 
 By Lemma [%s](#lemma:coding_bound_from_measure), $K^A_r(x) \leq -\log \mu(Q_r(x)) + o(r)$ uniformly in $x \in \mathbb{R}^m$. Fix $B$ and $\varepsilon > 0$. For any $x \in N_X(A, B, \varepsilon)$, there are infinitely many $r \in \omega$ with $K^{A, B}_r(x) < K^A_r(x) - \varepsilon r$. These combine to say:
 $$
-\mu(Q_r(x)) < 2^{-\frac{\varepsilon}{2} r} \cdot 2^{-K^{A, B}_r(x)} \quad (\forall^\infty r).
+\mu(Q_r(x)) < 2^{-\frac{\varepsilon}{2} r} \cdot 2^{-K^{A, B}_r(x)} \quad (\exists^\infty r).
 $$
 
 Thus, denoting for each $r \in \omega$
@@ -179,3 +179,179 @@ Notice how the proof's ($\geq$) direction strengthens Lemma [%s](#lemma:improvem
 We also notice that Theorem [%s](#theorem:optimality_dimension_exponentially_null) mirrors Theorem [%s](#theorem:frostman_regular_iff_measure_regular), swapping Frostman dimension for optimality dimension.
 
 We also observe how, given Proposition [%s](#proposition:witness_condition_is_free), the *existence* of an optimal Hausdorff oracle reduces to the equality case $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$. And because the maximum is attained in Theorem [%s](#theorem:optimality_dimension_exponentially_null), a *single* finite Borel measure $\mu$ suffices to witness having optimal Hausdorff oracles. Of course, this is just the special case of the theorem's full characterization of $\dim_{\operatorname{opt}} X$: quantifying how much of $X$ resists deletion of exponentially null sets even when $X$ fails to have optimal oracles.
+
+## Unifying Both Routes to Optimal Oracles
+
+Theorem [%s](#theorem:optimal_oracles_sufficient) features two seemingly unrelated routes to having optimal Hausdorff oracles: {term}`weak regularity <Weakly regular>` and {term}`Hausdorff measure-regularity <Hausdorff measure-regular>` (equivalently, {term}`Frostman-regularity <Frostman-regular>`). 
+
+By Theorem [%s](#theorem:four_dimensions), Hausdorff measure-regularity implies optimality-regularity. Indeed, we now have a classical argument for $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$: any metric outer measure $\mu$ with $0 < \mu(X) < +\infty$ may be restricted to $X$ as $\mu \llcorner X$, which itself may be restricted to the Borel subsets of $\mathbb{R}^m$; this produces a finite Borel measure with an associated Method I outer measure to which $\mu \llcorner X$ is absolutely continuous. By the first part of Observation [%s](#observation:exponentially_null_properties), resisting all $\mu$-null deletions trivially implies resisting all exponentially null deletions with respect to its finite Borel restriction. And Theorems [%s](#theorem:frostman_regular_iff_measure_regular) and [%s](#theorem:optimality_dimension_exponentially_null) translate this to say Frostman dimension is bounded by optimality dimension.
+
+Let's show that weak regularity also implies optimality-regularity. But first, recall the notation $N(X, \delta)$ from Definition [%s](#definition:delta_ball_covering_number) for a set $X \subseteq \mathbb{R}^m$ and radius $\delta > 0$: the *$\delta$-ball covering number* of $X$ is the least number of open $\delta$-balls required to cover $X$.
+
+:::{prf:proposition}
+:label: proposition:weakly_regular_classical_witness
+Let $X \subseteq \mathbb{R}^m$ be {term}`weakly regular` with $s := \dim_{\operatorname{H}} X = \dim_{\operatorname{P}} X > 0$. Then there exists a finite Borel measure $\mu$ on $\mathbb{R}^m$ such that every exponentially $\mu$-null set $N \subseteq X$ has $\dim_{\operatorname{H}} N < s$ (and hence $\dim_{\operatorname{H}}(X \setminus N) = s$).
+:::
+
+:::{dropdown} Proof
+As shown in Theorem [%s](#theorem:packing_dimension_box_characterization), packing dimension is equivalently characterized as upper modified box-counting dimension. Thus, since $\dim_{\operatorname{P}} X = s$, for each $n \geq 1$, we might cover $X \subseteq \bigcup_{k \in \omega} X_{n, k}$ by nonempty, bounded sets each with {term}`upper box-counting dimension` $\overline{\dim}_{\operatorname{B}} X_{n, k} < s + \frac{1}{n} =: s_n$.
+
+Fixing $n$ and $k$, we may collect for each $r \in \omega$ all the dyadic cubes at depth $r$ meeting $X_{n, k}$: 
+$$
+\mathcal{D}_{n, k, r} := \set{Q \in \mathcal{Q}^m_r}{Q \cap X_{n, k} \neq \emptyset}. 
+$$
+
+Since each open $2^{-r}$-ball meets at most $3^m$ cubes of $\mathcal{Q}^m_r$, it holds that 
+$$
+\abs{\mathcal{D}_{n, k, r}} \leq 3^m \cdot N(X_{n, k}, 2^{-r})\quad (\forall r \in \omega).
+$$ 
+
+Since $\overline{\dim}_{\operatorname{B}} X_{n, k} < s_n$, we have
+$$
+C_{n, k} := \sum_{r \in \omega} \abs{\mathcal{D}_{n, k, r}} \cdot 2^{-s_n r} \in (0, +\infty).
+$$
+Define the atomic Borel probability measure
+$$
+\mu_{n, k} := \frac{1}{C_{n, k}} \sum_{r \in \omega} \sum_{Q \in \mathcal{D}_{n, k, r}} 2^{-s_n r} \, \delta_{\operatorname{center}(Q)},
+$$
+concentrated on the dyadic rationals, and then form the Borel probability measure
+$$
+\mu := \sum_{n = 1}^\infty \sum_{k = 0}^\infty 2^{-(n + k + 1)} \, \mu_{n, k}.
+$$
+
+Consider an exponentially $\mu$-null subset $N \subseteq X$, witnessed by $\varepsilon > 0$ and $\mathcal{S}_r \subseteq \mathcal{Q}^m_r$ with $\sum_{r \in \omega} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{S}_r} < +\infty$. Without loss of generality, we may assume $\varepsilon < s$, pick $n \geq 1$ with $1 / n < \varepsilon$, and set $s_{n, \varepsilon} := s_n - \varepsilon \in (0, s)$.
+
+Fix $k \in \omega$. Of course, every $Q \in \mathcal{S}_r \cap \mathcal{D}_{n, k, r}$ contains its own center, so
+$$
+\mu(Q) \geq 2^{-(n + k + 1)} \mu_{n, k}(Q) \geq \frac{2^{-(n + k + 1)}}{C_{n, k}} \cdot 2^{-s_n r} =^* 2^{-s_n r},
+$$
+up to a scalar depending only on $n$ and $k$. Hence
+$$
+(\diam Q)^{s_{n, \varepsilon}} = m^{s_{n, \varepsilon}/2} \, 2^{-s_{n, \varepsilon}r} = m^{s_{n, \varepsilon}/2} \, 2^{\varepsilon r} \cdot 2^{-s_n r} \leq^* 2^{\varepsilon r} \, \mu(Q).
+$$
+
+Therefore, for every $R \in \omega$, the cubes $\bigcup_{r \geq R} (\mathcal{S}_r \cap \mathcal{D}_{n, k, r})$ cover $N \cap X_{n, k}$ with diameters at most $\sqrt{m} \cdot 2^{-R}$ and direct $s_{n, \varepsilon}$-dimensional weight
+$$
+\sum_{r \geq R} \sum_{Q \in \mathcal{S}_r \cap \mathcal{D}_{n, k, r}} (\diam Q)^{s_{n, \varepsilon}}
+\leq^* \sum_{r \geq R} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{S}_r} \xrightarrow[R \to \infty]{} 0.
+$$
+Thus $\mathcal{H}^{s_{n, \varepsilon}}(N \cap X_{n, k}) = 0$, giving $\dim_{\operatorname{H}}(N \cap X_{n, k}) \leq s_{n, \varepsilon}$. 
+
+By countable stability of Hausdorff dimension, 
+$$
+\dim_{\operatorname{H}} N = \sup_{k \in \omega} \dim_{\operatorname{H}}(N \cap X_{n, k}) \leq s_{n, \varepsilon} < s,
+$$
+and therefore $\dim_{\operatorname{H}}(X \setminus N) = s$.
+:::
+
+## One Outer Measure is All You Need
+
+Informally, a set is not resilient to the deletion of exponentially null sets if it can be partitioned into an exponentially $\mu$-null piece and an $s$-null piece. 
+
+On $\mathcal{Q}^m$, combining two null ideals corresponds to taking the minimum of their {term}`premeasures <Premeasure>`. That is, given a finite Borel measure $\mu$ on $\mathbb{R}^m$ and $s, \varepsilon > 0$, define the following premeasure on $\mathcal{Q}^m \cup \seq{\emptyset}$:
+$$
+\rho^{\varepsilon, s}_\mu(Q) := \min\seq{2^{\varepsilon r} \, \mu(Q), \; 2^{-s r}} \qquad (\text{when } Q \in \mathcal{Q}^m_r),
+$$
+and let $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}$ denote its associated {term}`Method II outer measure`.
+
+:::{prf:proposition}
+:label: proposition:optimality_dimension_method_II
+For every finite Borel measure $\mu$ on $\mathbb{R}^m$ and every $X \subseteq \mathbb{R}^m$,
+
+$$
+\begin{aligned}
+\inf\set{\dim_{\operatorname{H}}(X \setminus N)}{\text{$N \subseteq X$ is exponentially $\mu$-null}} = \sup \set{s > 0}{(\forall \varepsilon > 0)\brk{\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) > 0}}.
+\end{aligned}
+$$
+
+In particular, for every nonempty $X \subseteq \mathbb{R}^m$,
+
+$$
+\begin{aligned}
+\dim_{\operatorname{opt}} X
+&= \max_{\mu} \sup \set{s > 0}{(\forall \varepsilon > 0)\brk{\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) > 0}} \\
+&= \sup \set{s > 0}{(\exists \mu)(\forall \varepsilon > 0)\brk{\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) > 0}},
+\end{aligned}
+$$
+
+where $\mu$ ranges over all finite Borel measures on $\mathbb{R}^m$.
+:::
+
+:::{dropdown} Proof
+We will actually prove a slightly stronger equivalence: for any fixed $s > 0$,
+$$
+(\exists \varepsilon > 0)\brk{\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) = 0}
+\iff
+(\exists \text{ exponentially $\mu$-null } N \subseteq X)\brk{\mathcal{H}^s(X \setminus N) = 0}.
+$$
+Indeed, the first equation follows from this stronger equivalence:
+- Whenever $s$ is strictly less than the LHS of the first equality, every exponentially $\mu$-null $N \subseteq X$ has positive $\mathcal{H}^s(X \setminus N)$. This gives $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) > 0$ for all $\varepsilon > 0$.
+- Conversely, whenever $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X)$ is positive for all $\varepsilon > 0$, every exponentially $\mu$-null $N \subseteq X$ has positive $\mathcal{H}^s(X \setminus N)$, and thus $\dim_{\operatorname{H}}(X \setminus N) \geq s$.
+
+So let us prove this alternate equivalence.
+
+($\Rightarrow$): Suppose $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) = 0$ for some $\varepsilon > 0$. For each $n \in \omega$, since $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}_{2^{-n}}(X) = 0$, choose a countable cover $\mathcal{D}_n \subseteq \mathcal{Q}^m$ of $X$ by cubes of diameter at most $2^{-n}$ (hence of depth at least $n$) with direct weight
+$$
+\sum_{Q \in \mathcal{D}_n} \rho^{\varepsilon, s}_\mu(Q) < 2^{-n}.
+$$
+
+Partition each $\mathcal{D}_n = \mathcal{A}_n \sqcup \mathcal{B}_n$ by placing 
+
+$$
+Q \in \mathcal{A}_n \quad \text{iff} \quad 2^{\varepsilon \operatorname{depth}(Q)} \, \mu(Q) \leq 2^{-s \operatorname{depth}(Q)}.
+$$
+
+Let $E \subseteq X$ be the set of points {term}`strongly covered <Strongly covers>` by $\bigl(\bigcup \mathcal{B}_n\bigr)_{n \in \omega}$. We will show that $N := X \setminus E$ is exponentially $\mu$-null with $\mathcal{H}^s(X \setminus N) = 0$.
+
+For every $R \in \omega$, the cubes $\bigcup_{n \geq R} \mathcal{B}_n$ cover $E$ with diameters at most $\sqrt{m} \cdot 2^{-R}$ and direct $s$-dimensional weight
+$$
+\sum_{n \geq R} \sum_{Q \in \mathcal{B}_n} (\diam Q)^s
+=^* \sum_{n \geq R} \sum_{Q \in \mathcal{B}_n} 2^{-s \operatorname{depth}(Q)}
+< \sum_{n \geq R} 2^{-n} \xrightarrow[R \to \infty]{} 0,
+$$
+giving $\mathcal{H}^s(X \setminus N) = \mathcal{H}^s(E) = 0$.
+
+Now, each $x \in N$ lies in $\bigcup \mathcal{B}_n$ for only finitely many $n$, and therefore must lie in $\bigcup \mathcal{A}_n$ for all sufficiently large $n$. Since cubes in $\mathcal{A}_n$ have depth at least $n$, grouping them by depth as $\mathcal{S}_r := \mathcal{Q}^m_r \cap \bigcup_{n \in \omega} \mathcal{A}_n$ gives a sequence $\bigl(\bigcup \mathcal{S}_r\bigr)_{r \in \omega}$ that strongly covers $N$, with
+
+$$
+\begin{aligned}
+\sum_{r \in \omega} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{S}_r} &= \sum_{r \in \omega} \sum_{Q \in \mathcal{S}_r} 2^{\varepsilon r} \, \mu(Q)\\
+&\leq \sum_{n \in \omega} \sum_{Q \in \mathcal{A}_n} 2^{\varepsilon \operatorname{depth}(Q)} \, \mu(Q)\\
+&< \sum_{n \in \omega} 2^{-n} < +\infty.
+\end{aligned}
+$$
+
+Hence $N$ is exponentially $\mu$-null.
+
+($\Leftarrow$): Suppose $N \subseteq X$ is exponentially $\mu$-null, witnessed by $\varepsilon > 0$ and $\mathcal{S}_r \subseteq \mathcal{Q}^m_r$, and $\mathcal{H}^s(X \setminus N) = 0$. By subadditivity of the outer measure $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}$, it suffices to show that both $N$ and $X \setminus N$ are $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}$-null.
+
+For $N$, fix any $\delta > 0$. Since $\rho^{\varepsilon, s}_\mu(Q) \leq 2^{\varepsilon r} \, \mu(Q)$ and $\bigcup_{r \geq R} \mathcal{S}_r$ covers $N$ by cubes of diameter at most $\sqrt{m} \cdot 2^{-R} \leq \delta$ for all sufficiently large $R$,
+$$
+\mathcal{H}^{\rho^{\varepsilon, s}_\mu}_\delta(N)
+\leq \sum_{r \geq R} \sum_{Q \in \mathcal{S}_r} 2^{\varepsilon r} \, \mu(Q)
+= \sum_{r \geq R} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{S}_r} \xrightarrow[R \to \infty]{} 0.
+$$
+Thus $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(N) = \lim_{\delta \to 0^+} \mathcal{H}^{\rho^{\varepsilon, s}_\mu}_\delta(N) = 0$.
+
+For $X \setminus N$, we compare $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}$ directly to $\mathcal{H}^s$. Take any $0 < \delta < 1$ and any $\delta$-cover $(U_i)_i$ of $X \setminus N$. Each $U_i$ of positive diameter satisfies $2^{-(r_i + 1)} \leq \operatorname{diam}(U_i) < 2^{-r_i}$ for some $r_i \in \omega$, so it meets at most $3^m$ cubes of $\mathcal{Q}^m_{r_i}$, each of diameter $\sqrt{m} \cdot 2^{-r_i} \leq 2\sqrt{m} \, \delta$ and direct $\rho^{\varepsilon, s}_\mu$-weight at most $2^{-s r_i} \leq 2^s \operatorname{diam}(U_i)^s$. Else, any singleton $U_i$ can be covered by a single cube of arbitrarily large depth and negligible weight. Taking the infimum over such covers gives
+$$
+\mathcal{H}^{\rho^{\varepsilon, s}_\mu}_{2\sqrt{m}\,\delta}(X \setminus N) \leq^* \mathcal{H}^s_\delta(X \setminus N),
+$$
+and letting $\delta \to 0^+$ yields $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X \setminus N) \leq^* \mathcal{H}^s(X \setminus N) = 0$.
+
+Therefore $\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) \leq \mathcal{H}^{\rho^{\varepsilon, s}_\mu}(N) + \mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X \setminus N) = 0$.
+
+Theorem [%s](#theorem:optimality_dimension_exponentially_null) finishes the proof.
+:::
+
+This characterization of optimality dimension does not even involve deleting subsets: it is fully characterized by how finite Borel measures assign mass to dyadic cubes.
+
+:::{prf:corollary}
+:label: corollary:optimal_oracles_method_II
+A nonempty set $X \subseteq \mathbb{R}^m$ has optimal Hausdorff oracles if and only if there exists a finite Borel measure $\mu$ on $\mathbb{R}^m$ such that
+$$
+\mathcal{H}^{\rho^{\varepsilon, s}_\mu}(X) > 0 \qquad \text{for every } 0 < s < \dim_{\operatorname{H}} X \text{ and every } \varepsilon > 0.
+$$
+:::
+
+While every set $X \subseteq \mathbb{R}^m$ satisfies $\mathcal{H}^s(X) > 0$ for all $0 < s < \dim_{\operatorname{H}} X$, the optimality-regular sets are precisely those that remain positive for all $0 < s < \dim_{\operatorname{H}} X$ even after capping the dyadic Hausdorff premeasure $2^{-sr}$ by the term $2^{\varepsilon r} \, \mu(Q)$ coming from a finite Borel measure $\mu$.
