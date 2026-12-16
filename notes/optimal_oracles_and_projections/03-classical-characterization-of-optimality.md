@@ -244,7 +244,7 @@ $$
 and therefore $\dim_{\operatorname{H}}(X \setminus N) = s$.
 :::
 
-## One Outer Measure is All You Need
+## Optimality by Method II
 
 Informally, a set is not resilient to the deletion of exponentially null sets if it can be partitioned into an exponentially $\mu$-null piece and an $s$-null piece. 
 
