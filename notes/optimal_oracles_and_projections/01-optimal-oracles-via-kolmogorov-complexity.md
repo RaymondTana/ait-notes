@@ -286,14 +286,14 @@ But whether *every* set has optimal oracles actually depends on the axioms of se
 
 :::{prf:theorem} Corollary 16 of {cite:t}`Stu21`
 :label: theorem:optimal_oracles_AD
-Assuming the Axiom of Determinacy (AD), every $X \subseteq \mathbb{R}^m$ has optimal Hausdorff oracles.
+Assuming the Axiom of Determinacy ($\mathsf{AD}$), every $X \subseteq \mathbb{R}^m$ has optimal Hausdorff oracles.
 :::
 
 The proof combines the analytic case with the theorem of L. Crone, L. Fishman, and S. Jackson that, under AD, every set has a Borel subset of the same Hausdorff dimension {cite:p}`CFJ20`. Recall that AD contradicts the Axiom of Choice.
 
 :::{prf:theorem} Lemma 18, Theorems 20, 35, and 37, and Corollary 36 of {cite:t}`Stu21`
 :label: theorem:optimal_oracles_AC_CH
-Assume the Axiom of Choice (AC) and the Continuum Hypothesis (CH).
+Assume the Axiom of Choice ($\mathsf{AC}$) and the Continuum Hypothesis ($\mathsf{CH}$).
 
 1. For every $s \in (0, m)$, there is a set $X \subseteq \mathbb{R}^m$ with $\dim_{\operatorname{H}} X = s$ that does not have optimal Hausdorff oracles.
 2. For every $0 < s_1 < s_2 \leq 1$, there is a set $X \subseteq \mathbb{R}$ with $\dim_{\operatorname{H}} X = s_1$ and $\dim_{\operatorname{P}} X = s_2$ realizing each of the following: having neither optimal Hausdorff nor optimal packing oracles; having optimal Hausdorff oracles but not optimal packing oracles; and having optimal packing oracles but not optimal Hausdorff oracles.
@@ -312,7 +312,7 @@ $$
 $$
 :::
 
-By Theorem [%s](#theorem:optimal_oracles_sufficient), this recovers Marstrand's theorem for analytic sets and the extension of {cite:t}`LS17` to weakly regular sets. Some hypothesis is needed: assuming AC and CH, for every $s \in (0, 1)$ there is a set $X \subseteq \mathbb{R}^2$ with $\dim_{\operatorname{H}} X = 1 + s$ but $\dim_{\operatorname{H}}(p_\theta X) = s$ for every $\theta \in (\pi/4, 3\pi/4)$ (Theorem 23 of {cite:t}`Stu21`). Optimal oracles have since been used to construct universal sets of directions for projection theorems {cite:p}`FS24`.
+By Theorem [%s](#theorem:optimal_oracles_sufficient), this recovers Marstrand's theorem for analytic sets and the extension of {cite:t}`LS17` to weakly regular sets. Some hypothesis is needed: assuming $\mathsf{AC + CH}$, for every $s \in (0, 1)$ there is a set $X \subseteq \mathbb{R}^2$ with $\dim_{\operatorname{H}} X = 1 + s$ but $\dim_{\operatorname{H}}(p_\theta X) = s$ for every $\theta \in (\pi/4, 3\pi/4)$ (Theorem 23 of {cite:t}`Stu21`). Optimal oracles have since been used to construct universal sets of directions for projection theorems {cite:p}`FS24`.
 
 ## Witness and Fitness
 

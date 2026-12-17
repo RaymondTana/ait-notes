@@ -6,7 +6,7 @@ description: "Exponentially μ-null sets, a purely classical characterization of
 
 The goal of this chapter has been to find an exact classical characterization of having optimal (Hausdorff) oracles. We actually offer such a characterization for the more general $\dim_{\operatorname{opt}} X$ (with having optimal Hausdorff oracles characterized by the special case $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$, by Proposition [%s](#proposition:optimality_dimension_properties)).
 
-This characterization will necessarily unify the two popular branches towards having optimal oracles: namely, {term}`measure-regularity<Hausdorff measure-regular>` and {term}`weak regularity<Weakly regular>`.
+This characterization will necessarily unify the two popular branches towards having optimal oracles: namely, {term}`Hausdorff measure-regularity<Hausdorff measure-regular>` (i.e., {term}`Frostman-regularity <Frostman-regular>`) and {term}`weak regularity<Weakly regular>`.
 
 As a proof of concept, we will employ our new, classical characterization of optimal oracles to prove the Marstrand-Mattila Theorem across all Grassmannians $G(m, n)$ -- extending T. Orponen's analogous Theorem 1.2 of {cite:t}`Orp21` for weakly regular sets -- but to the even broader class of {term}`optimality-regular` sets.
 
@@ -355,3 +355,164 @@ $$
 :::
 
 While every set $X \subseteq \mathbb{R}^m$ satisfies $\mathcal{H}^s(X) > 0$ for all $0 < s < \dim_{\operatorname{H}} X$, the optimality-regular sets are precisely those that remain positive for all $0 < s < \dim_{\operatorname{H}} X$ even after capping the dyadic Hausdorff premeasure $2^{-sr}$ by the term $2^{\varepsilon r} \, \mu(Q)$ coming from a finite Borel measure $\mu$.
+
+## Marstrand–Mattila in All Dimensions
+
+In Section [%s](#section:Frostman_Measures_and_Regularity), we proved Theorem [%s](#theorem:projections_frostman_regular) classically in the plane for $\dim_{\operatorname{Frost}} X$ via Kaufman's energy average, while Theorem [%s](#theorem:Marstrand_optimality_dimension) relied on Stull's planar algorithmic proof for $\dim_{\operatorname{opt}} X$. Meanwhile, T. Orponen gave a purely classical, combinatorial proof of Marstrand–Mattila in all dimensions for {term}`weakly regular` sets (Theorem 1.2 of {cite:t}`Orp21`). With Theorem [%s](#theorem:optimality_dimension_exponentially_null) in hand, we obtain a classical route to Marstrand–Mattila across all Grassmannians $G(m, n)$ for arbitrary $0 < n < m$ (equipped with the rotation-invariant probability measure $\gamma_{m, n}$, as in Theorem [%s](#theorem:marstrand_projection_original)) that extends Orponen's result to all {term}`optimality-regular` sets.
+
+:::{prf:theorem}
+:label: theorem:classical_Marstrand_exponentially_null
+Let $0 < n < m$, let $X \subseteq \mathbb{R}^m$, and let $s \geq 0$. Suppose $\mu$ is a finite Borel measure on $\mathbb{R}^m$ such that $\dim_{\operatorname{H}}(X \setminus N) \geq s$ for every exponentially $\mu$-null set $N \subseteq X$. Then for $\gamma_{m, n}$-almost every $V \in G(m, n)$,
+
+$$
+\begin{aligned}
+\dim_{\operatorname{H}}\bigl(\pi_V(X)\bigr) \geq \min\seq{s, n}.
+\end{aligned}
+$$
+:::
+
+:::{dropdown} Proof
+The cases of $s = 0$ and $\mu(\mathbb{R}^m) = 0$ are trivial, and normalizing $\mu$ does not affect which subsets are exponentially $\mu$-null, so assume $s > 0$ and $\mu(\mathbb{R}^m) = 1$. 
+
+It suffices to prove for any fixed $0 < t < \min\seq{s, n}$ that $\dim_{\operatorname{H}}(\pi_V(X)) \geq t$ for $\gamma_{m, n}$-almost every $V \in G(m, n)$, since then intersecting the corresponding full measure subsets of $G(m, n)$ over a countable sequence of $t_i \nearrow \min\seq{s, n}$ would yield the claim. 
+
+Fix $t, t_\varepsilon, t_+$ and $\varepsilon > 0$ such that
+$$
+0 < t < t + 3 \varepsilon =: t_\varepsilon < \min\seq{s, n} \quad \text{and} \quad t_\varepsilon < t_+ < s,
+$$
+and put $c_m := 3\sqrt{m}$.
+
+1. **Restrict $X$ to a Frostman-like subset $X_{\operatorname{good}}$**:
+
+    An arbitrary Borel measure $\mu$ need not satisfy a Frostman ball bound everywhere, so we discard the points where $\mu$ concentrates too densely and pass to a piece of $X$ where $\mu$ obeys a $t_\varepsilon$-Frostman bound. Define
+    $$
+    \begin{aligned}
+    D &:= \set{x \in \mathbb{R}^m}{(\exists^\infty r)\brk{\mu\bigl(B_{2^{-r}}(x)\bigr) > 2^{-t_\varepsilon r}}}, \\
+    F_k &:= \set{x \in \mathbb{R}^m}{(\forall r \geq k)\brk{\mu\bigl(B_{2^{-r}}(x)\bigr) \leq 2^{-t_\varepsilon r}}} \qquad (k \in \omega),
+    \end{aligned}
+    $$
+    so that $\mathbb{R}^m = D \sqcup \bigcup_{k \in \omega} F_k$.
+
+    Since any ball of radius $2^{-r}$ meets at most $3^m$ cubes of $\mathcal{Q}^m_r$, whenever $\mu\bigl(B_{2^{-r}}(x)\bigr) > 2^{-t_\varepsilon r}$, there must be some $Q \in \mathcal{Q}^m_r$ for which $\mu(Q) > 3^{-m} \, 2^{-t_\varepsilon r}$. Moreover, the cube we denote $3Q$ (with the same center and orientation as $Q$ and triple the side-length) must contain $x$.
+
+    No more than $\mu(\mathbb{R}^m) / (3^{-m} 2^{-t_\varepsilon r}) = 3^m 2^{t_\varepsilon r}$ cubes from $\mathcal{Q}^m_r$ may serve as such a $Q$. And, for any fixed $R \in \omega$, all the triple cubes of these cubes across the depths $r \geq R$ serve as a cover of $D$ with direct $t_+$-dimensional weight bounded by:
+    $$
+    \leq^* \sum_{r \geq R} 2^{-(t_+ - t_\varepsilon) r} \xrightarrow[R \to \infty]{} 0.
+    $$
+    
+    This demonstrates $\mathcal{H}^{t_+}(D) = 0$ and hence $\mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}(D) = 0$ (since $\mathcal{H}^{\rho^{\varepsilon, t_+}_\mu} \leq^* \mathcal{H}^{t_+}$).
+
+    As $t_+ < s$, Proposition [%s](#proposition:optimality_dimension_method_II) gives $\mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}(X) > 0$. By countable subadditivity over $X \subseteq D \cup \bigcup_{k \in \omega} (X \cap F_k)$, some choice of $k$ gives $X_{\operatorname{good}} := X \cap F_k$ satisfying
+    $$
+    \mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}(X_{\operatorname{good}}) > 0 \quad \text{and} \quad (\forall x \in X_{\operatorname{good}})(\forall r) \brk{\mu\bigl(B_{2^{-r}}(x)\bigr) \leq 2^{t_\varepsilon k} \cdot 2^{-t_\varepsilon r} =^* 2^{-t_\varepsilon r}}.
+    $$
+
+    So $\mu$ satisfies the $t_\varepsilon$-Frostman condition at every point of this positive $\mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}$-measure subset $X_{\operatorname{good}} \subseteq X$.
+
+2. **Bound the contribution from heavy projected tubes**:
+
+    For each $V \in G(m, n)$, let $\mu_V(E) := \mu(\pi_V^{-1}(E))$. A standard fact of geometric measure theory called the *Grassmannian transversality bound* bounds how probable it is for a projection under $\pi_V$ to be small (see Lemma 3.11 of {cite:t}`Mat95` for further details): it states that for every $z \in \mathbb{R}^m \setminus \seq{0}$ and $\delta > 0$,
+    $$
+    \gamma_{m, n}\set{V \in G(m, n)}{\norm{\pi_V(z)} < \delta} \leq^* \min\seq{1, \p{\frac{\delta}{\norm{z}}}^n},
+    $$
+    with hidden constant depending only on $m$ and $n$. 
+    
+    Note that for any $x \in X_{\operatorname{good}}$, since $\mu$ is $t_\varepsilon$-Frostman on $x$, we have $\mu(\seq{x}) = 0$. Moreover, for any $r \in \omega$, applying Fubini's Theorem and the Grassmannian transversality bound yields
+    $$
+    \begin{aligned}
+    \int_{G(m, n)} &\mu_V\bigl(B_{c_m 2^{-r}}(\pi_V x)\bigr) \, d\gamma_{m, n}(V)\\
+    &= \int_{\mathbb{R}^m} \gamma_{m, n}\set{V \in G(m, n)}{\norm{\pi_V(y - x)} < c_m 2^{-r}} \, d\mu(y) \\
+    &\leq^* \int_{\mathbb{R}^m} \min\seq{1, \p{\frac{2^{-r}}{\norm{y - x}}}^n} \, d\mu(y)\\
+    &\leq \mu\bigl(B_{2^{-r}}(x)\bigr) + \sum_{j = 0}^{r - 1} \p{\frac{2^{-r}}{2^{-(j + 1)}}}^n \mu\bigl(B_{2^{-j}}(x) \setminus B_{2^{-(j + 1)}}(x)\bigr) \\
+    &\qquad + 2^{-nr} \, \mu\bigl(\mathbb{R}^m \setminus B_1(x)\bigr)\\
+    &\leq^* 2^{-t_\varepsilon r} + 2^{-nr} \sum_{j = 0}^{r - 1} 2^{(n - t_\varepsilon) j} + 2^{-nr}\\
+    &=^* 2^{-t_\varepsilon r},
+    \end{aligned}
+    $$
+    where the fourth line splits $\mathbb{R}^m$ into $B_{2^{-r}}(x)$, the dyadic shells $B_{2^{-j}}(x) \setminus B_{2^{-(j + 1)}}(x)$ (on which $\norm{y - x} \geq 2^{-(j + 1)}$), and $\mathbb{R}^m \setminus B_1(x)$ (on which $\norm{y - x} \geq 1$), and the final step uses $t_\varepsilon < n$ to bound the geometric sum.
+
+    For each $Q \in \mathcal{Q}^m_r$ meeting $X_{\operatorname{good}}$, fix one representative $x_Q \in Q \cap X_{\operatorname{good}}$, and collect the cubes lying in heavy projected tubes:
+    $$
+    \mathcal{T}_{V, r} := \set{Q \in \mathcal{Q}^m_r}{Q \cap X_{\operatorname{good}} \neq \emptyset \text{ and } \mu_V\bigl(B_{c_m 2^{-r}}(\pi_V x_Q)\bigr) > 2^{-(t + \varepsilon) r}}.
+    $$
+    We claim that these heavy-tube cubes contribute negligibly to the measure of $X_{\operatorname{good}}$ under $\rho^{\varepsilon, t_+}_\mu$. In particular, we claim $\sum_r 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} < +\infty$ for almost every $V \in G(m, n)$. It suffices to bound the average $\mu$-mass of $\bigcup \mathcal{T}_{V, r}$ across $V \in G(m, n)$. Note that $t_\varepsilon - (t + \varepsilon) = 2\varepsilon$ and that $\mu(\mathbb{R}^m) = 1$, and apply Tonelli's Theorem and Markov's Inequality:
+    $$
+    \begin{aligned}
+    \int_{G(m, n)} \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} \, d\gamma_{m, n}(V)
+    &= \sum_{\substack{Q \in \mathcal{Q}^m_r \\ Q \cap X_{\operatorname{good}} \neq \emptyset}} \mu(Q) \, \gamma_{m, n}\set{V \in G(m, n)}{Q \in \mathcal{T}_{V, r}}\\
+    &\leq \sum_{\substack{Q \in \mathcal{Q}^m_r \\ Q \cap X_{\operatorname{good}} \neq \emptyset}} \mu(Q) \cdot 2^{(t + \varepsilon) r} \int_{G(m, n)} \mu_V\bigl(B_{c_m 2^{-r}}(\pi_V x_Q)\bigr) \, d\gamma_{m, n}(V)\\
+    &\leq^* \sum_{\substack{Q \in \mathcal{Q}^m_r \\ Q \cap X_{\operatorname{good}} \neq \emptyset}} \mu(Q) \cdot 2^{(t + \varepsilon) r} \cdot 2^{-t_\varepsilon r}\\
+    &\leq 2^{-2\varepsilon r}.
+    \end{aligned}
+    $$
+    We scale by $2^{\varepsilon r}$, sum over $r \in \omega$, and apply Tonelli's Theorem once more to confirm:
+    $$
+    \int_{G(m, n)} \sum_{r \in \omega} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} \, d\gamma_{m, n}(V) \leq^* \sum_{r \in \omega} 2^{-\varepsilon r} < +\infty.
+    $$
+
+3. **Lift covers of $\pi_V(X_{\operatorname{good}})$ to covers of $X_{\operatorname{good}}$**:
+
+    Fix any $V \in G(m, n)$ in the full-$\gamma_{m, n}$-measure set satisfying:
+    $$
+    \sum_r 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} < +\infty.
+    $$
+    
+    Identify $V$ isometrically with $\mathbb{R}^n$, and suppose for contradiction that $\dim_{\operatorname{H}}(\pi_V(X)) < t$. Then, by monotonicity, $\mathcal{H}^t(\pi_V(X_{\operatorname{good}})) = 0$. This means, for any $\delta > 0$, $W > 0$, and $R \in \omega$ satisfying $\sqrt{m} \cdot 2^{-R} \leq \delta$, there exists a cover $\mathcal{I} \subseteq \mathcal{Q}^n_{\geq R}$ of $\pi_V(X_{\operatorname{good}})$ by $n$-dimensional dyadic cubes of depth at least $R$ with 
+    $$
+    \sum_{I \in \mathcal{I}} 2^{-t \operatorname{depth}(I)} < W.
+    $$
+
+    For each $I \in \mathcal{I}$ of depth $r := \operatorname{depth}(I)$, collect all the $m$-dimensional dyadic cubes of the same depth not in the corresponding heavy projected tube and meeting both $X_{\operatorname{good}}$ and $I$ (when projected via $V$) into the set:
+    $$
+    \mathcal{L}_I := \set{Q \in \mathcal{Q}^m_r \setminus \mathcal{T}_{V, r}}{Q \cap X_{\operatorname{good}} \neq \emptyset \text{ and } \pi_V(Q) \cap I \neq \emptyset}.
+    $$
+    
+    We claim for all $I \in \mathcal{I}$ that $\bigcup \mathcal{L}_I$ has small $\mu$-measure: i.e., that $\mu\p{\bigcup \mathcal{L}_I} \leq 2^{-(t + \varepsilon) r}$. This is clear when $\mathcal{L}_I = \emptyset$, so assume $\mathcal{L}_I$ is non-empty, and fix any $Q \in \mathcal{L}_I$. Then, for every $Q' \in \mathcal{L}_I$ and $x' \in Q'$, since $\pi_V$ is $1$-Lipschitz and $n < m$, we have
+    
+    $$
+    \begin{aligned}
+        \norm{\pi_V(x') - \pi_V(x_Q)}
+        &\leq \diam(Q) + \diam(I) + \diam(Q') \\
+        &= (2\sqrt{m} + \sqrt{n}) \cdot 2^{-r} < c_m 2^{-r}.
+    \end{aligned}
+    $$
+
+    Thus every $Q' \in \mathcal{L}_I$ lies inside $\pi_V^{-1}\bigl(B_{c_m 2^{-r}}(\pi_V x_Q)\bigr)$, and because $Q \notin \mathcal{T}_{V, r}$,
+    $$
+    \begin{aligned}
+    \mu\p{\textstyle\bigcup \mathcal{L}_I} \leq \mu_V\bigl(B_{c_m 2^{-r}}(\pi_V x_Q)\bigr) \leq 2^{-(t + \varepsilon) r}.
+    \end{aligned}
+    $$
+
+    Now $\bigcup_{r \geq R} \mathcal{T}_{V, r} \cup \bigcup_{I \in \mathcal{I}} \mathcal{L}_I$ covers $X_{\operatorname{good}}$ by dyadic cubes of diameter at most $\sqrt{m} \cdot 2^{-R} \leq \delta$. Recalling that $\rho^{\varepsilon, t_+}_\mu(Q) \leq 2^{\varepsilon \operatorname{depth}(Q)} \, \mu(Q)$, we obtain
+    $$
+    \begin{aligned}
+    \mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}_\delta(X_{\operatorname{good}})
+    &\leq \sum_{r \geq R} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} + \sum_{I \in \mathcal{I}} 2^{\varepsilon \operatorname{depth}(I)} \, \mu\p{\textstyle\bigcup \mathcal{L}_I} \\
+    &\leq \sum_{r \geq R} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} + \sum_{I \in \mathcal{I}} 2^{-t \operatorname{depth}(I)} \\
+    &< \sum_{r \geq R} 2^{\varepsilon r} \, \mu\p{\textstyle\bigcup \mathcal{T}_{V, r}} + W.
+    \end{aligned}
+    $$
+    Letting $W \to 0^+$ and then $R \to \infty$ gives $\mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}_\delta(X_{\operatorname{good}}) = 0$ for every $\delta > 0$, contradicting $\mathcal{H}^{\rho^{\varepsilon, t_+}_\mu}(X_{\operatorname{good}}) > 0$.
+:::
+
+Theorem [%s](#theorem:optimality_dimension_exponentially_null) guarantees there is a finite Borel measure exactly satisfying the assumptions of Theorem [%s](#theorem:classical_Marstrand_exponentially_null) for $s = \dim_{\operatorname{opt}} X$. This yields the full-dimensional Marstrand–Mattila Projection Theorem for optimality dimension and hence for every set with optimal Hausdorff oracles:
+
+:::{prf:corollary} Generalization of Theorem 1.2 of {cite:t}`Orp21` and Theorem 22 of {cite:t}`Stu21`
+:label: corollary:Marstrand_optimality_dimension_general
+For every $0 < n < m$, every $X \subseteq \mathbb{R}^m$, and $\gamma_{m, n}$-almost every $V \in G(m, n)$,
+
+$$
+\begin{aligned}
+\dim_{\operatorname{H}}\bigl(\pi_V(X)\bigr) \geq \min\seq{\dim_{\operatorname{opt}} X, \, n}.
+\end{aligned}
+$$
+
+In particular, if $X \subseteq \mathbb{R}^m$ has optimal Hausdorff oracles, then for $\gamma_{m, n}$-almost every $V \in G(m, n)$,
+
+$$
+\begin{aligned}
+\dim_{\operatorname{H}}\bigl(\pi_V(X)\bigr) = \min\seq{\dim_{\operatorname{H}} X, \, n}.
+\end{aligned}
+$$
+:::
