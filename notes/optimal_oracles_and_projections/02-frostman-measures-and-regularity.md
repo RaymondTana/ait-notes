@@ -198,7 +198,32 @@ $$
 Call $X$ **capacitary-regular** if $\dim_{\operatorname{cap}} X = \dim_{\operatorname{H}} X$.
 :::
 
-Of course, all analytic sets are capacitary-regular, following the above discussion.
+Recall from Proposition [%s](#proposition:hausdorff_g_delta_hull) that we can always enlarge $X$ to a $G_\delta$ set of the same Hausdorff dimension. Similarly, Proposition [%s](#proposition:packing_borel_hull) says we can always enlarge $X$ to an $F_{\sigma \delta}$ set of the same packing dimension. We ask: how much dimension can we retain if we insist on finding a Borel *subset* of $X$?
+
+:::{prf:observation}
+:label: observation_capacitary_dimension_from_F_sigma_subsets
+In $\mathbb{R}^m$ we have
+
+$$
+\begin{aligned}
+\max_{\substack{F \subseteq X\\ F \text{ is } F_\sigma}}\dim_{\operatorname{H}} F
+= \dim_{\operatorname{cap}} X
+&\leq \dim_{\operatorname{H}} X
+= \min_{\substack{G \supseteq X\\ G \text{ is } G_\delta}}\dim_{\operatorname{H}} G,\\
+\sup_{\substack{K \subseteq X\\ K \text{ is compact}}}\dim_{\operatorname{P}} K = \max_{\substack{F \subseteq X\\ F \text{ is } F_\sigma}}\dim_{\operatorname{P}} F
+&\leq \dim_{\operatorname{P}} X
+= \min_{\substack{G \supseteq X\\ G \text{ is } F_{\sigma \delta}}}\dim_{\operatorname{P}} G.
+\end{aligned}
+$$
+:::
+
+:::{dropdown} Proof
+To prove the first claim regarding Hausdorff dimension, recall that every $F_\sigma$ set in $\mathbb{R}^m$ is a countable union of compact sets. Countable stability says that any such $F \subseteq X$ has dimension at most $\dim_{\operatorname{cap}} X$. Conversely, take compact $K_n \subseteq X$ whose dimensions tend to $\dim_{\operatorname{cap}} X$. Their union attains the maximum.
+
+The second claim regarding packing dimension follows by the same argument.
+:::
+
+In fact, we could equivalently replace $F_\sigma$ by Borel in the maxima over $F \subseteq X$ above. Indeed, every Borel subset of $X$ is analytic, so by Proposition [%s](#theorem:Sigma_0_2_subsets_dimension) it contains an $F_\sigma$ subset preservingn both fractal dimensions.
 
 We take the label *capacitary* from the literature (Cf. Definition 12 of {cite:t}`Rei08`), where this dimension is instead defined through capacities, or measures of the size of a set through the best-distributed measure it can carry.
 
@@ -234,7 +259,7 @@ $$
 ($\geq$): If $C_s(X) > 0$ for some $s > 0$, then by Definition [%s](#definition:s_capacity) we may fix a probability measure $\mu$ supported in some compact $K \subseteq X$ with $I_s(\mu) < +\infty$. Since $K$ is visible to $\mu$, the second part of the mass distribution principle [%s](#lemma:mass_distribution_principle) gives $\dim_{\operatorname{H}} K \geq s$. By Definition [%s](#definition:capacitary_dimension), $\dim_{\operatorname{cap}} X \geq s$.
 :::
 
-Looking at Definition [%s](#definition:capacitary_dimension), monotonicity gives $\dim_{\operatorname{cap}} X \leq \dim_{\operatorname{H}} X$ in general. Under the Axiom of Determinacy, full capacitary-regularity extends beyond the analytic sets to all sets, since every set has a Borel subset of the same Hausdorff dimension {cite:p}`CFJ20`.
+Under the Axiom of Determinacy, every set is capacitary-regular. Indeed, for every $0 < s < \dim_{\operatorname{H}} X$, there is a compact $K \subseteq X$ with $\dim_{\operatorname{H}} K \geq s$ by Corollary 1 of {cite:t}`CFJ20`.
 
 In contrast, under the Axiom of Choice, some sets can be highly capacitary-irregular. The [Bernstein set](https://en.wikipedia.org/wiki/Bernstein_set) counterexample discussed in Section [%s](#section:Measures_and_Hausdorff_Dimension) exemplifies this: any Bernstein set $X \subset [0,1]$ has full outer Lebesgue measure, so $\dim_{\operatorname{H}} X = 1$. Yet each of its compact subsets is countable, so $\dim_{\operatorname{cap}} X = 0$. The complement $[0,1] \setminus X$ is also a Bernstein set, so capacitary dimension is not even finitely stable: $[0,1]$ is the union of two sets of capacitary dimension $0$.
 
@@ -466,37 +491,35 @@ $$
 contradicting $\mu_\theta \ll \lambda$.
 :::
 
-## Optimality Dimension
+## Optimality Dimensions
 
 Each of the above results has asked that $X$ be visible to some Frostman measure. Having optimal oracles asks for even less. Recall the {term}`improvement sets <Improvement set>` $N_X(A, B, \varepsilon)$ from Definition [%s](#definition:improvement_set).
 
 :::{prf:definition}
 :label: definition:optimality_dimension
-The **optimality dimension** of $X \subseteq \mathbb{R}^m$ is
+Let $X \subseteq \mathbb{R}^m$. Its **Hausdorff** and **packing optimality dimensions** are defined respectively as:
 
 $$
 \begin{aligned}
-\dim_{\operatorname{opt}} X := \sup_{A} \inf_{B, \, \varepsilon > 0} \dim_{\operatorname{H}}\bigl(X \setminus N_X(A, B, \varepsilon)\bigr),
+\dim_{\operatorname{opt}} X &:= \sup_{A} \inf_{B, \, \varepsilon > 0} \dim_{\operatorname{H}}\p{X \setminus N_X(A, B, \varepsilon)},\\
+\operatorname{Dim}_{\operatorname{opt}} X &:= \sup_{A} \inf_{B, \, \varepsilon > 0} \dim_{\operatorname{P}}\p{X \setminus N_X(A, B, \varepsilon)},
 \end{aligned}
 $$
-
 where $A$ and $B$ range over all oracles.
 
-Call $X$ **optimality-regular** if $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$.
+Call $X$ **Hausdorff optimality-regular** if $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$, and **packing optimality-regular** if $\operatorname{Dim}_{\operatorname{opt}} X = \dim_{\operatorname{P}} X$.
 :::
 
-Intuitively, $\dim_{\operatorname{opt}} X$ measures how much of $X$ (in terms of Hausdorff dimension) a single oracle $A$ can protect against every additional oracle $B$. Of course, this is at most all of $X$ itself, meaning $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$.
-
-We can place optimality dimension in a total order amongst the rest, and achieve the supremum in the definition.
+Intuitively, optimality dimension measures how much of the dimension of $X$ a single oracle $A$ can protect against every additional oracle $B$. Of course, this is at most all of $X$ itself. In fact, we can place each optimality dimension in a total order amongst the rest, and achieve the supremum in the definition.
 
 :::{prf:proposition}
 :label: proposition:optimality_dimension_properties
 Let $X \subseteq \mathbb{R}^m$ be nonempty.
 
-1. $\dim_{\operatorname{opt}} X$ is attained by some oracle $A$.
-2. $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$.
-3. $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$.
-4. $X$ is {term}`optimality-regular` if and only if $X$ has optimal Hausdorff oracles.
+1. A single oracle $A$ attains both $\dim_{\operatorname{opt}} X$ and $\operatorname{Dim}_{\operatorname{opt}} X$.
+2. $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$ and $\operatorname{Dim}_{\operatorname{opt}} X \leq \dim_{\operatorname{P}} X$.
+3. $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X \leq \operatorname{Dim}_{\operatorname{opt}} X$.
+4. $X$ is Hausdorff {term}`optimality-regular` if and only if $X$ has optimal Hausdorff oracles. Similarly, $X$ is packing optimality-regular if and only if it has optimal packing oracles.
 :::
 
 :::{dropdown} Proof
@@ -506,14 +529,18 @@ Let $X \subseteq \mathbb{R}^m$ be nonempty.
     $$
     so $X \setminus N_X(A, A' \oplus B, \varepsilon / 2) \subseteq X \setminus N_X(A \oplus A', B, \varepsilon)$. Thus, the infimum can only grow when $A$ is replaced by a join $A \oplus A'$. It suffices to join a sequence of oracles whose infima approach the supremum.
 
-2. The inequality is immediate from $X \setminus N_X(A, B, \varepsilon) \subseteq X$. 
+2. Both bounds follow immediately from $X \setminus N_X(A, B, \varepsilon) \subseteq X$. 
 
 3. Let $\mu$ be an $s$-Frostman measure with $s > 0$ to which $X$ is visible. Lemma [%s](#lemma:improvement_set_null) applied to the metric outer measure $\mu^*$ yields an oracle $A$ for which $N_X(A, B, \varepsilon)$ is $\mu^*$-null for every $B$ and $\varepsilon > 0$. Then, by subadditivity, $\mu^*(X \setminus N_X(A, B, \varepsilon)) = \mu^*(X) > 0$. So, the mass distribution principle [%s](#lemma:mass_distribution_principle) gives $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) \geq s$.
 
-4. Observation [%s](#observation:dimension_zero_optimal_oracles) handles the $\dim_{\operatorname{H}} X = 0$ case. Otherwise, by the first part, equality means that some oracle $A$ has $\dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon)) = \dim_{\operatorname{H}} X$ for every $B$ and $\varepsilon > 0$. By the second part of Proposition [%s](#proposition:witness_condition_is_free), this says exactly that $A$ is Hausdorff-{term}`fit <Fit oracle>` for $X$, which by the first part of Proposition [%s](#proposition:witness_condition_is_free) is equivalent to $X$ having optimal Hausdorff oracles.
+4. For either dimension, Observation [%s](#observation:dimension_zero_optimal_oracles) handles the dimension zero case. 
+
+    For positive dimensions, attainment makes the equality equivalent to having an oracle that leaves a full-dimensional remainder after every improvement set is deleted. 
+    
+    By the second part of Proposition [%s](#proposition:witness_condition_is_free), this says exactly that $A$ is {term}`fit <Fit oracle>` for $X$, which the first part of Proposition [%s](#proposition:witness_condition_is_free) identifes with $X$ having the corresponding optimal oracles.
 :::
 
-In algorithmic terms, for an $s$-Frostman measure $\mu$, an oracle which {term}`lower-semicomputes <Lower-semicomputable>` $\mu$ on $\mathcal{Q}^m$ cannot be improved at $\mu$-almost every point (see Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere)), and removing the $\mu$-null set from $X$ on which the oracle can be improved still leaves a set of Hausdorff dimension at least $s$.
+In algorithmic terms, for an $s$-Frostman measure $\mu$, an oracle which {term}`lower-semicomputes <Lower-semicomputable>` $\mu$ on $\mathcal{Q}^m$ cannot be improved at $\mu$-almost every point (see Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere)), and removing the $\mu$-null set from $X$ on which the oracle can be improved still leaves a set of dimension at least $s$.
 
 To clarify: having optimal Hausdorff oracles is not simply Hausdorff measure-regularity in disguise. The inequality $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$ can be maximally strict.
 
@@ -523,11 +550,11 @@ Assuming the Axiom of Choice, for every $m \geq 1$ there exists $X \subseteq \ma
 
 $$
 \begin{aligned}
-\dim_{\operatorname{Frost}} X = 0 < m = \dim_{\operatorname{opt}} X.
+\dim_{\operatorname{Frost}} X = 0 < m = \dim_{\operatorname{opt}} X = \operatorname{Dim}_{\operatorname{opt}} X.
 \end{aligned}
 $$
 
-In particular, $X$ has optimal Hausdorff oracles, yet is not Hausdorff measure-regular.
+In particular, $X$ has both optimal Hausdorff and packing oracles, yet is neither Hausdorff nor packing measure-regular.
 :::
 
 :::{dropdown} Proof
@@ -535,10 +562,16 @@ Call a set $X \subseteq \mathbb{R}^m$ **universally null** if $\mu^*(X) = 0$ for
 
 Any $s$-Frostman measure with $s > 0$ has no atoms, so it assigns $X$ zero outer measure. Hence $\dim_{\operatorname{Frost}} X = 0$. So, $X$ is not Frostman-regular. By Theorem [%s](#theorem:frostman_regular_iff_measure_regular), this is the same as saying $X$ is not Hausdorff measure-regular.
 
-On the other hand, $m = \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X \leq m$, so $X$ is {term}`weakly regular` and thus has optimal Hausdorff oracles by Theorem [%s](#theorem:optimal_oracles_sufficient). By the fourth part of Proposition [%s](#proposition:optimality_dimension_properties), $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X = m$.
+Nor is $X$ packing measure-regular. Take some metric outer measure $\nu$ assigning $0 < \nu(X) < +\infty$, and let $\tau$ denote the restriction of $\nu \llcorner X$ to just Borel sets. This $\tau$ is a finite Borel measure on $\mathbb{R}^m$ whose point masses lie in a countable set $S$. The restriction of $\tau$ to $\mathbb{R}^m \setminus$ is thus atomless, so universal nullity gives $\nu(X \setminus S) \leq \tau^*(X \setminus S) = 0$. Deleting $X \setminus S$ thus leaves a countable set. So, both upper dimensions of $\nu \llcorner X$ are zero.
+
+On the other hand, $m = \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X \leq m$, so $X$ is {term}`weakly regular` and thus has optimal oracles of both kinds by the fifth part of Theorem [%s](#theorem:optimal_oracles_sufficient). Finally, Proposition [%s](#proposition:optimality_dimension_properties), 
+
+$$
+\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X = m = \dim_{\operatorname{P}} X = \operatorname{Dim}_{\operatorname{opt}} X.
+$$
 :::
 
-So weak regularity supplies optimal Hausdorff oracles even for sets that lose all their dimension under the deletion of $\mu$-null sets (Theorem [%s](#theorem:frostman_regular_iff_measure_regular))—a genuinely different route not explained by the regularities-via-Frostman measures described here.
+In particulr, weak regularity supplies optimal oracles even for sets which lose all their dimension under the deletion of $\mu$-null sets (constituting another proof of Theorem [%s](#theorem:frostman_regular_iff_measure_regular)). We've shown a genuinely different route not explained by the regularities-via-Frostman measures described here.
 
 The remaining inequality $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$ is strict for the sets of Theorem [%s](#theorem:optimal_oracles_AC_CH), assuming the Axiom of Choice and the Continuum Hypothesis.
 
@@ -584,12 +617,22 @@ For every $X \subseteq \mathbb{R}^m$,
 
 $$
 \begin{aligned}
-\dim_{\operatorname{cap}} X \leq \dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X.
+\dim_{\operatorname{cap}} X &\leq \dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X,\\
+\dim_{\operatorname{cap}} X &\leq \dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X \leq \operatorname{Dim}_{\operatorname{opt}} X \leq \dim_{\operatorname{P}} X.
 \end{aligned}
 $$
-
-Under the Axiom of Choice, the first two inequalities may be strict. Under additionally the Continuum Hypothesis, so may the third. Meanwhile, the separation of Hausdorff and {term}`packing dimensions <Packing dimension>` can even be exhibited by compact sets.
 :::
+
+Under the Axiom of Choice, the first two inequalities in Theorem [%s](#theorem:four_dimensions) may be strict. Additionally under the Continuum Hypothesis, so may the separations between each optimality dimension and its corresponding fractal dimension. Meanwhile, the separation of Hausdorff and packing dimensions can even be exhibited by compact sets. 
+
+Finally, these chains remain separate because there is no way in general to order $\dim_{\operatorname{H}}$ and $\operatorname{Dim}_{\operatorname{opt}}$. In one direction, there exists a compact set $X$ having packing dimension strictly greater than Hausdorff dimension and, by Theorem [%s](#theorem:optimal_oracles_sufficient), necessarily having optimal packing oracles:
+$$
+\dim_{\operatorname{H}} X < \dim_{\operatorname{P}} X = \operatorname{Dim}_{\operatorname{opt}} X.
+$$
+In the other direction, under $\mathsf{AC + CH}$, the construction in Corollary [%s](#corollary_optimality_regularity_under_set_theory_axioms) gives
+$$
+\dim_{\operatorname{opt}} X = \operatorname{Dim}_{\operatorname{opt}} X = 0 < \dim_{\operatorname{H}} X < \dim_{\operatorname{P}} X = m.
+$$
 
 We've also shown how:
 
@@ -599,7 +642,7 @@ We've also shown how:
 
 On this page, we have explored how fractal dimension via {term}`Frostman measures <Frostman measure>` compares to that via optimal oracles. Looking at Theorem [%s](#theorem:four_dimensions), the classical measure-theoretic picture offered on this page sits entirely on the left end of this chain of inequalities.
 
-Compare the forms of Frostman and optimality dimension (where we appeal to the alternative characterization in Theorem [%s](#theorem:frostman_regular_iff_measure_regular) of Frostman dimension in terms of upper Hausdorff dimension):
+Compare the forms of Frostman and Hausdorff optimality dimension (where we appeal to the alternative characterization in Theorem [%s](#theorem:frostman_regular_iff_measure_regular) of Frostman dimension in terms of upper Hausdorff dimension):
 
 $$
 \begin{aligned}
@@ -612,4 +655,4 @@ Each involves evaluating the Hausdorff dimension of the remainder of $X$ after s
 
 Using the oracle from the third part of Proposition [%s](#proposition:optimality_dimension_properties) (in which $A$ lower-semicomputes $\mu$), it holds that $N_X(A, B, \varepsilon)$ is $\mu$-null. This yielded $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$. But Proposition [%s](#proposition:universally_null_example) shows that restricting the allowed deletions genuinely enlarges the class of regular sets.
 
-It is from this perspective that we say: it is apparent that any classical characterization of optimal oracles will have to live in the gap between $\dim_{\operatorname{Frost}}$ and $\dim_{\operatorname{H}}$.
+It is from this perspective that we say: it is apparent that any classical characterization of optimal oracles will have to make sense of this discrepancy in which null sets we subtract.
