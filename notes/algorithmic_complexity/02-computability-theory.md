@@ -88,11 +88,11 @@ The Fundamental Theorem of effective descriptive set theory states that for any 
 
 Further note that these pointclass hierarchies have equivalents under second-order arithmetic: the **analytical sets** $\bigcup_{\alpha < \omega} \Sigma^1_\alpha$ and the **projective sets** $\bigcup_{\alpha < \omega} \boldsymbol{\Sigma}^1_\alpha$. Note that the [**analytic sets**](https://en.wikipedia.org/wiki/Analytic_set) sit at the level $\boldsymbol{\Sigma}^1_1$.
 
-The definability hierarchies of descriptive set theory are useful for studying GMT. In particular, in light of their definitions, fractal dimensions often admit results at the second level of the (lightface) Borel hierarchy. For instance, besides Hitchcock's Correspondence Principle [%s](#theorem:correspondence_principle_for_H_dimension), we might cite a standard GMT result:
+The definability hierarchies of descriptive set theory are useful for studying GMT. Fractal dimensions often admit results at lowest levels of the lightface and boldface Borel hierarchies. For instance, we will see Hitchcock's Correspondence Principle [%s](#theorem:correspondence_principle_for_H_dimension) for Hausdorff dimension. Or, by Propositions [%s](#proposition:hausdorff_g_delta_hull) and [%s](#proposition:packing_borel_hull), every set has a $\boldsymbol{\Pi}^0_2$ (i.e., $G_\delta$) superset of the same Hausdorff dimension and a $\boldsymbol{\Pi}^0_3$ (i.e., $F_{\sigma \delta}$) superset of the same packing dimension. What can be said about subsets? 
 
-:::{prf:theorem} Cf. Theorem 1 of {cite:t}`Stu21`
+:::{prf:theorem} Cf. Theorem 1 of {cite:t}`Stu21` and {cite:t}`JP95`
 :label: theorem:Sigma_0_2_subsets_dimension
-Every analytic set has a $\boldsymbol{\Sigma}^0_2$-definable (i.e., $F_\sigma$) subset with the same Hausdorff dimension.
+Every analytic subset of a complete, separatable metric space contains a single $\boldsymbol{\Sigma}^0_2$ (i.e., $F_\sigma$) subset with the same Hausdorff and packing dimensions.
 :::
 
-Similar holds for packing dimension {cite:p}`JP95`.
+In either case, take a countable union of compact subsets whose dimensions approach that of the analytic set, using Theorem [%s](#theorem:compact_non_null_compact_s_set_subset).

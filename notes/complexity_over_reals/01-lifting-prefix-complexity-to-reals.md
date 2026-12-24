@@ -58,7 +58,7 @@ Let $X \subseteq \mathbb{R}^m$, and suppose $x \in X \cap \mathbb{Q}^m$ satisfie
 
 ## Results on Lifted Conditional Complexity
 
-We recall two lemmas about $K_{r \mid s}$ known as its **linear sensitivities**.
+We recall two lemmas about $K_{r \mid s}$ known as its *linear sensitivities*.
 
 :::{prf:lemma} Linear Sensitivity of $K_r$ in $r$; Lemma 3.8 of {cite:t}`CL14`
 :label: lemma:linearity_r_no_condition
@@ -80,7 +80,7 @@ For all $m, n \in \omega$, there exists $c \in \omega$ such that for all $x \in 
 :::{div}
 :class: roman-list
 1. $K_r(x \mid q) \leq K_{r + \Delta r}(x \mid q) \leq K_{r}(x \mid q) + m \Delta r + 2 \log(1 + \Delta r) + K(r, \Delta r) + c$;
-1. $K_{r \mid s}(x \mid y) \geq K_{r \mid s + \Delta s}(x \mid y) \geq K_{r \mid s}(x \mid y) - n \Delta s - 2 \log(1 + \Delta s) + K(s, \Delta s) + c$.
+1. $K_{r \mid s}(x \mid y) \geq K_{r \mid s + \Delta s}(x \mid y) \geq K_{r \mid s}(x \mid y) - n \Delta s - 2 \log(1 + \Delta s) - K(s, \Delta s) - c$.
 :::
 ::::
 
@@ -173,7 +173,7 @@ H_r(x) := \min \set{K(\ulcorner Q \urcorner)}{Q \in \mathcal{Q}^m \text{ and } Q
 \end{aligned}
 $$
 
-(or $+\infty$ if the minimum is taken over $\varnothing$) denote another lift of complexity to points in $\mathbb{R}^m$. Intuitively, this definition captures the idea that a point is *simple* if there are always sufficiently simple dyadic cubes in its vicinity. Clearly, $H_r(x) \geq^+ K_r(x)$, as any dyadic cube $Q \subseteq B_{2^{-r}}(x)$ has its center in $B_{2^{-r}}(x)$, too. In fact, these two notions do not significantly differ.
+(or $+\infty$ if the minimum is taken over $\emptyset$) denote another lift of complexity to points in $\mathbb{R}^m$. Intuitively, this definition captures the idea that a point is *simple* if there are always sufficiently simple dyadic cubes in its vicinity. Clearly, $H_r(x) \geq^+ K_r(x)$, as any dyadic cube $Q \subseteq B_{2^{-r}}(x)$ has its center in $B_{2^{-r}}(x)$, too. In fact, these two notions do not significantly differ.
 
 :::{prf:proposition}
 :label: prop:H_and_K_Euclidean
@@ -216,7 +216,7 @@ G_r(x) := \min \set{K(\ulcorner Q \urcorner)}{x \in Q \in \mathcal{Q}^m \text{ a
 \end{aligned}
 $$
 
-(or $+\infty$ if the minimum is taken over $\varnothing$). Intuitively, this definition captures the idea that a point is *simple* if there are sufficiently small and simple dyadic cubes covering it. Compared to $H_r(x)$, the fourth notion $G_r(x)$ minimizes prefix complexity over a smaller class of dyadic cubes, since $x \in Q$ and $\diam(Q) \leq 2^{-r}$ imply $Q \subseteq B_{2^{-r}}(x)$, but not vice versa. Nevertheless, we observe asymptotic coincidence between the two notions.
+(or $+\infty$ if the minimum is taken over $\emptyset$). Intuitively, this definition captures the idea that a point is *simple* if there are sufficiently small and simple dyadic cubes covering it. Compared to $H_r(x)$, the fourth notion $G_r(x)$ minimizes prefix complexity over a smaller class of dyadic cubes, since $x \in Q$ and $\diam(Q) \leq 2^{-r}$ imply $Q \subseteq B_{2^{-r}}(x)$, but not vice versa. Nevertheless, we observe asymptotic coincidence between the two notions.
 
 :::{prf:proposition}
 :label: prop:G_and_K_Euclidean
@@ -379,7 +379,7 @@ K^A(\ulcorner Q \urcorner) \leq^+ -\log m(Q) =^+ -\log \nu(Q) + K(r),
 \end{aligned}
 $$
 
-where the constant may depend on $M$ and $\nu$, but not on $Q$. Finally, let $d := \ceil{\frac{1}{2} \log n}$. From $\ulcorner Q_r(x) \urcorner$ and the $nd$-bit index of $Q_{r+d}(x)$ among the $2^{nd}$ cubes of $\mathcal{Q}^n_{r+d}$ inside $Q_r(x)$, we can compute the center $q$ of $Q_{r+d}(x)$, which satisfies $\norm{x - q} \leq \frac{\sqrt{n}}{2} 2^{-(r + d)} \leq 2^{-r}$. So $K^A_r(x) \leq^+ K^A(\ulcorner Q_r(x) \urcorner)$. (Passing through the set $Q_r(x)$ and Lemma [%s](#lemma:cube_vs_point_complexity) instead would cost a second $K(r)$, since the code $\ulcorner Q_r(x) \urcorner$ already knows $r$ but a rational point of $Q_r(x)$ does not.)
+where the constant may depend on $M$ and $\nu$, but not on $Q$. Finally, let $d := \ceil{\frac{1}{2} \log n}$. From $\ulcorner Q_r(x) \urcorner$ and the $nd$-bit index of $Q_{r+d}(x)$ among the $2^{nd}$ cubes of $\mathcal{Q}^n_{r+d}$ inside $Q_r(x)$, we can compute the center $q$ of $Q_{r+d}(x)$, which satisfies $\norm{x - q} \leq \frac{\sqrt{n}}{2} 2^{-(r + d)} \leq 2^{-r}$. So $K^A_r(x) \leq^+ K^A(\ulcorner Q_r(x) \urcorner)$. (Passing through the set $Q_r(x)$ and Lemma [%s](#lemma:cube_vs_point_complexity) instead would have costed an additional $K(r)$.)
 :::
 
 The reverse inequality fails pointwise: for Lebesgue measure $\lambda$ on $[0,1)^n$, we have $-\log \lambda(Q_r(x)) = nr$ for every $x \in [0,1)^n$, while $K_r(x) = O(\log r)$ whenever $x$ is computable. But it does hold almost everywhere!
@@ -435,4 +435,4 @@ In summary, we have shown a number of results for lifts of Kolmogorov complexity
 - $K_r(x) := K(B_{2^{-r}}(x)) = -\log \boldsymbol{\kappa}(B_{2^{-r}}(x)) =^+ -\log \Pi_{\mathbf{m}}(B_{2^{-r}}(x))$.
 - The other lifts: $K(x \upharpoonright r)$, $H_r(x)$, $G_r(x)$, $K(Q_r(x))$, and $L^{\mathbf{U}}_r(x)$ agree with $K_r(x)$ up to logarithmic factors in $r$. 
 - $\mu_{\mathbf{m}}$ agrees with $K_r(x)$ up to logarithmic factors *on dyadic cubes*.
-- Finite Borel measures will have $-\log \nu(Q_r(x))$ agree with $K^A_r(x)$ up to logarithmic factors for almost every $x$ and $r$ and for all sufficiently strong oracles.
+- Finite Borel measures will have $-\log \nu(Q_r(x))$ agree with $K^A_r(x)$ up to logarithmic factors for $\nu$-almost every $x$, sufficiently large $r$, and all sufficiently strong oracles (i.e., for any oracle which lower-semicomputes $\nu$ on the dyadic cubes).

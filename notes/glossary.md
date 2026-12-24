@@ -160,6 +160,9 @@ Exact packing gauge
 Expansive map
 : A map $f$ on Cantor space is $\alpha$-expansive if, for all but finitely many $r$, the first $r$ bits of an input determine at least $\alpha \cdot r$ bits of its output. See Section [%s](#section:Effective_Dimension_under_Uniformly_Continuous_Maps).
 
+Exponentially null
+: A set strongly covered by unions dyadic cubes at a certain depth $r$, satisfying $\sum_r 2^{\varepsilon r} \mu(\text{cube}) < +\infty$ for some rate $\varepsilon > 0$. See Definition [%s](#definition:exponentially_null).
+
 Extension
 : A string $\tau$ extends $\sigma$ ($\sigma \preceq \tau$) if it agrees with $\sigma$ on every position of $\sigma$; a proper extension is one with $\sigma \neq \tau$. See the [Notation](#section:Notation) page.
 
@@ -320,16 +323,16 @@ Optimal cover
 : A cover of a set of strings whose direct weight equals the vehement weight of the set. See Definition [%s](#definition:optimal_cover).
 
 Optimal Hausdorff oracle
-: A Hausdorff oracle $A$ for $X$ such that, for every oracle $B$ and $\varepsilon > 0$, some $x \in X$ has $\dim^{A,B}(x) \geq \dim_{\operatorname{H}}(X) - \varepsilon$ and $K^{A,B}_r(x) \geq K^A_r(x) - \varepsilon r$ for all but finitely many $r$. See Definition [%s](#definition:optimal_oracles).
+: A Hausdorff oracle $A$ for $X$ such that, for every oracle $B$ and $\varepsilon > 0$, some $x \in X$ has $\dim^{A, B}(x) \geq \dim_{\operatorname{H}}(X) - \varepsilon$ and $K^{A, B}_r(x) \geq K^A_r(x) - \varepsilon r$ for all but finitely many $r$. See Definition [%s](#definition:optimal_oracles).
 
 Optimal packing oracle
-: The packing analogue of an optimal Hausdorff oracle, using packing oracles, $\operatorname{Dim}$, and $\dim_{\operatorname{P}}$. See Definition [%s](#definition:optimal_oracles).
+: A packing oracle $A$ for which every $B$ and $\varepsilon > 0$ admit $x \in X$ with $\operatorname{Dim}^{A, B}(x) \geq \dim_{\operatorname P} X - \varepsilon$ and $K_r^{A, B}(x) \geq K_r^A(x) - \varepsilon r$ for all sufficiently large $r$. See Definition [%s](#definition:optimal_oracles).
 
 Optimality dimension
-: The quantity $\dim_{\operatorname{opt}} X := \sup_A \inf_{B, \varepsilon > 0} \dim_{\operatorname{H}}(X \setminus N_X(A, B, \varepsilon))$, measuring how much of $X$'s Hausdorff dimension a single oracle can preserve against every additional oracle. See Definition [%s](#definition:optimality_dimension).
+: The Hausdorff and packing optimality dimensions, $\dim_{\operatorname{opt}}X$ and $\operatorname{Dim}_{\operatorname{opt}}X$, measure the Hausdorff or packing dimension a single oracle can preserve against all improvement sets. See Definition [%s](#definition:optimality_dimension).
 
 Optimality-regular
-: A set $X \subseteq \mathbb{R}^m$ whose optimality and Hausdorff dimensions agree ($\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$); equivalently, a set with optimal Hausdorff oracles. See Definition [%s](#definition:optimality_dimension) and Proposition [%s](#proposition:optimality_dimension_properties).
+: A set $X$ is Hausdorff optimality-regular if $\dim_{\operatorname{opt}} X = \dim_{\operatorname H} X$, and packing optimality-regular if $\operatorname{Dim}_{\operatorname{opt}} X = \dim_{\operatorname P} X$. For nonempty $X$, each condition is equivalent to having the corresponding optimal oracles. See Definition [%s](#definition:optimality_dimension) and Proposition [%s](#proposition:optimality_dimension_properties).
 
 Oracle
 : Extra information, given as a finite or infinite binary string (an infinite tape of data), that an oracle machine may consult during a computation. See Section [%s](#section:Computability_Theory).
@@ -413,7 +416,7 @@ Restriction
 : The outer measure $\mu \llcorner X : E \mapsto \mu(E \cap X)$ obtained by restricting an outer measure $\mu$ to a set $X$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
 s-set
-: A set for which the dimension function $h_s : t \mapsto t^s$ is an exact Hausdorff gauge; that is, a set $X$ with $0 < \mathcal{H}^s(X) < \infty$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
+: For $s > 0$, a set for which the dimension function $h_s : t \mapsto t^s$ is an exact Hausdorff gauge. Equivalently, a set $X$ with $0 < \mathcal{H}^s(X) < +\infty$. See Section [%s](#section:Measures_and_Hausdorff_Dimension).
 
 Selection
 : Any procedure for selecting or preferring a hypothesis. See Section [%s](#reasoning:primitives).

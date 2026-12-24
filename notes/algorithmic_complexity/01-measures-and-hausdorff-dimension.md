@@ -40,10 +40,8 @@ $$
 \end{aligned}
 $$
 
-Then, $\mathcal{H}^\rho$ is an outer measure on $\Omega$.
+We call $\mathcal{H}^\rho_\delta$ the **$\rho$-dimensional $\delta$-content** measure, and $\mathcal{H}^\rho$ the **Method II outer measure associated to the premeasure $\rho$**.
 :::
-
-We call $\mathcal{H}^\rho$ the **Method II outer measure associated to the premeasure $\rho$**. And for each $\delta > 0$, we also call $\mathcal{H}^\rho_\delta$ the **$\rho$-dimensional $\delta$-content** measure.
 
 An outer measure $\mu$ on a metric space is **metric** if $\mu(E \cup F) = \mu(E) + \mu(F)$ whenever $E$ and $F$ are a positive distance apart. Every Method II outer measure is metric: if $E$ and $F$ are a distance $d > 0$ apart, then no set of diameter less than $d$ meets both, so $\mathcal{H}^\rho_\delta(E \cup F) = \mathcal{H}^\rho_\delta(E) + \mathcal{H}^\rho_\delta(F)$ for every $\delta < d$. By Carathéodory's criterion, an outer measure is metric if and only if every Borel set $B$ is **$\mu$-measurable**, meaning $\mu(E) = \mu(E \cap B) + \mu(E \setminus B)$ for every $E$.
 
@@ -69,13 +67,29 @@ $$
 
 ### Hausdorff Measures
 
-An important class of outer measures on any metric space $(\Omega, d)$ are the **Hausdorff outer measures**, which are those Method II outer measures induced from premeasures whose values depend only on the diameter of the set. First, declare a **dimension function** (a.k.a., **gauge**) to be any non-negative, non-decreasing, continuous-on-the-right function $h$ defined on all non-negative real numbers and satisfying $h(t) = 0 \iff t = 0$. One may associate to any dimension function $h$ its **Hausdorff premeasure** defined on all $X \subseteq \Omega$ as follows:
+An important class of outer measures on any metric space $(\Omega, d)$ are the *Hausdorff outer measures*, which are those Method II outer measures induced from premeasures whose values depend only on the diameter of the set. 
+
+:::{prf:definition}
+:label: definition_dimension_function
+A **dimension function** (a.k.a., **gauge**) is any non-negative, non-decreasing, continuous-on-the-right function $h$ defined on all non-negative real numbers and satisfying 
+$$
+h(t) = 0 \iff t = 0.
+$$
+:::
+
+One may associate to any dimension function a premeasure: 
+
+:::{prf:definition}
+:label: definition_Hausdorff_premeasure
+
+If $h$ is a dimension function, define its **Hausdorff premeasure** on the metric space $(\Omega, d)$ by:
 
 $$
 \begin{aligned}
 \rho_h(X) := (h \circ \diam_d)(X).
 \end{aligned}
 $$
+:::
 
 Denote by $\mathcal{H}^h := \mathcal{H}^{\rho_h}$ the Hausdorff outer measure associated to $h$.
 
@@ -99,15 +113,24 @@ $$
 
 Essential to fractal geometry is the family of **$s$-dimensional Hausdorff premeasures** $\rho_s := \rho_{h_s}$, where $h_s : t \mapsto t^s$ is the dimension function associated to $s \geq 0$. If $\delta > 0$, let $\mathcal{H}^s_{\delta} := \mathcal{H}^{\rho_s}_\delta$ denote the **$s$-dimensional Hausdorff $\delta$-content**, and $\mathcal{H}^s := \mathcal{H}^{\rho_s}$ the **$s$-dimensional Hausdorff outer measure**.
 
-For any outer measure $\mu$ on a metric space $(\Omega, d)$, we say a set $X \subseteq \Omega$ is **$\mu$-null** if $\mu(X) = 0$. Any $\mathcal{H}^s$-null $X$ is also called **$s$-null**. And, if $\mu$ and $\nu$ are outer measures on $\Omega$, then $\nu$ is said to be **absolutely continuous** with respect to $\mu$, written $\nu \ll \mu$, if every $\mu$-null set is also $\nu$-null. A set $X \subseteq \Omega$ is **$\mu$-conull** if $\Omega \setminus X$ is $\mu$-null. More generally, a subset $Y \subseteq X$ is **$\mu$-conull in $X$** if $X \setminus Y$ is $\mu$-null. 
+:::{prf:definition}
+:label: definition_null
+Let $\mu$ and $\nu$ be outer measures on the metric space $(\Omega, d)$, and $X, Y \subseteq \Omega$.
+
+$X$ is **$\mu$-null** if $\mu(X) = 0$. And $\nu$ is **absolutely continuous** with respect to $\mu$, written $\nu \ll \mu$, if every $\mu$-null set is also $\nu$-null.  
+
+$X$ is **$\mu$-conull** if $\Omega \setminus X$ is $\mu$-null. More generally, a subset $Y \subseteq X$ is **$\mu$-conull in $X$** if $X \setminus Y$ is $\mu$-null.
+:::
+
+In particular, it is common to call $X$ **$s$-null** if $\mathcal{H}^s(X) = 0$. 
 
 ### Hausdorff Dimension
 
-Suppose $\mathcal{H}^s(X) < \infty$ for some $s \geq 0$. This implies that $X$ is $s_+$-null for any $s_+ > s$ too. Alternatively, if $\mathcal{H}^s(X) > 0$ for some $s \geq 0$, then it must be that $\mathcal{H}^{s_-}(X) = \infty$ for all $0 \leq s_- < s$. So, the shape of the function $s \mapsto \mathcal{H}^s(X)$ is either constant with value $0$ or $\infty$, or a step from $\infty$ to $0$ (where, at the critical value of $s$ where the step occurs, $\mathcal{H}^s(X)$ could take on any value in $[0, \infty]$). This motivates the following definition for the **Hausdorff dimension** of a set $X$ {cite:p}`Hau19; Fal90`:
+Suppose $\mathcal{H}^s(X) < \infty$ for some $s \geq 0$. This implies that $X$ is $s_+$-null for any $s_+ > s$ too. Alternatively, if $\mathcal{H}^s(X) > 0$ for some $s \geq 0$, then it must be that $\mathcal{H}^{s_-}(X) = \infty$ for all $0 \leq s_- < s$. So, the shape of the function $s \mapsto \mathcal{H}^s(X)$ is either constant with value $0$ or $\infty$, or a step from $\infty$ to $0$ (where, at the critical value of $s$ where the step occurs, $\mathcal{H}^s(X)$ could take on any value in $[0, \infty]$). This motivates the following definition for the *Hausdorff dimension* of a set $X$ {cite:p}`Hau19; Fal90`:
 
 :::{prf:definition}
 :label: definition:Hausdorff_dimension
-The **Hausdorff dimension** of $X \subseteq \Omega$ is
+The **Hausdorff dimension** of a set $X \subseteq \Omega$ is
 $$
 \begin{aligned}
 \dim_{\operatorname{H}} X := \inf\set{s \geq 0}{\text{$X$ is $s$-null}},
@@ -116,13 +139,43 @@ $$
 or $+\infty$ if the infimum is taken over the empty set.
 :::
 
+Hausdorff dimension is defined for arbitrary sets. But how much could we simplify a set without changing its Hausdorff dimension? The closure of a set may not have the same Hausdorff dimension: e.g., $\mathbb{Q} \cap [0,1]$ has Hausdorff dimension zero, whereas its closure has dimension one. But, the Hausdorff dimension of a set *does* match the smallest Hausdorff dimension of a $G_\delta$ covers of that set. Recall that a $G_\delta$ set is a countable intersection of open sets.
+
+:::{prf:proposition}
+:label: proposition:hausdorff_g_delta_hull
+Let $X \subseteq \Omega$. 
+
+1. If $X$ is $s$-null for some $s > 0$, then $X$ is contained in an $s$-null $G_\delta$ set.
+2. In particular,
+   $$
+   \dim_{\operatorname{H}} X
+   = \min \set{\dim_{\operatorname{H}} G}{X \subseteq G,\ G \text{ is } G_\delta}.
+   $$
+:::
+
+:::{dropdown} Proof
+1. For each $n \geq 1$, choose a countable open cover $\mathcal{U}_n$ of $X$ with
+   $$
+   \diam U \leq 2^{-n} \quad (U \in \mathcal{U}_n),
+   \qquad \sum_{U \in \mathcal{U}_n} (\diam U)^s < 2^{-n}.
+   $$
+   Such an open cover can always be constructed because any set may be enlarged to a small neighborhood of itself while controlling its diameter and $s$-weight.
+
+   Put $G := \bigcap_{n \geq 1} \bigcup \mathcal{U}_n$. Of course, $G$ is $G_\delta$. Notice $X \subseteq G$ and that each $\mathcal{U}_n$ covers $G$. Thus $\mathcal{H}^s_{2^{-n}}(G) < 2^{-n}$ for every $n$, giving $\mathcal{H}^s(G) = 0$.
+
+2. Let $s = \dim_{\operatorname{H}} X$. If $s = +\infty$, take $G = \Omega$. Otherwise apply the first part at each exponent $s_n := s + 1/n$ to obtain the $G_\delta$ sets $G_n \supseteq X$ with $\mathcal{H}^{s_n}(G_n) = 0$. Denoting their intersection by $G$, which is again $G_\delta$, we see for every $n \geq 1$:
+   $$
+   s = \dim_{\operatorname{H}} X \leq \dim_{\operatorname{H}} G \leq \dim_{\operatorname{H}} G_n \leq s + \frac{1}{n}.
+   $$
+:::
+
 ## Packing
 
 Now we introduce another fractal measure and dimension variant based on *packing* sets by balls.
 
 ### Packing Measures
 
-Packing measures are dual to Hausdorff measures: rather than the cheapest fine cover of a set, they record the most expensive fine packing by balls centered in the set {cite:p}`Tri82`.
+Packing measures are dual to Hausdorff measures: rather than measuring the cheapest way to finely cover a set, they record the most expensive way to finely pack a set by balls centered in the set {cite:p}`Tri82`.
 
 :::{prf:definition}
 :label: definition:packing_measure
@@ -143,8 +196,9 @@ $$
 \mathcal{P}^h(X) := \mathcal{H}_{\text{I}}^{\mathcal{P}^h_0}(X) = \inf \set{\sum_n \mathcal{P}^h_0(X_n)}{X \subseteq \textstyle\bigcup_n X_n}.
 \end{aligned}
 $$
-Write $\mathcal{P}^s := \mathcal{P}^{h_s}$ for the **$s$-dimensional packing outer measure**.
 :::
+
+We will write $\mathcal{P}^s := \mathcal{P}^{h_s}$ for the **$s$-dimensional packing outer measure**.
 
 The intermediate premeasure $\mathcal{P}^h_0$ is not necessarily countably subadditive. For example, packings of $[0,1] \subseteq \mathbb{R}$ by intervals give $\mathcal{P}^1_0(\mathbb{Q} \cap [0,1]) = \mathcal{P}^1_0([0,1]) = 1$, since such packings can be recentered at nearby rationals at arbitrarily small cost. But this is not reflected in the cost of packing a singleton: $\mathcal{P}^1_0(\seq{q}) = 0$ using a single, arbitrarily small ball. Hence $\mathcal{P}^1(\mathbb{Q} \cap [0,1]) = 0$. It is for this reason that we employ Method I for developing packing dimension.
 
@@ -152,7 +206,7 @@ However, $\mathcal{P}^h$ is a metric outer measure. If $E$ and $F$ are a distanc
 
 ### Packing dimension
 
-It is straightforward to see that, much like Hausdorff measures, $\mathcal{P}^s_0(X) < \infty$ implies $\mathcal{P}^{s_+}_0(X) = 0$ whenever $s_+ > s$. So $\mathcal{P}^s(X) < \infty$ implies $\mathcal{P}^{s_+}(X) = 0$ for all $s_+ > s$. This motivates the following definition of another fractal dimension:
+It is straightforward to see that, much like Hausdorff measures, $\mathcal{P}^s_0(X) < +\infty$ implies $\mathcal{P}^{s_+}_0(X) = 0$ whenever $s_+ > s$. So $\mathcal{P}^s(X) < +\infty$ implies $\mathcal{P}^{s_+}(X) = 0$ for all $s_+ > s$. This motivates the definition of *packing dimension*:
 
 :::{prf:definition}
 :label: definition:packing_dimension
@@ -164,16 +218,24 @@ $$
 $$
 :::
 
-While packing dimension was originally introduced in {cite:t}`Tri82` via packing measures, there is an equivalent characterization as the modified upper box-counting dimension {cite:p}`Fal90`.
+While packing dimension was originally introduced in {cite:t}`Tri82` via packing measures, there is an equivalent characterization as the *modified upper box-counting dimension* {cite:p}`Fal90`.
 
 :::{prf:definition}
 :label: definition:delta_ball_covering_number
-For any totally bounded set $X \subseteq \Omega$ and $\delta > 0$, define the **$\delta$-ball covering number** of $X$ to be
-$$
-\begin{aligned}
-N(X, \delta) := \min \set{\abs{Y}}{\text{$Y$ is a finite set of open $\delta$-balls covering $X$}}.
-\end{aligned}
-$$
+
+1. For a totally bounded $X \subseteq \Omega$ and $\delta > 0$, the **$\delta$-ball covering number** of $X$ is defined as
+   $$
+   \begin{aligned}
+   N(X, \delta) := \min \set{\abs{Y}}{\text{$Y$ is a collection of open $\delta$-balls covering $X$}}.
+   \end{aligned}
+   $$
+2. For a bounded $X \subseteq \mathbb{R}^m$ and $r \in \omega$, the **$r$-dyadic covering number** of $X$ is defined as 
+   $$
+   \begin{aligned}
+   N_r(X) &:=  \min \set{\abs{Y}}{\text{$Y$ is a collection of depth-$r$ dyadic cubes covering $X$}}\\
+   &= \abs{\set{Q \in \mathcal{Q}^m_r}{Q \cap X \neq \emptyset}}.
+   \end{aligned}
+   $$
 :::
 
 :::{prf:definition}
@@ -181,24 +243,75 @@ $$
 The **upper box-counting dimension** of a non-empty totally bounded set $X \subseteq \Omega$ is
 $$
 \begin{aligned}
-\overline{\dim}_{\operatorname{B}}(X) := \limsup_{\delta \to 0^+} \frac{\log N(X, \delta)}{-\log \delta}.
+\overline{\dim}_{\operatorname{B}} X := \limsup_{\delta \to 0^+} \frac{\log N(X, \delta)}{-\log \delta}.
 \end{aligned}
 $$
 :::
 
+For a nonempty and bounded $X \subseteq \mathbb{R}^m$, each open $2^{-r}$-ball meets at most $3^m$ depth-$r$ cubes, and each such cube is covered by at most a constant $C_m$ number of these balls (where the constant depends on $m$). Thus,
+
+$$
+3^{-m} N_r(X) \leq N(X, 2^{-r}) \leq C_m N_r(X).
+$$
+
+This gives
+$$
+\overline{\dim_{\operatorname{B}}} X = \limsup_{r \to \infty} \frac{\log N_r(X)}{r}.
+$$
+
 :::{prf:theorem} Cf. {cite:t}`Tri82` and {cite:t}`Fal90`
 :label: theorem:packing_dimension_box_characterization
-For every $X \subseteq \Omega$,
+For every nonempty $X \subseteq \Omega$, packing dimension is equivalently characterized as the **modified upper box-counting dimension**:
 $$
 \begin{aligned}
-\dim_{\operatorname{P}} X = \inf \set{\sup_{n \in \omega} \overline{\dim}_{\operatorname{B}}(X_n)}{\text{each $X_n \neq \varnothing$ is totally bounded, and } X \subseteq \textstyle\bigcup_n X_n}.
+\dim_{\operatorname{P}} X = \inf \set{\sup_{n \in \omega} \overline{\dim}_{\operatorname{B}}(X_n)}{\text{each $X_n \neq \emptyset$ is totally bounded, and } X \subseteq \textstyle\bigcup_n X_n}.
 \end{aligned}
 $$
 :::
 
 In particular, $\dim_{\operatorname{P}} X \leq \overline{\dim}_{\operatorname{B}}(X)$ for nonempty totally bounded $X$. Moreover, covering a totally bounded $X$ by $N(X, \delta)$ balls of diameter at most $2 \delta$ already shows $\mathcal{H}^s_{2 \delta}(X) \leq N(X, \delta) \cdot (2 \delta)^s$, so $\dim_{\operatorname{H}} X \leq \overline{\dim}_{\operatorname{B}}(X)$, too.
 
-This implies $\dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X$ for all $X \subseteq \Omega$. Simply cover $X$ by totally bounded sets and apply the countable stability of Hausdorff dimension.
+By countable stability of Hausdorff dimension and Theorem [%s](#theorem:packing_dimension_box_characterization), this implies $\dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X$ for all $X \subseteq \Omega$.
+
+Akin to Proposition [%s](#proposition:hausdorff_g_delta_hull), we ask whether there's a Borel superset of any set having the same packing dimension? Theorem [%s](#theorem:packing_dimension_box_characterization) suggests taking the closure of each *piece* of a cover separately. Recall that an $F_\sigma$ set is a countable union of closed sets, and an $F_{\sigma \delta}$ set is a countable intersection of $F_\sigma$ sets.
+
+:::{prf:proposition}
+:label: proposition:packing_borel_hull
+For every $X \subseteq \Omega$,
+$$
+\begin{aligned}
+\dim_{\operatorname{P}} X
+&= \inf \set{\dim_{\operatorname{P}} F}{X \subseteq F,\ F \text{ is } F_\sigma}\\
+&= \min \set{\dim_{\operatorname{P}} F}{X \subseteq F,\ F \text{ is } F_{\sigma \delta}}.
+\end{aligned}
+$$
+:::
+
+:::{dropdown} Proof
+If $X = \emptyset$, take $F = \emptyset$.
+
+If $\dim_{\operatorname{P}} X = +\infty$, take $F = \Omega$.
+
+Given $s > \dim_{\operatorname{P}} X$, use Theorem [%s](#theorem:packing_dimension_box_characterization) to cover $X$ by totally bounded sets $X_n$ with $\sup_n \overline{\dim}_{\operatorname{B}}(X_n) < s$. Define $F := \bigcup_n \overline{X_n}$, which is an $F_\sigma$ supserset of $X$. 
+
+It suffices to prove $\overline{\dim}_{\operatorname{B}}(\overline{X_n}) = \overline{\dim}_{\operatorname{B}}(X_n)$, since then
+$$
+\dim_{\operatorname{P}} X \leq \dim_{\operatorname{P}} F
+\leq \sup_n \overline{\dim}_{\operatorname{B}}(\overline{X_n}) < s.
+$$
+
+By assumption, each $X_n$ is nonempty and totally bounded. Thus, any finite cover of $X_n$ by open $\delta$-balls covers $\overline{X_n}$ once we double the radii. Thus
+$$
+N(X_n, 2\delta) \leq N(\overline{X_n}, 2\delta) \leq N(X_n, \delta),
+$$
+so $X_n$ and $\overline{X_n}$ have the same upper box-counting dimension.
+
+---
+
+Intersecting such supersets for a sequence of $s$ decreasing to $\dim_{\operatorname{P}} X$ proves the second equality.
+:::
+
+In fact, we can preserve both Hausdorff and packing dimensions at once. Intersect the two minimizing supersets from Propositions [%s](#proposition:hausdorff_g_delta_hull) and [%s](#proposition:packing_borel_hull). The intersection still contains $X$, so monotonicity gives both equalities.
 
 We adopt the terminology of {cite:t}`FS24` for when Hausdorff and packing dimensions agree:
 
@@ -211,7 +324,17 @@ $X$ is **weakly regular** if $\dim_{\operatorname{H}} X = \dim_{\operatorname{P}
 
 Consider now how some sets fall between the cracks of the power functions $h_s$: a set of Hausdorff dimension $s$ could have $\mathcal{H}^s(X) \in \seq{0, +\infty}$ (i.e., be $s$-null or have infinite $\mathcal{H}^s$-measure). In either case, no power function-based premeasure $h_{s'}$ assigns $X$ a positive, finite measure. Of course, a similar conundrum could occur for $\mathcal{P}^s(X)$. 
 
-Still, it's possible that some other dimension function manages to assign $X$ a finite, non-zero value. Call a dimension function $h$ an **exact Hausdorff gauge** for $X$ if $0 < \mathcal{H}^h(X) < +\infty$, and an **exact packing gauge** for $X$ if $0 < \mathcal{P}^h(X) < +\infty$. If $h_s$ is an exact Hausdorff gauge for $X$, it is common to call $X$ an **$s$-set**. Let's highlight one way of finding such sets:
+Still, it's possible that some other dimension function manages to assign $X$ a finite, non-zero value.
+
+:::{prf:definition}
+:label: definition_exact_gauges
+
+Let $h$ be a dimension function, and $X \subseteq \Omega$. 
+1. $h$ is an **exact Hausdorff gauge** for $X$ if $0 < \mathcal{H}^h(X) < +\infty$.
+2. $h$ is an **exact packing gauge** for $X$ if $0 < \mathcal{P}^h(X) < +\infty$.
+:::
+
+In particular, when $s > 0$, it is common to call $X$ an **$s$-set** if $h_s$ is an exact Hausdorff gauge for $X$. Let's highlight one way of finding such sets:
 
 :::{prf:theorem} Cf. {cite:t}`Bes52`, {cite:t}`Dav52`, {cite:t}`How95`, and {cite:t}`JP95`
 :label: theorem:compact_non_null_compact_s_set_subset
@@ -236,7 +359,7 @@ $$
 \end{aligned}
 $$
 
-The same holds when $h$ is an exact packing gauge for $X$, bounding $\dim_{\operatorname{P}}(X)$.
+The same holds when $h$ is an exact packing gauge for $X$, bounding $\dim_{\operatorname{P}} X$.
 
 :::
 
@@ -252,22 +375,24 @@ Similarly, if $\eta > \limsup_{t \to 0^+} \log h(t) / \log t$, then $h(t) \geq t
 $$
 \mathcal{H}^\eta(X) \leq \mathcal{H}^h(X) < \infty \implies \dim_{\operatorname{H}} X \leq \eta.
 $$
+
+For packing measures, apply the same inequalities at $t = 2r_i$ for every ball in a sufficiently fine packing. 
 :::
 
 :::{prf:definition}
 :label: definition:gauge_regularity
-$X$ is **Hausdorff gauge-regular** if some exact Hausdorff gauge $h$ for $X$ has 
-$$
-\liminf_{t \to 0^+} \frac{\log h(t)}{\log t} = \dim_{\operatorname{H}} X.
-$$
-
-Similarly, $X$ is **packing gauge-regular** if some exact packing gauge $h$ for $X$ has 
-$$ 
-\liminf_{t \to 0^+} \frac{\log h(t)}{\log t} = \dim_{\operatorname{P}}(X).
-$$
+Let $X \subseteq \Omega$.
+1. $X$ is **Hausdorff gauge-regular** if there is an exact Hausdorff gauge $h$ for $X$ with
+   $$
+   \liminf_{t \to 0^+} \frac{\log h(t)}{\log t} = \dim_{\operatorname{H}} X.
+   $$
+2. $X$ is **packing gauge-regular** if there is an exact packing gauge $h$ for $X$ with 
+   $$ 
+   \liminf_{t \to 0^+} \frac{\log h(t)}{\log t} = \dim_{\operatorname{P}} X.
+   $$
 :::
 
-In particular, every $s$-set is Hausdorff gauge-regular, as witnessed by $h_s$; likewise, every $X$ with $0 < \mathcal{P}^s(X) < +\infty$ is packing gauge-regular.
+In particular, for $s > 0$, every $s$-set is Hausdorff gauge-regular, as witnessed by $h_s$. Likewise, every $X$ with $0 < \mathcal{P}^s(X) < +\infty$ is packing gauge-regular.
 
 ## Dimensions of Measures
 
@@ -275,23 +400,33 @@ An outer measure inherits its fractal dimension from the sets that carry its mas
 
 :::{prf:definition}
 :label: definition:Hausdorff_dimension_of_a_measure
-Let $\mu$ be an outer measure on $\Omega$ with $\mu(\Omega) > 0$. The **lower** and **upper Hausdorff dimensions** of $\mu$ are
+Let $\mu$ be an outer measure on $\Omega$ with $\mu(\Omega) > 0$. 
 
-$$
-\begin{aligned}
-\underline{\dim}_{\operatorname{H}}(\mu) &:= \inf \set{\dim_{\operatorname{H}} E}{\text{$E$ is not $\mu$-null}}, \quad \text{and}\\
-\overline{\dim}_{\operatorname{H}}(\mu) &:= \inf \set{\dim_{\operatorname{H}} E}{\text{$E$ is $\mu$-conull}}.
-\end{aligned}
-$$
+1. The **lower Hausdorff dimension** of $\mu$ is:
+   $$
+   \underline{\dim}_{\operatorname{H}}(\mu) := \inf \set{\dim_{\operatorname{H}} E}{\text{$E$ is not $\mu$-null}}.
+   $$
 
-The **lower** and **upper packing dimensions** $\underline{\dim}_{\operatorname{P}}(\mu)$ and $\overline{\dim}_{\operatorname{P}}(\mu)$ are defined the same way with $\dim_{\operatorname{P}}$ in place of $\dim_{\operatorname{H}}$.
+2. The **upper Hausdorff dimensions** of $\mu$ is:
+   $$
+   \overline{\dim}_{\operatorname{H}}(\mu) := \inf \set{\dim_{\operatorname{H}} E}{\text{$E$ is $\mu$-conull}}.
+   $$
+
+The **lower** and **upper packing dimensions** $\underline{\dim}_{\operatorname{P}}(\mu)$ and $\overline{\dim}_{\operatorname{P}}(\mu)$ are defined the same way with $\dim_{\operatorname{P}}$ replacing $\dim_{\operatorname{H}}$.
 :::
 
 Intuitively, the lower Hausdorff dimension is small when at least *some* of its mass sits on a set of small dimension; whereas the upper Hausdorff dimension is small when *all* of its mass does. These definitions are usually stated for finite Borel measures over $\mathbb{R}^m$ {cite:p}`Fal97`.
 
-Notice that every $\mu$-conull set $E$ has $\mu(E) = \mu(\Omega) > 0$, so we always have $\underline{\dim}_{\operatorname{H}}(\mu) \leq \overline{\dim}_{\operatorname{H}}(\mu)$.
+Notice that every $\mu$-conull set $E$ has $\mu(E) = \mu(\Omega) > 0$, so we always have $\underline{\dim}_{\operatorname{H}}(\mu) \leq \overline{\dim}_{\operatorname{H}}(\mu)$, and similar for packing dimension.
 
-For an outer measure $\mu$ on $\Omega$ and a set $X \subseteq \Omega$, let the **restriction** of $\mu$ to $X$ be the outer measure $\mu \llcorner X : E \mapsto \mu(E \cap X)$. We can also relate the dimension of $\mu \llcorner X$ back to that of $X$. Fix $X \subseteq \Omega$ with $\mu(X) > 0$. Notice that a set $E$ is $(\mu \llcorner X)$-conull exactly when $E \cap X$ is $\mu$-conull in $X$, so
+:::{prf:definition}
+:label: restriction_of_measure
+Let $\mu$ be an outer measure on $\Omega$, and let $X \subseteq \Omega$. 
+
+The **restriction** of $\mu$ to $X$, written $\mu \llcorner X$, is the outer measure sending $E \mapsto \mu(E \cap X)$.
+:::
+
+We may relate the dimension of $\mu \llcorner X$ back to that of $X$. Suppose $\mu(X) > 0$. Notice that a set $E$ is $(\mu \llcorner X)$-conull exactly when $E \cap X$ is $\mu$-conull in $X$, so
 
 $$
 \begin{aligned}
@@ -301,26 +436,29 @@ $$
 \end{aligned}
 $$
 
-Equality here holds exactly when deleting a $\mu$-null set $N$ from $X$ never lowers its Hausdorff dimension. Let's introduce another regularity notion based on this equality:
+In fact, the infimum is attained simply by taking the union of a sequence of null sets approaching it. The same argument works for packing dimension.
+
+For either dimension, equality holds exactly when deleting a $\mu$-null set cannot cannot lower the set's dimension. This suggests the following regularity conditions.
 
 :::{prf:definition}
 :label: definition:measure_regular
-A set $X \subseteq \Omega$ is **Hausdorff measure-regular** if some metric outer measure $\mu$ on $\Omega$ with $0 < \mu(X) < +\infty$ has $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim_{\operatorname{H}} X$.
+Let $X \subseteq \Omega$. 
 
-**Packing measure-regularity** is analogously defined whenever $\overline{\dim}_{\operatorname{P}}(\mu \llcorner X) = \dim_{\operatorname{P}} X$.
+1. $X$ is **Hausdorff measure-regular** if there is some metric outer measure $\mu$ on $\Omega$ with $0 < \mu(X) < +\infty$ and $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim_{\operatorname{H}} X$.
+2.  $X$ is **packing measure-regular** if there is some metric outer measure $\mu$ on $\Omega$ with $0 < \mu(X) < +\infty$ and $\overline{\dim}_{\operatorname{P}}(\mu \llcorner X) = \dim_{\operatorname{P}} X$.
 :::
 
 The following proposition gives two sufficient conditions for measure-regularity:
 
-:::{prf:proposition} Implicit in the proof of Theorem 13 of {cite:t}`Stu21`
+:::{prf:proposition} Cf. Theorems 13 and 33 of {cite:t}`Stu21`
 :label: proposition:full_upper_dimension
-Let $X \subseteq \Omega$ with $s := \dim_{\operatorname{H}} X$, and let $\mu$ be an outer measure on $\Omega$ with $\mu(X) > 0$. Then, if either
+Let $X \subseteq \Omega$ with $s := \dim_{\operatorname{H}} X < +\infty$, and let $\mu$ be an outer measure on $\Omega$ with $\mu(X) > 0$. Then, if either
 1. $\mu \ll \mathcal{H}^{s - \varepsilon}$ for every $0 < \varepsilon \leq s$; or
 2. $\mathcal{H}^s \ll \mu$ and $\mathcal{H}^s(X) > 0$,
 
 we may conclude that $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) = \dim_{\operatorname{H}} X$. In particular, if $\mu$ is metric and $\mu(X) < +\infty$, then $X$ is Hausdorff measure-regular.
 
-The same holds with $\mathcal{P}$ and $\dim_{\operatorname{P}}$ throughout, concluding $X$ to be packing measure-regular.
+The same statements hold with $\mathcal{P}$ and $\dim_{\operatorname{P}}$ throughout, concluding $X$ to satisfy conditions of packing measure-regularity. In fact, the first condition can be swapped to $\mu \ll \mathcal{P}^s$ for slightly greater generality.
 :::
 
 :::{dropdown} Proof
@@ -330,9 +468,7 @@ We already have that $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) \leq s
 2. If $E$ is $(\mu \llcorner X)$-conull, i.e., $\mu(X \setminus E) = 0$, then $\mathcal{H}^s(X \setminus E) = 0$, so $0 < \mathcal{H}^s(X) \leq \mathcal{H}^s(X \cap E)$ and $\dim_{\operatorname{H}} E \geq s$. So $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X) \geq s$, too.
 :::
 
-{cite:t}`Stu21` assumes these two conditions, for a metric outer measure $\mu$ with $0 < \mu(X) < +\infty$, in his sufficient condition for the existence of optimal Hausdorff oracles.
-
-Note that while the first condition in Proposition [%s](#proposition:full_upper_dimension) additionally proves equality for lower Hausdorff dimension, the second condition does not control the lower dimension. To be concrete, suppose $s > 0$, that $\mathcal{H}^s(X) > 0$, and $x \in X$. Then $\mu := \mathcal{H}^s + \delta_x$ (where $\delta_x$ is the point mass at $x$) satisfies the second condition while $\underline{\dim}_{\operatorname{H}}(\mu \llcorner X) = 0$.
+Note that while the first condition in Proposition [%s](#proposition:full_upper_dimension) additionally proves equality for lower Hausdorff dimension, the second condition does not control the lower dimension. To be concrete, suppose $s > 0$, that $\mathcal{H}^s(X) > 0$, and $x \in X$. Then $\mu := \mathcal{H}^s + \delta_x$ (where $\delta_x$ is the point mass at $x$) satisfies the second condition while $\underline{\dim}_{\operatorname{H}}(\mu \llcorner X) = 0$. (The packing version follows by taking $s = \dim_{\operatorname{P}} X$ and supposing $\mathcal{P}^s(X) > 0$ instead.)
 
 Moreover, gauge-regularity implies measure-regularity.
 
@@ -340,15 +476,21 @@ Moreover, gauge-regularity implies measure-regularity.
 :label: proposition:gauge_regular_implies_regular
 Suppose $X \subseteq \Omega$ is Hausdorff gauge-regular, witnessed by the exact Hausdorff gauge $h$. Then, $\overline{\dim}_{\operatorname{H}}(\mathcal{H}^h \llcorner X) = \dim_{\operatorname{H}} X$. In particular, $X$ is Hausdorff measure-regular.
 
-Likewise, if $X$ is packing gauge-regular, witnessed by $h$, then $\overline{\dim}_{\operatorname{P}}(\mathcal{P}^h \llcorner X) = \dim_{\operatorname{P}} X$, and $X$ is packing measure-regular.
+Likewise, if $X$ is packing gauge-regular, as witnessed by $h$, then $\overline{\dim}_{\operatorname{P}}(\mathcal{P}^h \llcorner X) = \dim_{\operatorname{P}} X$, and $X$ is packing measure-regular.
 :::
 
 :::{dropdown} Proof
-We naturally have $0 < \mathcal{H}^h(X) < \infty$ since $h$ is exact for $X$. 
+Write $s = \dim_{\operatorname{H}} X$. We claim that the Method II metric outer measure $\mu = \mathcal{H}^h$ associated with $h$ witnesses $X$ being Hausdorff measure-regular. Since $\mathcal{H}^h$ is metric and $0 < \mathcal{H}^h(X) < +\infty$, it suffices to show that any $\mathcal{H}^h$-null deletion leaves dimension at least $s$. 
+
+For every $0< s_- < s$, the lower order of $h$ gives $h(t) \leq t^{s-}$ for all sufficiently small $t > 0$. Comparing fine covers gives $\mathcal{H}^h \leq \mathcal{H}^{s_-}$. Thus, the remainder has positive $\mathcal{H}^{s_-}$-measure for every such $s_- < s$, meaning it has dimension at least (really, exactly) $s$.
+
+For packing dimension, just take $s = \dim_{\operatorname{P}} X$, and note the same comparison on balls gives $\mathcal{P}^h_0 \leq \mathcal{P}^{s_-}_0$, hence $\mathcal{P}^h \leq \mathcal{P}^{s_-}$.
+
+<!--We naturally have $0 < \mathcal{H}^h(X) < +\infty$ since $h$ is exact for $X$. 
 
 Now, let $s := \dim_{\operatorname{H}} X$. We claim that the Method II metric outer measure $\mu = \mathcal{H}^h$ associated with $h$ witnesses $X$ being Hausdorff measure-regular. 
 
-Fix $0 < \varepsilon \leq s$. Since $\liminf_{t \to 0^+} \log h(t) / \log t = s > s - \varepsilon$, there is some $t_\varepsilon \in (0, 1)$ such that $\log h(t) / \log t > s - \varepsilon$ for all $0 < t < t_\varepsilon$. Thus,
+Since $\liminf_{t \to 0^+} \log h(t) / \log t = s > s - \varepsilon$, there is some $t_\varepsilon \in (0, 1)$ such that $\log h(t) / \log t > s - \varepsilon$ for all $0 < t < t_\varepsilon$. Thus,
 
 $$
 \begin{aligned}
@@ -360,5 +502,5 @@ With this and the fact that $h(0) = 0$, it must be that any set $E$ of bounded d
 
 We've satisfied the first condition in Proposition [%s](#proposition:full_upper_dimension), so $\overline{\dim}_{\operatorname{H}}(\mathcal{H}^h \llcorner X) = \dim_{\operatorname{H}} X$. This implies that $X$ is Hausdorff measure-regular.
 
-For the packing case (resetting $s := \dim_{\operatorname{P}} X$), $h(t) < t^{s - \varepsilon}$ for $0 < t < t_\varepsilon$ gives $\mathcal{P}^h_\delta(E) \leq \mathcal{P}^{s - \varepsilon}_\delta(E)$ for every $\delta < t_\varepsilon / 2$, since each ball contributes $h(2r_i)$ with $2r_i < t_\varepsilon$. Hence $\mathcal{P}^h \ll \mathcal{P}^{s - \varepsilon}$, and the first part of the packing version of Proposition [%s](#proposition:full_upper_dimension) applies, as $\mathcal{P}^h$ is metric.
+For the packing case (resetting $s := \dim_{\operatorname{P}} X$), $h(t) < t^{s - \varepsilon}$ for $0 < t < t_\varepsilon$ gives $\mathcal{P}^h_\delta(E) \leq \mathcal{P}^{s - \varepsilon}_\delta(E)$ for every $\delta < t_\varepsilon / 2$, since each ball contributes $h(2r_i)$ with $2r_i < t_\varepsilon$. Hence $\mathcal{P}^h \ll \mathcal{P}^{s - \varepsilon}$, and the first part of the packing version of Proposition [%s](#proposition:full_upper_dimension) applies, as $\mathcal{P}^h$ is metric. -->
 :::
