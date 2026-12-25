@@ -128,6 +128,11 @@ const numberingTransform = {
       if (node.enumerator && node.label && labels[node.label] !== node.enumerator) {
         vfile.message(`numbering: "${node.label}" is ${node.enumerator} here but ${labels[node.label]} in the source scan`);
       }
+      // Math in a glossary link needs Markdown, e.g. [an $s$-Frostman measure](<#term-Frostman measure>).
+      // MyST looks up term names verbatim, but Markdown encodes spaces and accents.
+      if (node.type === 'link' && node.url?.startsWith('#term-')) {
+        node.url = decodeURI(node.url);
+      }
       if (node.type === 'link' && node.url?.startsWith('#') && node.url.slice(1) in labels) {
         const target = labels[node.url.slice(1)];
         (node.children ?? []).forEach((c) => {

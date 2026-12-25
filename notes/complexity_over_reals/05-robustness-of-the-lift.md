@@ -4,7 +4,7 @@ label: section:Robustness_of_the_Lift
 description: "The lift of conditional prefix complexity is robust: exchanging its max/min optimizations changes nothing up to sub-linear terms, and a conditional symmetry of information holds."
 ---
 
-It's important to introspect on the *arbitrary* choices involved in lifting Kolmogorov complexity to Euclidean space. Here, we establish that our lift of conditional prefix complexity is robust under exchanging the optimizations in its definition, and establish that it satisfies a desirable symmetry of information.
+It's important to introspect on the *arbitrary* choices involved in lifting Kolmogorov complexity to Euclidean space. Here, we establish that our lift of {term}`conditional prefix complexity` is robust under exchanging the optimizations in its definition, and establish that it satisfies a desirable {term}`symmetry of information`.
 
 ## An Alternate Lift
 
@@ -25,7 +25,7 @@ $$
 \end{aligned}
 $$
 
-:::{prf:theorem} Robustness of Euclidean Conditional Kolmogorov Complexity
+:::{prf:theorem} Robustness of Euclidean {term}`Conditional Kolmogorov Complexity <Conditional prefix complexity>`
 :label: theorem:maxmin_and_minmax_conditional_complexity_equal
 Let $m, n \in \omega$. Then, for any $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$,
 
@@ -38,7 +38,7 @@ $$
 where the equality holds up to $2K(r) + 2K(s) + O_{m, n}(1)$.
 :::
 
-We will obtain the above theorem by applying the same proof methods found in {cite:t}`CL14` on the {term}`linear sensitivities <Linear sensitivity>` of $K$ in its precision parameters. In particular, both forms $K$ and $\mathcal{K}$ are well-approximated by dyadic truncation as in Lemma [%s](#maxmin_truncation_for_r_s). We first recall an important geometric fact from {cite:t}`CL14`. In Euclidean space $\mathbb{R}^m$, it takes a sufficiently small scaling factor $\gamma > 0$ in order to guarantee at least one node in the lattice $\gamma \mathbb{Z}^m$ lies in a given ball of fixed radius.
+We will obtain the above theorem by applying the same proof methods found in {cite:t}`CL14` on the {term}`linear sensitivities <Linear sensitivity>` of $K$ in its precision parameters. In particular, both forms $K$ and $\mathcal{K}$ are well-approximated by {term}`dyadic truncation` as in Lemma [%s](#maxmin_truncation_for_r_s). We first recall an important geometric fact from {cite:t}`CL14`. In Euclidean space $\mathbb{R}^m$, it takes a sufficiently small scaling factor $\gamma > 0$ in order to guarantee at least one node in the lattice $\gamma \mathbb{Z}^m$ lies in a given ball of fixed radius.
 
 :::{prf:observation} Observation 3.4 in {cite:t}`CL14`, Observation 3 in {cite:t}`LL18`
 :label: observation:grid_in_open_ball
@@ -53,7 +53,7 @@ $$
 
 Now, we prove linear sensitivities for the alternate lift $\mathcal{K}$.
 
-:::{prf:lemma} Linear Sensitivity in the Condition for $\mathcal{K}$
+:::{prf:lemma} {term}`Linear Sensitivity` in the Condition for $\mathcal{K}$
 :label: minmax_linear_sensitivity_in_s
 For all $m, n \in \omega$, $p \in \mathbb{Q}^m$, $y \in \mathbb{R}^n$, and $s, \Delta s \in \omega$,
 
@@ -100,7 +100,7 @@ $$
 $$
 :::
 
-:::{prf:lemma} Linear Sensitivity in the Input for $\mathcal{K}$
+:::{prf:lemma} {term}`Linear Sensitivity` in the Input for $\mathcal{K}$
 :label: minmax_linear_sensitivity_in_r
 For all $m, n \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, \Delta r, s \in \omega$,
 
@@ -132,7 +132,7 @@ $$
 $$
 :::
 
-:::{prf:lemma} Dyadic Truncation Suffices for Condition in $\mathcal{K}$
+:::{prf:lemma} {term}`Dyadic Truncation` Suffices for Condition in $\mathcal{K}$
 :label: minmax_truncation_for_s
 For all $m, n \in \omega$, $p \in \mathbb{Q}^m$, $y \in \mathbb{R}^n$, and $s \in \omega$,
 
@@ -172,7 +172,7 @@ $$
 $$
 :::
 
-:::{prf:lemma} Dyadic Truncation Suffices for both Parameters in $\mathcal{K}$
+:::{prf:lemma} {term}`Dyadic Truncation` Suffices for both Parameters in $\mathcal{K}$
 :label: minmax_truncation_for_r_s
 For all $m, n \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$,
 
@@ -202,13 +202,13 @@ Together, the dyadic truncation lemmas [%s](#maxmin_truncation_for_r_s) and [%
 
 ## Approximation by $K$-Minimizers
 
-Conditional complexity is not only well-approximated by dyadic truncation, but also by $K$-minimizers. In particular, we prove conditional versions of the result from {cite:t}`CL14` stating that the lift of conditional complexity to Euclidean space can also be well-approximated by evaluating the conditional complexity of the corresponding $K$-minimizers. This will imply a conditionalized {term}`chain rule` for conditional complexity.
+Conditional complexity is not only well-approximated by dyadic truncation, but also by [$K$-minimizers](#term-k-minimizer). In particular, we prove conditional versions of the result from {cite:t}`CL14` stating that the lift of conditional complexity to Euclidean space can also be well-approximated by evaluating the conditional complexity of the corresponding $K$-minimizers. This will imply a conditionalized {term}`chain rule` for conditional complexity.
 
 Our method makes use of some basic facts established in {cite:t}`CL14` intuitively saying that any $K$-minimizer of an open ball represents the information content essentially possessed by all the other rational points in the ball.
 
 :::{prf:lemma} Lemma 4.3 of {cite:t}`CL14`
 :label: K_minimizers_know_least
-Let $m, n, \ell \in \omega$, $p \in \mathbb{Q}^m$, $w \in \mathbb{Q}^\ell$, $y \in \mathbb{R}^n$, and $s \in \omega$. If $q \in B_{2^{-s}}(y) \cap \mathbb{Q}^n$ and $q^*$ is a $K$-minimizer of $B_{2^{-s}}(y)$, then
+Let $m, n, \ell \in \omega$, $p \in \mathbb{Q}^m$, $w \in \mathbb{Q}^\ell$, $y \in \mathbb{R}^n$, and $s \in \omega$. If $q \in B_{2^{-s}}(y) \cap \mathbb{Q}^n$ and $q^*$ is a [$K$-minimizer](#term-k-minimizer) of $B_{2^{-s}}(y)$, then
 
 $$
 \begin{aligned}
@@ -219,7 +219,7 @@ $$
 
 :::{prf:corollary} Corollary 4.4 in {cite:t}`CL14`
 :label: corollary:K_minimizer_not_complex
-Let $m \in \omega$ and $x \in \mathbb{R}^m$. Suppose $p^* \in \mathbb{Q}^m$ is a $K$-minimizer of $B_{2^{-r}}(x)$, and $p \in B_{2^{-r}}(x) \cap \mathbb{Q}^m$ is some other nearby rational. Then
+Let $m \in \omega$ and $x \in \mathbb{R}^m$. Suppose $p^* \in \mathbb{Q}^m$ is a [$K$-minimizer](#term-k-minimizer) of $B_{2^{-r}}(x)$, and $p \in B_{2^{-r}}(x) \cap \mathbb{Q}^m$ is some other nearby rational. Then
 
 $$
 \begin{aligned}
@@ -237,9 +237,9 @@ O_m(\log r) + O_n(\log s) + O_{m, n}(1).
 \end{aligned}
 ```
 
-:::{prf:proposition} $K$-minimizers Suffice for Conditional Complexity
+:::{prf:proposition} $K$-minimizers Suffice for {term}`Conditional Complexity <Conditional prefix complexity>`
 :label: lemma:conditional_K_minimizers_suffice
-Let $m, n \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$. If $p^* \in \mathbb{Q}^m$ and $q^* \in \mathbb{Q}^n$ are each $K$-minimizers of $B_{2^{-r}}(x)$ and $B_{2^{-s}}(y)$, respectively, then
+Let $m, n \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$. If $p^* \in \mathbb{Q}^m$ and $q^* \in \mathbb{Q}^n$ are each [$K$-minimizers](#term-k-minimizer) of $B_{2^{-r}}(x)$ and $B_{2^{-s}}(y)$, respectively, then
 
 $$
 \begin{aligned}
@@ -272,7 +272,7 @@ Now, we aim to prove an approximate, conditional chain rule for $K_{r, s \mid t}
 
 ::::{prf:lemma}
 :label: lemma:conditional_pairwise_complexity_by_K_minimizers_and_dyadic_truncation
-Let $m, n, \ell \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, $z \in \mathbb{R}^\ell$, and $r, s, t \in \omega$. Denote by $p^*, q^*, w^*$ the $K$-minimizers of $B_{2^{-r}}(x)$, $B_{2^{-s}}(y)$, and $B_{2^{-t}}(z)$, respectively. Then the following equalities hold up to the logarithmic factors given by ([%s](#equation:logarithmic_factors)):
+Let $m, n, \ell \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, $z \in \mathbb{R}^\ell$, and $r, s, t \in \omega$. Denote by $p^*, q^*, w^*$ the [$K$-minimizers](#term-k-minimizer) of $B_{2^{-r}}(x)$, $B_{2^{-s}}(y)$, and $B_{2^{-t}}(z)$, respectively. Then the following equalities hold up to the logarithmic factors given by ([%s](#equation:logarithmic_factors)):
 
 :::{div}
 :class: roman-list
@@ -364,7 +364,7 @@ $$
 
 Finally, Lemma [%s](#lemma:conditional_pairwise_complexity_by_K_minimizers_and_dyadic_truncation) yields the fully conditional chain rule for conditional prefix complexity over Euclidean space.
 
-:::{prf:theorem} Conditional Chain Rule for Conditional Complexity
+:::{prf:theorem} Conditional Chain Rule for {term}`Conditional Complexity <Conditional prefix complexity>`
 :label: theorem:SOI_conditional_complexity_r_s_t
 Let $m, n, \ell \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, $z \in \mathbb{R}^\ell$, and $r, s, t \in \omega$, then the following equalities hold up to the logarithmic factors given by ([%s](#equation:logarithmic_factors)):
 

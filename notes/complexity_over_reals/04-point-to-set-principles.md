@@ -4,13 +4,13 @@ label: section:PTS
 description: "Point-to-set principles: characterizing the Hausdorff dimension and measure of a set by the relativized effective dimensions of its individual points."
 ---
 
-AIT defines effective dimension under an algorithmic restriction; but in the limit of stronger computational powers, it is intuitive that AIT might recover the classically-defined fractal dimensions. The point-to-set principles formalize this. In this context, a point-to-set (PTS) principle will characterize the fractal dimension or measure content of a subset by some {term}`local dimension` or measure assigned to its elements. We summarize the few PTS principles known for {term}`Hausdorff dimension` and the $s$-dimensional {term}`Hausdorff outer measures <Hausdorff outer measure>` via algorithmically-restricted quantities.
+AIT defines {term}`effective dimension` under an algorithmic restriction; but in the limit of stronger computational powers, it is intuitive that AIT might recover the classically-defined fractal dimensions. The {term}`point-to-set principles <Point-to-Set Principle>` formalize this. In this context, a point-to-set (PTS) principle will characterize the fractal dimension or measure content of a subset by some {term}`local dimension` or measure assigned to its elements. We summarize the few PTS principles known for {term}`Hausdorff dimension` and the $s$-dimensional {term}`Hausdorff outer measures <Hausdorff outer measure>` via algorithmically-restricted quantities.
 
-## PTS for Hausdorff Dimension
+## PTS for Hausdorff and Packing Dimensions
 
 Certain fractal dimension notions have pointwise, algorithmic characterizations (over simple spaces such as Cantor space and Euclidean space). This was originally shown for Hausdorff dimension in 2017 by J. Lutz and N. Lutz {cite:p}`LL18`.
 
-:::{prf:theorem} Point-to-Set Principle; Theorem 1 of {cite:t}`LL18`
+:::{prf:theorem} {term}`Point-to-Set Principle`; Theorem 1 of {cite:t}`LL18`
 :label: theorem:PTS_for_H_dimension
 For any $X \subseteq 2^\omega$ or $X \subseteq \mathbb{R}^m$, we have
 
@@ -23,9 +23,9 @@ $$
 
 Notably, this implies that for each subset $X$, there exists an {term}`oracle` $A \in 2^{\leq \omega}$ which is powerful enough to simulate Hausdorff dimension by ML-$A$-$s$-tests. Any such oracle is called a **Hausdorff oracle** for $X$. 
 
-An analogous formula holds for classical {term}`packing dimension`, swapping weak effective dimension $\dim$ for {term}`strong dimension` $\operatorname{Dim}$:
+An analogous formula holds for classical {term}`packing dimension`, swapping {term}`weak effective dimension <Effective Hausdorff dimension>` $\dim$ for {term}`strong dimension` $\operatorname{Dim}$:
 
-:::{prf:theorem} Strong Point-to-Set Principle; Theorem 2 of {cite:t}`LL18`
+:::{prf:theorem} {term}`Strong Point-to-Set Principle <Point-to-Set Principle>`; Theorem 2 of {cite:t}`LL18`
 :label: theorem:PTS_for_Packing_dimension
 For any $X \subseteq 2^\omega$ or $X \subseteq \mathbb{R}^m$, we have
 
@@ -38,17 +38,17 @@ $$
 
 Likewise, any oracle attaining this minimum is called a **packing oracle** for $X$.
 
-The main insight used to prove the Point-to-Set Principle involves the ability to build for a fixed set $X \subseteq \mathbb{R}^m$ an oracle $A$ with knowledge of how $X$ intersects with any given dyadic cube from $\mathcal{Q}^m$. Arbitrary covers of $X$ exhibiting $\dim_{\operatorname{H}} X$ may be approximated using covers comprising dyadic cubes, and so the Hausdorff dimension of $X$ is the supremum of the size of the intersection with $X$ along nested sequences of dyadic cubes. Suppose that the intersection of a nested sequence intersecting with $X$ is the singleton set containing $x \in X$. Then $\dim^A(x)$ exactly captures how much dimension $X$ takes on at $x$.
+The main insight used to prove the Point-to-Set Principle involves the ability to build for a fixed set $X \subseteq \mathbb{R}^m$ an oracle $A$ with knowledge of how $X$ intersects with any given {term}`dyadic cube` from $\mathcal{Q}^m$. Arbitrary covers of $X$ exhibiting $\dim_{\operatorname{H}} X$ may be approximated using covers comprising dyadic cubes, and so the Hausdorff dimension of $X$ is the supremum of the size of the intersection with $X$ along nested sequences of dyadic cubes. Suppose that the intersection of a nested sequence intersecting with $X$ is the singleton set containing $x \in X$. Then $\dim^A(x)$ exactly captures how much dimension $X$ takes on at $x$.
 
 In practice, the power of the Point-to-Set Principle is in proving lower-bounds for Hausdorff dimension. As remarked to me by Ryan Bushling, one might as well consider this a *local-to-global* principle for the following reason: in order to witness a lower bound on $\dim_{\operatorname{H}}X$, it is not enough to find a single sufficiently-random element $x \in X$, for any countable number of reals could be coded into an oracle. Instead, one must demonstrate the existence of *many* highly-complex elements of $X$, which requires knowledge of a large portion of the set to do.
 
-The Point-to-Set Principle has found applications across geometric measure theory, including in bounding the Hausdorff dimension of Furstenberg sets {cite:p}`LS16; Stu18`, lineal extensions {cite:p}`BF25`, distance sets {cite:p}`ABW23`, and pinned-distance sets {cite:p}`Stu22_pinned`; as well as in extending the Marstrand-Mattila Projection Theorem {cite:p}`Stu21`.
+The Point-to-Set Principle has found applications across geometric measure theory, including in bounding the Hausdorff dimension of Furstenberg sets {cite:p}`LS16; Stu18`, lineal extensions {cite:p}`BF25`, distance sets {cite:p}`ABW23`, and pinned-distance sets {cite:p}`Stu22_pinned`; as well as in extending the {term}`Marstrand-Mattila Projection Theorem` {cite:p}`Stu21`.
 
 Well before the full Point-to-Set Principle was proved, L. Staiger {cite:p}`Sta89` and B. Ryabko {cite:p}`Rya93; Rya94` had already observed versions of the Point-to-Set Principle for simply-definable classes such as $\Sigma^0_2$-classes. This was slightly generalized by J. Hitchcock in {cite:t}`Hit05` in what he calls a *correspondence principle* between {term}`constructive dimension` and Hausdorff dimension {cite:p}`Hit05`. The spirit of any correspondence principle is to characterize a classical notion by unrelativized, effective means (i.e., avoiding oracles).
 
-:::{prf:theorem} Correspondence Principle for Hausdorff dimension, Theorem 5.3 of {cite:t}`Hit05`
+:::{prf:theorem} Correspondence Principle for {term}`Hausdorff dimension`, Theorem 5.3 of {cite:t}`Hit05`
 :label: theorem:correspondence_principle_for_H_dimension
-For any $\Sigma^0_2$-class $X \subseteq 2^\omega$, we have
+For any [$\Sigma^0_2$-class](<#term-Lightface Borel hierarchy>) $X \subseteq 2^\omega$, we have
 
 $$
 \begin{aligned}
@@ -59,11 +59,11 @@ $$
 
 Hitchcock further showed that this correspondence broke down immediately beyond this level of the {term}`lightface Borel hierarchy`. 
 
-Theorem 3.1 of {cite:t}`Con08` actually gives a countable $\Pi^0_1$ class with zero packing dimension yet full effective packing dimension. This rules out a correspondence principle for packing dimension even at the level of effectively closed sets.
+Theorem 3.1 of {cite:t}`Con08` actually gives a countable $\Pi^0_1$ class with zero packing dimension yet full {term}`effective packing dimension`. This rules out a correspondence principle for packing dimension even at the level of {term}`effectively closed` sets.
 
 ## PTS and Local Dimensions of Measures
 
-Recall the Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere), which established the asymptotic agreement between the lift of prefix complexity to $\mathbb{R}^m$ and the quantity $-\log \nu(Q_r(x))$ for any finite Borel measure over $\mathbb{R}^m$. Dividing these results by the precision level suggests a local dimension notion over the dyadic cubes analogous to the form defined over Cantor space in Definition [%s](#definition:local_dimension). 
+Recall the Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere), which established the asymptotic agreement between the lift of {term}`prefix complexity` to $\mathbb{R}^m$ and the quantity $-\log \nu(Q_r(x))$ for any {term}`finite Borel measure` over $\mathbb{R}^m$. Dividing these results by the precision level suggests a local dimension notion over the dyadic cubes analogous to the form defined over Cantor space in Definition [%s](#definition:local_dimension). 
 
 :::{prf:definition}
 :label: definition:dyadic_local_dimension
@@ -76,24 +76,24 @@ $$
 $$
 :::
 
-The asymptotic agreements from Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere) thus relate these dyadic local dimensions back to the effective dimensions over $\mathbb{R}^m$.
+The asymptotic agreements from Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere) thus relate these {term}`dyadic local dimensions <Dyadic local dimension>` back to the effective dimensions over $\mathbb{R}^m$.
 
 :::{prf:corollary}
 :label: corollary:effective_vs_dyadic_local_dimension
 Let $\nu$ be a finite Borel measure on $\mathbb{R}^m$.
-1. Suppose $A$ lower-semicomputes $Q \mapsto \nu(Q)$ on $\mathcal{Q}^m$. Then for every $x \in \mathbb{R}^m$: we have 
+1. Suppose $A$ {term}`lower-semicomputes <Lower-semicomputable>` $Q \mapsto \nu(Q)$ on $\mathcal{Q}^m$. Then for every $x \in \mathbb{R}^m$: we have 
 $$
 \begin{aligned} 
 \dim^A(x) \leq \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \quad \text{and} \quad \operatorname{Dim}^A(x) \leq \overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x).
 \end{aligned}
 $$
-2. For each fixed oracle $A$ and for $\nu$-almost every $x$, we have
+2. For each fixed {term}`oracle` $A$ and for $\nu$-almost every $x$, we have
 $$
 \dim^A(x) \geq \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x) \quad \text{and} \quad \operatorname{Dim}^A(x) \geq \overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x).
 $$
 :::
 
-So, for each fixed oracle which knows how $\nu$ acts on the dyadic cubes, both effective dimensions agree $\nu$-almost everywhere with the corresponding dyadic local dimensions for $\nu$. Combined with the point-to-set principles, we deduce Billingsley's lemma.
+So, for each fixed oracle which knows how $\nu$ acts on the dyadic cubes, both effective dimensions agree $\nu$-almost everywhere with the corresponding dyadic local dimensions for $\nu$. Combined with the {term}`point-to-set principles <Point-to-Set Principle>`, we deduce Billingsley's lemma.
 
 :::{prf:theorem} Billingsley's Lemma, dyadic form; cf. Lemma 1.4.1 of {cite:t}`BP17`
 :label: theorem:dyadic_Billingsley
@@ -111,7 +111,7 @@ The same holds with $\overline{\dim}^{\mathcal{Q}}_{\operatorname{loc}}$ and $\d
    \dim_{\operatorname{H}} X \leq \sup_{x \in X} \dim^A(x) \leq s.
    $$
 
-2. Fix any oracle $A$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), the set of $x$ with $\dim^A(x) < \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x)$ is contained in a $\nu$-null set $E$. Since $\nu^*(X) > 0$, some $x \in X \setminus E$ has $\dim^A(x) \geq s$. As $A$ was arbitrary, the Point-to-Set principle [%s](#theorem:PTS_for_H_dimension) gives $\dim_{\operatorname{H}} X \geq s$.
+2. Fix any oracle $A$. By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), the set of $x$ with $\dim^A(x) < \underline{\dim}^{\mathcal{Q}}_{\operatorname{loc}} \nu(x)$ is contained in a [$\nu$-null set](<#term-Null set>) $E$. Since $\nu^*(X) > 0$, some $x \in X \setminus E$ has $\dim^A(x) \geq s$. As $A$ was arbitrary, the Point-to-Set principle [%s](#theorem:PTS_for_H_dimension) gives $\dim_{\operatorname{H}} X \geq s$.
 
 For packing dimension, use $\operatorname{Dim}$ for the effective dimension, and appeal to the Point-to-Set principle for packing dimension [%s](#theorem:PTS_for_Packing_dimension).
 :::
@@ -150,7 +150,7 @@ $$
 \end{aligned}
 $$
 
-where $\varphi$ ranges over prefix-free ball codes.
+where $\varphi$ ranges over {term}`prefix-free ball codes <Prefix-free ball code>`.
 :::
 
 One might view the Hausdorff dimension result above as a Euclidean, ball-based counterpart to B. Ryabko's coding theorem for combinatorial sources in $A^\omega$ {cite:p}`Rya86`.
@@ -197,13 +197,13 @@ The effective version follows by rationalizing a minimizing code and storing it 
 
 :::{prf:lemma} Lemmas 5.2 and 5.4 of {cite:t}`Miy26`
 :label: lemma:rationalize_and_encode_ball_codes
-1. For every prefix-free ball code $\varphi$, there is a rational prefix-free ball code $\varphi'$ with $L^{\varphi'}_r(x) \leq L^\varphi_{r+1}(x)$ for all $x$ and $r$.
-2. For every rational prefix-free ball code $\varphi$, there is an oracle $A$ with $L^{\mathbf{U}^A}_r(x) \leq^+ L^\varphi_r(x)$ for all $x$ and $r$.
+1. For every {term}`prefix-free ball code` $\varphi$, there is a rational prefix-free ball code $\varphi'$ with $L^{\varphi'}_r(x) \leq L^\varphi_{r+1}(x)$ for all $x$ and $r$.
+2. For every rational prefix-free ball code $\varphi$, there is an {term}`oracle` $A$ with $L^{\mathbf{U}^A}_r(x) \leq^+ L^\varphi_r(x)$ for all $x$ and $r$.
 :::
 
 One can prove the first part by enlarging each ball of the original ball code to a rational closed ball of less than twice its diameter. For the second part: it suffices to encode both the domain and graph of the ball code.
 
-:::{prf:theorem} Point-to-Set Principles via Ball Codes; Theorem 5.5 of {cite:t}`Miy26`
+:::{prf:theorem} {term}`Point-to-Set Principles <Point-to-Set Principle>` via {term}`Ball Codes <Prefix-free ball code>`; Theorem 5.5 of {cite:t}`Miy26`
 :label: theorem:PTS_coding_form
 For every nonempty $X \subseteq \mathbb{R}^m$,
 
@@ -235,7 +235,7 @@ $$
 \end{aligned}
 $$
 
-and $X$ is not $\sigma$-finite with respect to $\mathcal{H}^s$ if and only if
+and $X$ is not [$\sigma$-finite](#term-sigma-finite) with respect to $\mathcal{H}^s$ if and only if
 
 $$
 \begin{aligned}
@@ -244,7 +244,7 @@ $$
 $$
 :::
 
-By Theorem [%s](#theorem:complexity_characterizations_of_randomness), $X$ is not $\sigma$-finite in dimension $s$ if and only if there is a strong Solovay-$A$-$s$-random element in $X$ for every oracle $A$.
+By Theorem [%s](#theorem:complexity_characterizations_of_randomness), $X$ is not $\sigma$-finite in dimension $s$ if and only if there is a [strong Solovay-$A$-$s$-random](#term-random) element in $X$ for every oracle $A$.
 
 :::{prf:corollary}
 :label: corollary:PTS_null_or_finite
@@ -267,7 +267,7 @@ On $\mathbb{R}^m$, Miyabe's ball codes also give a classical characterization of
 
 :::{prf:theorem} Hausdorff Nullity; Theorem 3.8 of {cite:t}`Miy26`
 :label: theorem:ball_code_nullity
-Let $s > 0$ and let $X \subseteq \mathbb{R}^m$ be nonempty. Then $\mathcal{H}^s(X) = 0$ if and only if there is a prefix-free ball code $\varphi$ such that, for every $x \in X$,
+Let $s > 0$ and let $X \subseteq \mathbb{R}^m$ be nonempty. Then $\mathcal{H}^s(X) = 0$ if and only if there is a {term}`prefix-free ball code` $\varphi$ such that, for every $x \in X$,
 
 $$
 \begin{aligned}

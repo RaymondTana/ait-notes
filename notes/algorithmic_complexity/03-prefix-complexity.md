@@ -26,7 +26,7 @@ $$
 
 for some constant term depending on $M$. The **plain Kolmogorov complexity** of a string $\sigma$ is simply $C(\sigma) = C(\sigma \mid \langle \rangle)$. We call any {term}`finitary object` $\pi$ satisfying $M^{\overline{\tau}}(\pi) \downarrow = \sigma$ an **$M$-description** for “$\sigma \mid \tau$”. Any $M$-description $\pi$ of $\sigma \mid \tau$ for which $\operatorname{len}(\pi) = C_M(\sigma \mid \tau)$ is also called **minimal**.
 
-A **prefix-free (PF) oracle machine** is an oracle machine on finite binary strings with prefix-free domain for any oracle. Any PF oracle machine $M$ computes a prefix-free partial function $\Psi_M :\subseteq 2^{<\omega} \to 2^{<\omega}$ as before. Again, by the Enumeration Theorem, there exists a **universal** PF oracle machine $\mathbf{U}_{\operatorname{PF}}$. That is, for each PF oracle machine $M$, there exists a coding string $\nu_M \in 2^{<\omega}$ such that given any oracle $B$ and input $\sigma \in 2^{<\omega}$, we have $\mathbf{U}_{\operatorname{PF}}^B(\nu_M\ ^\smallfrown \sigma) = M^B(\sigma)$. Once again, $\mathbf{U}_{\operatorname{PF}}$ admits an invariant and minimal complexity notion in the sense that for any other PF oracle machine $M$, there exists an additive constant term $O_M(1)$ such that for any $\sigma, \tau \in 2^{<\omega}$,
+A **prefix-free (PF) oracle machine** is an oracle machine on finite binary strings with prefix-free domain for any oracle. Any {term}`PF oracle machine <Prefix-free machine>` $M$ computes a prefix-free partial function $\Psi_M :\subseteq 2^{<\omega} \to 2^{<\omega}$ as before. Again, by the Enumeration Theorem, there exists a **universal** PF oracle machine $\mathbf{U}_{\operatorname{PF}}$. That is, for each PF oracle machine $M$, there exists a coding string $\nu_M \in 2^{<\omega}$ such that given any oracle $B$ and input $\sigma \in 2^{<\omega}$, we have $\mathbf{U}_{\operatorname{PF}}^B(\nu_M\ ^\smallfrown \sigma) = M^B(\sigma)$. Once again, $\mathbf{U}_{\operatorname{PF}}$ admits an invariant and minimal {term}`complexity notion` in the sense that for any other PF oracle machine $M$, there exists an additive constant term $O_M(1)$ such that for any $\sigma, \tau \in 2^{<\omega}$,
 
 $$
 \begin{aligned}
@@ -40,11 +40,11 @@ These complexity notions may also be extended to any other standard collection o
 
 ## Results on Prefix Complexity
 
-We review some standard results on prefix complexity.
+We review some standard results on {term}`prefix complexity`.
 
 First, one might refer to the following result as either the **symmetry of information** or the **chain rule** for conditional prefix Kolmogorov complexity. It was first shown by P. Gács {cite:p}`Gac74`. The first equation is the strong form and is a property specific to prefix complexity; whereas the second equation is a weak form (where equality holds up to logarithmic terms in the string lengths) shared by many Kolmogorov complexity notions.
 
-:::{prf:theorem} Chain Rule for Conditional Prefix Kolmogorov Complexity; Theorem 1 of {cite:t}`Gac74`
+:::{prf:theorem} {term}`Chain Rule` for {term}`Conditional Prefix Kolmogorov Complexity <Conditional prefix complexity>`; Theorem 1 of {cite:t}`Gac74`
 :label: theorem:chain_rule_for_K
 There exists a constant $c \in \omega$ such that for any $\sigma, \tau, \zeta \in 2^{<\omega}$,
 
@@ -56,7 +56,7 @@ $$
 $$
 :::
 
-An easy consequence of the chain rule is the **subadditivity** of $K$: i.e., for any $\sigma, \tau \in 2^{<\omega}$,
+An easy consequence of the {term}`chain rule` is the **subadditivity** of $K$: i.e., for any $\sigma, \tau \in 2^{<\omega}$,
 
 $$
 \begin{aligned}
@@ -64,12 +64,12 @@ K(\sigma^\smallfrown \tau) \leq K(\sigma, \tau) \leq K(\sigma) + K(\tau) + O(1).
 \end{aligned}
 $$
 
-We may also say something about the growth-rate of $K$ as an integer function. Write $\operatorname{len}(n) + \operatorname{len}(\operatorname{len}(n)) + \cdots$ for the sum of nested applications of $\operatorname{len}$, including only those terms which are positive. Let $\log^*(n)$ denote the number of such terms in that sum. Thenm, for any natural number $n \in \omega$, the optimized prefix-codes in equation (3.2) of {cite:t}`LV08` demonstrate
+We may also say something about the growth-rate of $K$ as an integer function. Write $\operatorname{len}(n) + \operatorname{len}(\operatorname{len}(n)) + \cdots$ for the sum of nested applications of $\operatorname{len}$, including only those terms which are positive. Let $\log^*(n)$ denote the number of such terms in that sum. Then, for any natural number $n \in \omega$, the optimized prefix-codes in equation (3.2) of {cite:t}`LV08` demonstrate
 
 ```{math}
 :label: equation:K_bound_for_naturals
 \begin{aligned}
-\K{n} &\leq \log^* n + \operatorname{len}(n) + \operatorname{len}(n)) + \operatorname{len}(\operatorname{len}(\operatorname{len}(n))) + \cdots + O(1) \\
+\K{n} &\leq \log^* n + \operatorname{len}(n) + \operatorname{len}(\operatorname{len}(n)) + \operatorname{len}(\operatorname{len}(\operatorname{len}(n))) + \cdots + O(1) \\
 &\leq \log(1 + n) + 2 \log \log (2 + n) + O(1) \\
 &= O(\log n) + O(1) .
 \end{aligned}
@@ -100,7 +100,7 @@ K(z) &\leq m \cdot \log \p{1 + \norm{z}} + 2 \cdot \log \log \p{2 + \norm{z}} + 
 
 The form of this inequality extends to any $r$-dyadic rational tuple $q \in \mathbb{D}^m_r$, where the constant term may depend on both $m$ and $r$.
 
-We include here the conditional version of another standard observation for Kolmogorov complexity: that the complexity of the output of an algorithm is bounded from above by the the complexity of the input plus some overhead to describe the algorithm. This follows from the universality of $\mathbf{U}_{\operatorname{PF}}$.
+We include here the conditional version of another standard observation for Kolmogorov complexity: that the complexity of the output of an algorithm is bounded from above by the complexity of the input plus some overhead to describe the algorithm. This follows from the universality of $\mathbf{U}_{\operatorname{PF}}$.
 
 :::{prf:theorem} Conditional version of Proposition 3.5.4 of {cite:t}`DH10`
 :label: theorem:bounded_computable_output
@@ -121,7 +121,7 @@ $$
 \end{aligned}
 $$
 
-We might extend this and Theorem [%s](#theorem:bounded_computable_output) as follows. Define $\Phi : \subseteq 2^{<\omega} \to 2^{<\omega}$ to be **partial co-computable (p.c.c.)** if $\Phi$ is injective and has a partial computable inverse defined on the range of $\Phi$. And $\Phi$ is called **partial bi-computable (p.b.c.)** if $\Phi$ is both partial computable and partial co-computable.
+We might extend this and Theorem [%s](#theorem:bounded_computable_output) as follows. Define $\Phi : \subseteq 2^{<\omega} \to 2^{<\omega}$ to be **partial co-computable (p.c.c.)** if $\Phi$ is injective and has a partial computable inverse defined on the range of $\Phi$. And $\Phi$ is called **{term}`partial bi-computable` (p.b.c.)** if $\Phi$ is both partial computable and {term}`partial co-computable`.
 
 :::{prf:proposition}
 :label: proposition:bi_computable_K
@@ -160,11 +160,11 @@ $$
 
 It is standard practice to instead verbally explain an (intuitive) algorithm which produces $a$ from $b$ and the other descriptions $a_i \mid b_i$, and then to appeal to the Church-Turing thesis to conclude there exists a prefix-free oracle machine simulating that process. Several of the proofs provided here follow this form for the sake of clarity.
 
-One may use this scheme to prove Proposition [%s](#proposition:bi_computable_K). It also works for **two-part descriptions**. Let $\mathscr{N}$ be any standard collection of finitary objects and $n \in \mathscr{N}$. Given $n \in A$ for some finite set $A \subset \mathscr{N}$, we have that $K(n) \leq K(A) + \log \abs{A} + O(1)$. That is, a description (of a computable enumeration) of $A$, together with a description for the index $i$ when $n$ appears in that enumeration of $A$, suffice to describe $n$ as the $i$-th element enumerated into $A$. In this sense, the pair $(A, i)$ forms a two-part description for $n$. Two-part descriptions are also important in the study of algorithmic statistics {cite:p}`VS16`.
+One may use this scheme to prove Proposition [%s](#proposition:bi_computable_K). It also works for **two-part descriptions**. Let $\mathscr{N}$ be any standard collection of finitary objects and $n \in \mathscr{N}$. Given $n \in A$ for some finite set $A \subset \mathscr{N}$, we have that $K(n) \leq K(A) + \log \abs{A} + O(1)$. That is, a description (of a computable enumeration) of $A$, together with a description for the index $i$ when $n$ appears in that enumeration of $A$, suffice to describe $n$ as the $i$-th element enumerated into $A$. In this sense, the pair $(A, i)$ forms a {term}`two-part description` for $n$. Two-part descriptions are also important in the study of algorithmic statistics {cite:p}`VS16`.
 
 An easy consequence of $\mathbf{U}_{\operatorname{PF}}$ being prefix-free is the **Kraft Inequality**.
 
-:::{prf:theorem} Kraft Inequality, Proposition 3.7.1 of {cite:t}`DH10`
+:::{prf:theorem} {term}`Kraft Inequality`, Proposition 3.7.1 of {cite:t}`DH10`
 :label: theorem:kraft_inequality
 $$
 \begin{aligned}
@@ -175,7 +175,7 @@ $$
 
 Next, Chaitin's **Counting Theorem** offers useful bounds for the behavior of $K$ on the strings of some fixed length. This essentially follows from the universality of $\mathbf{U}_{\operatorname{PF}}$.
 
-::::{prf:theorem} Chaitin's Counting Theorem {cite:p}`Cha76`, Theorem 3.7.6 of {cite:t}`DH10`
+::::{prf:theorem} Chaitin's {term}`Counting Theorem` {cite:p}`Cha76`, Theorem 3.7.6 of {cite:t}`DH10`
 :label: theorem:chaitin_counting_theorem
 There exists a constant $c \in \omega$ such that for any $n, r \in \omega$,
 
@@ -186,4 +186,4 @@ There exists a constant $c \in \omega$ such that for any $n, r \in \omega$,
 :::
 ::::
 
-It is interesting to note that the theory of prefix complexity (an algorithmic entropy notion) mimics that of Shannon entropy {cite:p}`Kol68`, and that $K$ satisfies the same linear inequalities true for all inputs as Shannon entropy $H$ up to a logarithmic term in the sum of the lengths of the strings involved. This may be made precise by translating between random variables with finite range and finite binary strings, as is done in {cite:t}`HRSV00`.
+It is interesting to note that the theory of prefix complexity (an algorithmic {term}`entropy notion`) mimics that of Shannon entropy {cite:p}`Kol68`, and that $K$ satisfies the same linear inequalities true for all inputs as Shannon entropy $H$ up to a logarithmic term in the sum of the lengths of the strings involved. This may be made precise by translating between random variables with finite range and finite binary strings, as is done in {cite:t}`HRSV00`.

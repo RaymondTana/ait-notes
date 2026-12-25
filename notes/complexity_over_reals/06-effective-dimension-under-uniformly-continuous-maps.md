@@ -4,11 +4,11 @@ label: section:Effective_Dimension_under_Uniformly_Continuous_Maps
 description: "Processing inequalities for conditional prefix complexity under computable uniformly continuous maps; dimension is invariant under bi-computable bi-Lipschitz maps."
 ---
 
-The [robustness of conditional prefix complexity](#section:Robustness_of_the_Lift) has implications for effective conditional dimension. In particular, it lets us study how the lower and upper conditional dimensions behave under computable changes of coordinates. Here, we will provide greater evidence supporting the characterization of effective fractal geometry as the study of fractal properties up to these sorts of transformations. 
+The [robustness of conditional prefix complexity](#section:Robustness_of_the_Lift) has implications for effective {term}`conditional dimension`. In particular, it lets us study how the lower and upper conditional dimensions behave under computable changes of coordinates. Here, we will provide greater evidence supporting the characterization of effective fractal geometry as the study of fractal properties up to these sorts of transformations. 
 
 ## Uniform and Lipschitz Continuities
 
-A **uniformly continuous function** is a real function which has a modulus of uniform continuity.
+A **uniformly continuous function** is a real function which has a {term}`modulus of uniform continuity`.
 
 :::{prf:definition}
 :label: definition:modulus_of_uniform_continuity
@@ -21,9 +21,9 @@ $$
 $$
 :::
 
-In particular, a uniformly continuous function is called **Hölder continuous** if it has a modulus of uniform continuity of the form $\mu(r) = \ceil{(r + c) / \alpha}$ where $\alpha > 0$ and $c > 0$; and **Lipschitz continuous** if it has a modulus of uniform continuity of the form $\mu(r) = r + c$ where $c > 0$.
+In particular, a {term}`uniformly continuous function` is called **Hölder continuous** if it has a modulus of uniform continuity of the form $\mu(r) = \ceil{(r + c) / \alpha}$ where $\alpha > 0$ and $c > 0$; and **Lipschitz continuous** if it has a modulus of uniform continuity of the form $\mu(r) = r + c$ where $c > 0$.
 
-An injection $f: \mathbb{R}^m \to \mathbb{R}^n$ is called **co-uniformly continuous** if it has a uniformly continuous inverse map. We use the prefix “co” similarly for maps with Hölder continuous or Lipschitz continuous inverses. Any modulus of uniform continuity for the inverse of a co-uniformly continuous map $f$ is called an **inverse-modulus** for $f$. A bijection $f : \mathbb{R}^m \to \mathbb{R}^m$ is called **bi-uniformly continuous** if $f$ is both uniformly continuous and co-uniformly continuous. We similarly use “bi” in the case of a map and its inverse both being Hölder or Lipschitz continuous.
+An injection $f: \mathbb{R}^m \to \mathbb{R}^n$ is called **co-uniformly continuous** if it has a uniformly continuous inverse map. We use the prefix “co” similarly for maps with {term}`Hölder continuous <Hölder continuous>` or {term}`Lipschitz continuous` inverses. Any modulus of uniform continuity for the inverse of a {term}`co-uniformly continuous` map $f$ is called an **{term}`inverse-modulus`** for $f$. A bijection $f : \mathbb{R}^m \to \mathbb{R}^m$ is called **{term}`bi-uniformly continuous`** if $f$ is both uniformly continuous and co-uniformly continuous. We similarly use “bi” in the case of a map and its inverse both being Hölder or Lipschitz continuous.
 
 Clearly, a map $f: \mathbb{R}^m \to \mathbb{R}^n$ is Lipschitz continuous if and only if there exists $L \geq 0$ such that for each $x_1, x_2 \in \mathbb{R}^m$,
 
@@ -43,7 +43,7 @@ C \cdot \norm{x_1 - x_2} \leq \norm{f(x_1) - f(x_2)}.
 \end{aligned}
 $$
 
-We refer to $C$ as a **co-Lipschitz constant** for $f$.
+We refer to $C$ as a **{term}`co-Lipschitz constant`** for $f$.
 
 More generally, a map $f : \mathbb{R}^m \to \mathbb{R}^n$ is Hölder continuous if and only if there exist constants $\alpha > 0$ and $L > 0$ such that for each $x_1, x_2 \in \mathbb{R}^m$:
 
@@ -55,7 +55,7 @@ $$
 
 We refer to $\alpha$ as an **exponent** for $f$.
 
-There is also a notion of **local Lipschitz continuity**. Call a function $f : \mathbb{R}^m \to \mathbb{R}^n$ defined on open set to be **locally Lipschitz continuous** if for every $x \in \operatorname{dom}(f)$, there exist an open neighborhood $U \subseteq \operatorname{dom}(f)$ containing $x$ and a constant $L > 0$ such that for each $x_1, x_2 \in U$, we have
+There is also a notion of **local Lipschitz continuity**. Call a function $f : \mathbb{R}^m \to \mathbb{R}^n$ defined on open set to be **{term}`locally Lipschitz continuous`** if for every $x \in \operatorname{dom}(f)$, there exist an open {term}`neighborhood` $U \subseteq \operatorname{dom}(f)$ containing $x$ and a constant $L > 0$ such that for each $x_1, x_2 \in U$, we have
 
 $$
 \begin{aligned}
@@ -67,9 +67,9 @@ Analogous local definitions exist for the other uniform continuity notions.
 
 ## Known Results
 
-Both {term}`Hausdorff dimension` and {term}`packing dimension` are invariant under bi-Lipschitz continuous maps. For Hausdorff dimension, this follows from a classical result about Hausdorff dimension under Hölder continuous transformations (see Proposition 2.2 of {cite:t}`Fal90`). For packing dimension, this follows by comparing the covering numbers of each piece in Theorem [%s](#theorem:packing_dimension_box_characterization).
+Both {term}`Hausdorff dimension` and {term}`packing dimension` are invariant under {term}`bi-Lipschitz continuous <Bi-Lipschitz>` maps. For Hausdorff dimension, this follows from a classical result about Hausdorff dimension under Hölder continuous transformations (see Proposition 2.2 of {cite:t}`Fal90`). For packing dimension, this follows by comparing the {term}`covering numbers <Covering number>` of each piece in Theorem [%s](#theorem:packing_dimension_box_characterization).
 
-Yet, there is also an effective approach due to J. Reimann, which he used to extend to a regularity result about effective dimension (see Theorem 2.27 of {cite:t}`Rei04`). Suppose $f: 2^\omega \to 2^\omega$ is computable and Hölder continuous with exponent $\alpha > 0$. Then $f$ is **$\alpha$-expansive**, meaning for any $x \in 2^\omega$, we have $\operatorname{len}(\restrict{f(x)}{r}) \geq \alpha \cdot r$ for all but finitely many $r \in \omega$. This gives for each $x \in 2^\omega$ and $r \in \omega$:
+Yet, there is also an effective approach due to J. Reimann, which he used to extend to a regularity result about {term}`effective dimension` (see Theorem 2.27 of {cite:t}`Rei04`). Suppose $f: 2^\omega \to 2^\omega$ is computable and Hölder continuous with exponent $\alpha > 0$. Then $f$ is **[$\alpha$-expansive](<#term-Expansive map>)**, meaning for any $x \in 2^\omega$, we have $\operatorname{len}(\restrict{f(x)}{r}) \geq \alpha \cdot r$ for all but finitely many $r \in \omega$. This gives for each $x \in 2^\omega$ and $r \in \omega$:
 
 $$
 \begin{aligned}
@@ -82,23 +82,23 @@ $$
 \dim(f(X)) \leq \frac{\dim(X)}{\alpha}, \quad \text{and} \quad \operatorname{Dim}(f(X)) \leq \frac{\operatorname{Dim}(X)}{\alpha}.
 $$ 
 
-Applying both inequalities also to the inverse shows the effective dimensions are invariant under bi-computable bi-Lipschitz maps. (This fact extends to bi-computable maps which are only *locally* bi-Lipschitz continuous.)
+Applying both inequalities also to the inverse shows the effective dimensions are invariant under {term}`bi-computable` bi-Lipschitz maps. (This fact extends to bi-computable maps which are only *locally* bi-Lipschitz continuous.)
 
 These basic results mimic the data processing inequalities for {term}`mutual dimension` by A. Case and J. Lutz {cite:p}`CL14`. For instance, recall that Theorem [%s](#theorem:mutual_dimension_invariant_under_computable_bi_Lipshictz) states the mutual dimension between two reals is invariant under computable, bi-Lipschitz maps. Here, we establish analogous results for {term}`conditional dimension`.
 
 ## Modulus and Data Processing for Conditional Dimension
 
-We begin our analysis with an analogue of Lemma 6.3 from {cite:t}`CL14`–which applies to the lift of {term}`mutual information` to Euclidean space–to clarify how conditional {term}`prefix complexity` behaves under computable, uniformly continuous functions. If $f$ is a computable, Lipschitz continuous map, then there is a computable real number $L \in \mathbb{Q}^+$ serving as a Lipschitz constant for $f$. More precisely, $f$ has computable modulus $\mu(r) := r + \log L$. With this in mind, we may now state the *modulus and data processing inequalities* for conditional prefix Kolmogorov complexity lifted to Euclidean space.
+We begin our analysis with an analogue of Lemma 6.3 from {cite:t}`CL14`–which applies to the lift of {term}`mutual information` to Euclidean space–to clarify how conditional {term}`prefix complexity` behaves under computable, uniformly continuous functions. If $f$ is a computable, Lipschitz continuous map, then there is a computable real number $L \in \mathbb{Q}^+$ serving as a {term}`Lipschitz constant` for $f$. More precisely, $f$ has computable modulus $\mu(r) := r + \log L$. With this in mind, we may now state the *{term}`modulus and data processing inequalities`* for conditional prefix Kolmogorov complexity lifted to Euclidean space.
 
 Recall that we write any (in)equalities for Kolmogorov complexity for the rest of the section up to the {term}`sub-linear factors <Sub-linear term>` in the precision-levels given by ([%s](#equation:logarithmic_factors)). In contrast, the corresponding (in)equalities for effective dimension are exact.
 
-::::{prf:lemma} Forward Modulus and Data Processing Inequalities for Conditional Complexity
+::::{prf:lemma} Forward {term}`Modulus and Data Processing Inequalities` for Conditional Complexity
 :label: lemma:forward_data_processing_conditional
 Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$.
 
 :::{div}
 :class: roman-list
-1. If $f: \mathbb{R}^m \to \mathbb{R}^k$ is computable and uniformly continuous with computable modulus $\mu$, then
+1. If $f: \mathbb{R}^m \to \mathbb{R}^k$ is {term}`computable <Computable real function>` and {term}`uniformly continuous <Uniformly continuous function>` with computable {term}`modulus <Modulus of uniform continuity>` $\mu$, then
 
    $$
    \begin{aligned}
@@ -106,7 +106,7 @@ Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s 
    \end{aligned}
    $$
 
-   In particular, if $f$ is also Lipschitz continuous,
+   In particular, if $f$ is also {term}`Lipschitz continuous`,
 
    $$
    \begin{aligned}
@@ -130,13 +130,13 @@ Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s 
    \end{aligned}
    $$
 :::
-The same inequalities hold for effective packing dimension, with $\operatorname{Dim}$ in place of $\dim$. 
+The same inequalities hold for {term}`effective packing dimension <Conditional dimension>`, with $\operatorname{Dim}$ in place of $\dim$. 
 ::::
 
 ::::{dropdown} Proof
 :::{div}
 :class: roman-list
-1. Let $p_{f(x)}^* \in B_{2^{-r}}(f(x))$, $p_x^* \in B_{2^{-\mu(r + 1)}}(x)$ and $q^* \in B_{2^{-s}}(y)$ be $K$-minimizers in their respective open balls. Since $f$ is computable, there is an {term}`oracle` {term}`prefix-free` Turing machine $M$ which approximates $f$ arbitrarily well at $p^*_x$ when given $p^*_x$ as an oracle; say, such that for any $r \in \omega$ we have $\abs{M^{p^*_x}(r) - f(p^*_x)} \leq 2^{-(r + 1)}$. Since $\mu$ is a modulus for $f$, $M$ also approximates $f$ arbitrarily well at $x$ when given $p^*_x$ as an oracle, since for any $r$,
+1. Let $p_{f(x)}^* \in B_{2^{-r}}(f(x))$, $p_x^* \in B_{2^{-\mu(r + 1)}}(x)$ and $q^* \in B_{2^{-s}}(y)$ be [$K$-minimizers](#term-k-minimizer) in their respective open balls. Since $f$ is computable, there is an {term}`oracle` {term}`prefix-free` {term}`Turing machine` $M$ which approximates $f$ arbitrarily well at $p^*_x$ when given $p^*_x$ as an oracle; say, such that for any $r \in \omega$ we have $\abs{M^{p^*_x}(r) - f(p^*_x)} \leq 2^{-(r + 1)}$. Since $\mu$ is a modulus for $f$, $M$ also approximates $f$ arbitrarily well at $x$ when given $p^*_x$ as an oracle, since for any $r$,
 
    $$
    \begin{aligned}
@@ -205,13 +205,13 @@ The same inequalities hold for effective packing dimension, with $\operatorname{
 
 Analogous results hold for when the inverse of a function is computable and uniformly continuous.
 
-::::{prf:lemma} Reverse Modulus and Data Processing Inequalities for Conditional Complexity
+::::{prf:lemma} Reverse {term}`Modulus and Data Processing Inequalities` for Conditional Complexity
 :label: lemma:reverse_data_processing_conditional
 Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$.
 
 :::{div}
 :class: roman-list
-1. If $f: \mathbb{R}^m \to \mathbb{R}^k$ has an inverse extending to a computable map on $\mathbb{R}^k$ with computable modulus $\mu$, then
+1. If $f: \mathbb{R}^m \to \mathbb{R}^k$ has an inverse extending to a {term}`computable map <Computable real function>` on $\mathbb{R}^k$ with computable {term}`modulus <Modulus of uniform continuity>` $\mu$, then
 
    $$
    \begin{aligned}
@@ -219,7 +219,7 @@ Let $m, n, k \in \omega$, $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s 
    \end{aligned}
    $$
 
-   In particular, if this extension is Lipschitz continuous,
+   In particular, if this extension is {term}`Lipschitz continuous`,
 
    $$
    \begin{aligned}
@@ -250,8 +250,8 @@ The same inequalities hold with $\operatorname{Dim}$ in place of $\dim$.
 ::::{dropdown} Proof
 :::{div}
 :class: roman-list
-1. Apply Lemma [%s](#lemma:forward_data_processing_conditional)(i) to the extension of $f$ and at $(f(x), y)$.
-2. Apply Lemma [%s](#lemma:forward_data_processing_conditional)(ii) to the extension of $f$ and at $(x, f(y))$.
+1. Apply Lemma [%s](#lemma:forward_data_processing_conditional)(i) to the extension of $f^{-1}$ and at $(f(x), y)$.
+2. Apply Lemma [%s](#lemma:forward_data_processing_conditional)(ii) to the extension of $f^{-1}$ and at $(x, f(y))$.
 :::
 ::::
 
@@ -261,7 +261,7 @@ Let $m, n \in \omega$, $x \in \mathbb{R}^m$, and $y \in \mathbb{R}^n$.
 
 :::{div}
 :class: roman-list
-1. If $f: \mathbb{R}^m \to \mathbb{R}^n$ is a bi-computable, bi-Lipschitz continuous map, then
+1. If $f: \mathbb{R}^m \to \mathbb{R}^n$ is a {term}`bi-computable`, {term}`bi-Lipschitz continuous <Bi-Lipschitz>` map, then
 
    $$
    \begin{aligned}
@@ -278,7 +278,7 @@ Let $m, n \in \omega$, $x \in \mathbb{R}^m$, and $y \in \mathbb{R}^n$.
    $$
 :::
 
-And both conditional dimension equalities also hold for $\operatorname{Dim}$ in place of $\dim$.
+And both {term}`conditional dimension` equalities also hold for $\operatorname{Dim}$ in place of $\dim$.
 ::::
 
 ::::{dropdown} Proof

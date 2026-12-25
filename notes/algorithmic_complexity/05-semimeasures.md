@@ -8,9 +8,9 @@ According to AIT, a set will have higher fractal dimension when it contains poin
 
 ## Discrete Semimeasures
 
-A function $m: 2^{<\omega} \to [0, 1]$ is said to be a **discrete semimeasure** on $2^\omega$ if it satisfies $\sum_{\sigma \in 2^{<\omega}} m(\sigma) \leq 1$. There exists a (reference) **optimal** {term}`lower-semicomputable` discrete semimeasure $\mathbf{m}$ on $2^\omega$. That is, if $m$ is any other lower-semicomputable discrete semimeasure, there exists a constant $\beta > 0$ such that for all $\sigma \in 2^{<\omega}$, we have $\mathbf{m}(\sigma) \geq \beta \cdot m(\sigma)$. Refer to Section 4.3 of {cite:t}`LV08` for more details.
+A function $m: 2^{<\omega} \to [0, 1]$ is said to be a **discrete semimeasure** on $2^\omega$ if it satisfies $\sum_{\sigma \in 2^{<\omega}} m(\sigma) \leq 1$. There exists a (reference) **optimal** {term}`lower-semicomputable` {term}`discrete semimeasure` $\mathbf{m}$ on $2^\omega$. That is, if $m$ is any other lower-semicomputable discrete semimeasure, there exists a constant $\beta > 0$ such that for all $\sigma \in 2^{<\omega}$, we have $\mathbf{m}(\sigma) \geq \beta \cdot m(\sigma)$. Refer to Section 4.3 of {cite:t}`LV08` for more details.
 
-There is a natural connection between {term}`prefix complexity` and lower-semicomputable discrete semimeasures. Levin originally introduced the concept of an **information content measure**, or an upper-semicomputable, partial function $F : \subseteq 2^{<\omega} \to \omega$ satisfying $\sum_{\sigma \in 2^{<\omega}} 2^{-F(\sigma)} \leq 1$, as described in {cite:t}`DH10`. By the {term}`Kraft Inequality` ([%s](#theorem:kraft_inequality)) and the universality of $\mathbf{U}_{\operatorname{PF}}$, $K$ is considered to be minimal among the the information content measures. Similarly, $2^{-K(\cdot)}$ is maximal (i.e., optimal) among the lower-semicomputable discrete semimeasures.
+There is a natural connection between {term}`prefix complexity` and lower-semicomputable discrete semimeasures. Levin originally introduced the concept of an **information content measure**, or an {term}`upper-semicomputable`, partial function $F : \subseteq 2^{<\omega} \to \omega$ satisfying $\sum_{\sigma \in 2^{<\omega}} 2^{-F(\sigma)} \leq 1$, as described in {cite:t}`DH10`. By the {term}`Kraft Inequality` ([%s](#theorem:kraft_inequality)) and the universality of $\mathbf{U}_{\operatorname{PF}}$, $K$ is considered to be minimal among the the {term}`information content measures <Information content measure>`. Similarly, $2^{-K(\cdot)}$ is maximal (i.e., optimal) among the lower-semicomputable discrete semimeasures.
 
 This relationship is made more precise in **Levin's Coding Theorem**. We start by reviewing two classes of lower-semicomputable discrete semimeasures on $2^{<\omega}$.
 
@@ -19,14 +19,14 @@ This relationship is made more precise in **Levin's Coding Theorem**. We start b
 Fix an {term}`oracle` machine $M$ on $2^{<\omega}$, and $\sigma \in 2^{<\omega}$.
 
 - Let $R_M(\sigma) := 2^{-C_M(\sigma)}$ denote the **algorithmic probability** of $\sigma$ under $M$.
-- Let $Q_M(\sigma) := \sum_{M(\pi) \downarrow = \sigma} 2^{- \operatorname{len}(\pi)}$ denote the **a priori probability** of $\sigma$ under $M$.
+- Let $Q_M(\sigma) := \sum_{M(\pi) \downarrow = \sigma} 2^{- \operatorname{len}(\pi)}$ denote the **{term}`a priori probability`** of $\sigma$ under $M$.
 
 When $M$ is the reference {term}`universal PF oracle machine <Universal Turing machine>`, simply write $R \equiv R_{\mathbf{U}_{\operatorname{PF}}}$ and $Q \equiv Q_{\mathbf{U}_{\operatorname{PF}}}$.
 :::
 
 Levin proved that $\mathbf{m}$, $R$, and $Q$ all capture essentially the same quantity.
 
-:::{prf:theorem} Levin's Coding Theorem, Theorem 3.9.4 of {cite:t}`DH10`
+:::{prf:theorem} Levin's {term}`Coding Theorem`, Theorem 3.9.4 of {cite:t}`DH10`
 :label: theorem:coding_theorem
 For any $\sigma \in 2^{<\omega}$,
 
@@ -37,7 +37,7 @@ K(\sigma) = -\log R(\sigma) = -\log Q(\sigma) \pm O(1) = -\log \mathbf{m}(\sigma
 $$
 :::
 
-One informal corollary of the Coding Theorem is that: having many *long* $\mathbf{U}_{\operatorname{PF}}$-descriptions implies having at least one *short* $\mathbf{U}_{\operatorname{PF}}$-description. To see this, suppose $\Pi$ is a collection of strings $\pi \in 2^{<\omega}$ all of a common length $\ell \in \omega$ and serving as $\mathbf{U}_{\operatorname{PF}}$-descriptions for the string $\sigma \in 2^L$. Then, the *a priori* probability of $\sigma$ will be at least:
+One informal corollary of the {term}`Coding Theorem` is that: having many *long* $\mathbf{U}_{\operatorname{PF}}$-descriptions implies having at least one *short* $\mathbf{U}_{\operatorname{PF}}$-description. To see this, suppose $\Pi$ is a collection of strings $\pi \in 2^{<\omega}$ all of a common length $\ell \in \omega$ and serving as $\mathbf{U}_{\operatorname{PF}}$-descriptions for the string $\sigma \in 2^L$. Then, the *a priori* probability of $\sigma$ will be at least:
 
 $$
 \begin{aligned}
@@ -55,9 +55,9 @@ $$
 
 ## Continuous Semimeasures
 
-Discrete semimeasures do not take into account the topology of Cantor space, while a continuous semimeasure does by considering how mass distributes from a string to its extensions. In particular, a function $M: 2^{<\omega} \to [0, 1]$ is said to be a **continuous semimeasure** on $2^\omega$ if it satisfies $M(\sigma) \geq M(\sigma^\smallfrown 0) + M(\sigma ^\smallfrown 1)$ for all $\sigma \in 2^{<\omega}$. As in the discrete case, there exists a reference **optimal** lower-semicomputable continuous semimeasure $\mathbf{M}$ on $2^\omega$. That is, if $M$ is any other lower-semicomputable continuous semimeasure, there exists a constant $\beta > 0$ such that for all $\sigma \in 2^{<\omega}$, we have $\mathbf{M}(\sigma) \geq \beta \cdot M(\sigma)$. Refer to Section 4.5 of {cite:t}`LV08` for more details.
+Discrete semimeasures do not take into account the topology of Cantor space, while a {term}`continuous semimeasure` does by considering how mass distributes from a string to its extensions. In particular, a function $M: 2^{<\omega} \to [0, 1]$ is said to be a **continuous semimeasure** on $2^\omega$ if it satisfies $M(\sigma) \geq M(\sigma^\smallfrown 0) + M(\sigma ^\smallfrown 1)$ for all $\sigma \in 2^{<\omega}$. As in the discrete case, there exists a reference **optimal** lower-semicomputable continuous semimeasure $\mathbf{M}$ on $2^\omega$. That is, if $M$ is any other lower-semicomputable continuous semimeasure, there exists a constant $\beta > 0$ such that for all $\sigma \in 2^{<\omega}$, we have $\mathbf{M}(\sigma) \geq \beta \cdot M(\sigma)$. Refer to Section 4.5 of {cite:t}`LV08` for more details.
 
-We denote by $\operatorname{KM}(\sigma) := - \log \mathbf{M}(\sigma)$ the **a priori complexity** of a string $\sigma \in 2^{<\omega}$. It is interesting to compare this complexity notion to prefix complexity. There are few satisfying bounds on their difference. Refer to {cite:p}`US96` and Section 4.5.5 of {cite:t}`DH10` for more details.
+We denote by $\operatorname{KM}(\sigma) := - \log \mathbf{M}(\sigma)$ the **{term}`a priori complexity`** of a string $\sigma \in 2^{<\omega}$. It is interesting to compare this {term}`complexity notion` to prefix complexity. There are few satisfying bounds on their difference. Refer to {cite:p}`US96` and Section 4.5.5 of {cite:t}`DH10` for more details.
 
 It is important to mention the fundamental role that constructive martingales have played in the development of algorithmic information theory. By 2000, J. Lutz had introduced algorithmically-restricted betting strategies called **constructive supergales** as a generalization to the constructive martingales in C. Schnorr's early work on algorithmic randomness {cite:p}`Lut00; Sch71`. Let us see why, for a certain class of {term}`premeasures <Premeasure>`, these betting strategies are interchangeable with the lower-semicomputable continuous semimeasures.
 
@@ -71,7 +71,7 @@ $$
 
 for each $\sigma \in 2^{<\omega}$. If indeed $\rho = \rho_{s}$ for some $s \geq 0$, simply refer to $\delta$ as an **$s$-supergale**.
 
-A $\rho$-supergale is said to **succeed** on a subset $X \subseteq 2^{\omega}$ if for each $x \in X$, we have $\limsup_{r \to \infty} \delta(\restrict{x}{r}) = + \infty$. Thus, to succeed on an infinite sequence $x \in 2^\omega$ is to earn arbitrarily much by taking bets on new bits of $x$ following the betting strategy $\delta$.
+A [$\rho$-supergale](#term-supergale) is said to **succeed** on a subset $X \subseteq 2^{\omega}$ if for each $x \in X$, we have $\limsup_{r \to \infty} \delta(\restrict{x}{r}) = + \infty$. Thus, to succeed on an infinite sequence $x \in 2^\omega$ is to earn arbitrarily much by taking bets on new bits of $x$ following the betting strategy $\delta$.
 
 It had already been shown by J. Lutz in {cite:t}`Lut2000` that the {term}`Hausdorff dimension` of a subset $X \subseteq 2^\omega$ may be characterized by the ability for $s$-supergales to succeed on $X$. That is,
 
@@ -86,19 +86,19 @@ Lutz's subsequent idea was to restrict supergales by an effectivity condition an
 
 Thus, continuous semimeasures are also related to Hausdorff dimension in $2^\omega$, and we may extend the notion of success to them as follows: a continuous semimeasure $M$ is said to **$\rho$-succeed** on $X \subseteq 2^\omega$ if for each $x \in X$, we have $\limsup_{r \to \infty} M(\restrict{x}{r}) / \rho([\restrict{x}{r}]) = +\infty$. If $M$ is some lower-semicomputable continuous semimeasure which $\rho$-succeeds on $X$, then, by optimality, $\mathbf{M}$ also $\rho$-succeeds on $X$. When $\rho = \rho_{s}$, we refer to this as **$s$-success**.
 
-From this perspective, the language of constructive supergales ports into the language of lower-semicomputable continuous semimeasures.
+From this perspective, the language of {term}`constructive supergales <Constructive supergale>` ports into the language of lower-semicomputable continuous semimeasures.
 
-Another characterization of $s$-success for lower-semicomputable continuous semimeasures has to do with the existence of strong Solovay-$s$-tests of arbitrarily small prefix $s$-weight. Call $(q_n)_{n \in \omega} \subseteq \mathbb{Q}_{>0}$ **rapidly decreasing** if $\lim_{n \to \infty} q_n \cdot 2^n = 0$.
+Another characterization of $s$-success for lower-semicomputable continuous semimeasures has to do with the existence of [strong Solovay-$s$-tests](<#term-Solovay test>) of arbitrarily small prefix $s$-weight. Call $(q_n)_{n \in \omega} \subseteq \mathbb{Q}_{>0}$ **rapidly decreasing** if $\lim_{n \to \infty} q_n \cdot 2^n = 0$.
 
 ::::{prf:theorem}
 :label: theorem:continuous_semimeasure_is_supergale_is_strong_Solovay_tests
-Fix $X \subseteq 2^\omega$ and computable $s > 0$. Then the following are equivalent.
+Fix $X \subseteq 2^\omega$ and {term}`computable <Computable real>` $s > 0$. Then the following are equivalent.
 
 :::{div}
 :class: roman-list
-1. There is a uniformly-c.e. sequence of strong Solovay-$s$-tests $(\mathcal{V}_n)_n$ and a computable, rapidly decreasing sequence $(q_n)_n$ where each $\mathcal{V}_n$ covers $X$ and satisfies $\operatorname{PW}_s(\mathcal{V}_n) \leq q_n$;
-1. Some constructive $s$-supergale succeeds on $X$;
-1. Some lower-semicomputable continuous semimeasure $s$-succeeds on $X$; and
+1. There is a uniformly-{term}`c.e. <Computably enumerable>` sequence of [strong Solovay-$s$-tests](<#term-Solovay test>) $(\mathcal{V}_n)_n$ and a computable, {term}`rapidly decreasing` sequence $(q_n)_n$ where each $\mathcal{V}_n$ {term}`covers <Cover>` $X$ and satisfies $\operatorname{PW}_s(\mathcal{V}_n) \leq q_n$;
+1. Some [constructive $s$-supergale](<#term-Constructive supergale>) {term}`succeeds <Succeed>` on $X$;
+1. Some {term}`lower-semicomputable` {term}`continuous semimeasure` $s$-succeeds on $X$; and
 1. $\mathbf{M}$ $s$-succeeds on $X$.
 :::
 ::::

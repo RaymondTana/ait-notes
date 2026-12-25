@@ -1,14 +1,14 @@
 ---
 title: "Effective Dimension Variants"
 label: section:Conditional_and_Mutual_Dimensions
-description: "Mutual dimension and conditional dimension: effective-dimension variants inspired by mutual information and conditional entropy in Shannon information theory."
+description: "Mutual dimension and conditional dimension: effective dimension variants inspired by mutual information and conditional entropy in Shannon information theory."
 ---
 
-We review two variants of effective dimension. These notions are inspired by analogous quantities in classical (Shannon) information theory. 
+We review two variants of {term}`effective dimension`. These notions are inspired by analogous quantities in classical (Shannon) information theory. 
 
 ## Mutual Dimension
 
-One variant of effective dimension is **mutual dimension**, which was originally defined in {cite:t}`CL14`. It intuitively captures the algorithmic information shared by two {term}`infinitary objects <Infinitary object>` in the limit. In Shannon information theory, mutual information is a measure of the correlation between two distributions. A. Case and J. Lutz's algorithmic notion of mutual information serves as a refinement of the classical notion. Namely, the **(conditional) mutual information between two finitary objects $a, b \in \mathscr{N}$ given $c \in \mathscr{N}$** is
+One variant of effective dimension is **mutual dimension**, which was originally defined in {cite:t}`CL14`. It intuitively captures the algorithmic information shared by two {term}`infinitary objects <Infinitary object>` in the limit. In Shannon information theory, mutual information is a measure of the correlation between two distributions. A. Case and J. Lutz's algorithmic notion of {term}`mutual information` serves as a refinement of the classical notion. Namely, the **(conditional) mutual information between two finitary objects $a, b \in \mathscr{N}$ given $c \in \mathscr{N}$** is
 
 $$
 \begin{aligned}
@@ -28,13 +28,13 @@ or zero if taken over the empty set. Then the **mutual information between $x \i
 
 $$
 \begin{aligned}
-I_{r : s}(x : y) := I(B_{2^{-r}}(x) : B_{2^{-s}}(x)),
+I_{r : s}(x : y) := I(B_{2^{-r}}(x) : B_{2^{-s}}(y)),
 \end{aligned}
 $$
 
-Both $I$ and $I_{r : s}$ inherit many of their expected properties such as a chain rule and symmetry from $K$ and $K_{r \mid s}$. In particular, a slight generalization to Theorem 4.10 in {cite:t}`CL14` for distinct precision-levels proves the chain rule for $I_{r : s}$.
+Both $I$ and $I_{r : s}$ inherit many of their expected properties such as a {term}`chain rule` and symmetry from $K$ and $K_{r \mid s}$. In particular, a slight generalization to Theorem 4.10 in {cite:t}`CL14` for distinct precision-levels proves the chain rule for $I_{r : s}$.
 
-:::{prf:theorem} Chain Rule for Mutual Information, cf. Theorem 4.10 of {cite:t}`CL14`
+:::{prf:theorem} Chain Rule for {term}`Mutual Information`, cf. Theorem 4.10 of {cite:t}`CL14`
 :label: theorem:chain_rule_mutual_information_r_s
 For all $x \in \mathbb{R}^m$, $y \in \mathbb{R}^n$, and $r, s \in \omega$,
 
@@ -54,7 +54,7 @@ $$
 \end{aligned}
 $$
 
-Both mutual dimensions possess a few special properties. For instance, if $x \in \mathbb{R}^m$ and $y \in \mathbb{R}^n$, then $0 \leq \operatorname{mdim}(x : y) \leq \min \seq{\operatorname{mdim}(x), \operatorname{mdim}(y)}$. As well as symmetry: $\operatorname{mdim}(x : y) = \operatorname{mdim}(y : x)$. Analogous statements hold for $\operatorname{Mdim}$.
+Both {term}`mutual dimensions <Mutual dimension>` possess a few special properties. For instance, if $x \in \mathbb{R}^m$ and $y \in \mathbb{R}^n$, then $0 \leq \operatorname{mdim}(x : y) \leq \min \seq{\dim(x), \dim(y)}$. As well as symmetry: $\operatorname{mdim}(x : y) = \operatorname{mdim}(y : x)$. Analogous statements hold for $\operatorname{Mdim}$.
 
 ## Conditional Dimension
 
@@ -66,11 +66,11 @@ $$
 \end{aligned}
 $$
 
-Conditional dimension may equivalently be characterized in terms of semimeasures and {term}`supergales <Supergale>` as in Theorem [%s](#theorem:asymptotic_coincidences_Cantor).
+{term}`Conditional dimension` may equivalently be characterized in terms of semimeasures and {term}`supergales <Supergale>` as in Theorem [%s](#theorem:asymptotic_coincidences_Cantor).
 
 These conditional dimensions were shown to relate with the weak and strong effective dimensions as follows:
 
-:::{prf:theorem} Chain Rule for Conditional Dimension; Corollary 13 of {cite:t}`LL18`
+:::{prf:theorem} Chain Rule for {term}`Conditional Dimension`; Corollary 13 of {cite:t}`LL18`
 $$
 \begin{aligned}
 \dim(x) + \dim(y \mid x) \leq \dim(x, y) &\leq \dim(x) + \operatorname{Dim}(y \mid x) \leq \operatorname{Dim}(x, y) \leq \operatorname{Dim}(x) + \operatorname{Dim}(y \mid x).
@@ -82,9 +82,9 @@ $$
 
 Both mutual dimensions behave predictably under computable, {term}`uniformly-continuous maps <Uniformly continuous function>`. We cite here just one corollary of this robustness.
 
-:::{prf:theorem} Preservation of Mutual Dimension; Corollary 8.3 of {cite:t}`CL14`
+:::{prf:theorem} Preservation of {term}`Mutual Dimension`; Corollary 8.3 of {cite:t}`CL14`
 :label: theorem:mutual_dimension_invariant_under_computable_bi_Lipshictz
-If $f : \mathbb{R}^m \to \mathbb{R}^k$ and $g : \mathbb{R}^n \to \mathbb{R}^\ell$ are computable and bi-Lipschitz, then for all $x \in \mathbb{R}^m$ and $\mathbb{R}^n$,
+If $f : \mathbb{R}^m \to \mathbb{R}^k$ and $g : \mathbb{R}^n \to \mathbb{R}^\ell$ are {term}`computable <Computable real function>` and {term}`bi-Lipschitz`, then for all $x \in \mathbb{R}^m$ and $y \in \mathbb{R}^n$,
 
 $$
 \begin{aligned}
@@ -94,7 +94,7 @@ $$
 $$
 :::
 
-In his dissertation {cite:p}`Rei04`, J. Reimann argues why effective dimension is also preserved under bi-computable, (locally) bi-Lipschitz continuous maps. This fact was used by N. Lutz to confirm an analog of Marstrand's Projection Theorem for the effective dimension of points {cite:p}`Lut17`. Results like these mimic the preservation of {term}`Hausdorff dimension` under locally bi-Lipschitz continuous maps (e.g., Corollary 2.4 in {cite:t}`Fal90`). We will expand on this later in Section [%s](#section:Effective_Dimension_under_Uniformly_Continuous_Maps).
+In his dissertation {cite:p}`Rei04`, J. Reimann argues why effective dimension is also preserved under {term}`bi-computable`, (locally) bi-Lipschitz continuous maps. This fact was used by N. Lutz to confirm an analog of {term}`Marstrand's Projection Theorem <Marstrand-Mattila Projection Theorem>` for the effective dimension of points {cite:p}`Lut17`. Results like these mimic the preservation of {term}`Hausdorff dimension` under locally bi-Lipschitz continuous maps (e.g., Corollary 2.4 in {cite:t}`Fal90`). We will expand on this later in Section [%s](#section:Effective_Dimension_under_Uniformly_Continuous_Maps).
 
 Finally, we summarize the known relations between mutual, conditional, and effective dimensions.
 

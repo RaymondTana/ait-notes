@@ -31,7 +31,7 @@ These covering weights also relate to the $s$-dimensional {term}`Hausdorff outer
 
 ## Tests
 
-We introduce some test notions, or effective schemes for identifying null-sets with respect to some premeasure. For the rest of the section, we will only consider upper-semicomputable premeasures on $2^\omega$. This restriction is made to ensure the collection of all tests of some type is uniformly-c.e. By relativizing these tests to some {term}`oracle`, one could expand the class of premeasures considered to those which are upper-semicomputable in $B$.
+We introduce some test notions, or effective schemes for identifying null-sets with respect to some premeasure. For the rest of the section, we will only consider {term}`upper-semicomputable` premeasures on $2^\omega$. This restriction is made to ensure the collection of all tests of some type is uniformly-{term}`c.e. <Computably enumerable>` By {term}`relativizing <Relativization>` these tests to some {term}`oracle`, one could expand the class of premeasures considered to those which are upper-semicomputable in $B$.
 
 :::{prf:definition}
 :label: definition:tests
@@ -47,9 +47,9 @@ And if $\mathcal{V} \subseteq 2^{<\omega}$ is a c.e. collection of finite binar
 - a **strong Solovay-$\rho$-test** if $\operatorname{PW}_\rho(\mathcal{V}) < + \infty$.
 :::
 
-We use $\mathcal{T}$ as a placeholder for any one of the above test notions. Once again, for any Hausdorff premeasure $\rho_s$ with $s > 0$ being left-c.e., we simplify each of the above terms as **$\mathcal{T}$-$s$-tests**. And when $s = 1$, we might simply refer to them as **$\mathcal{T}$-tests**. Furthermore, any one of these test notions may be {term}`relativized <Relativization>` to an oracle $B \in 2^{\leq \omega}$, regarding computable-enumerability as in $B$. We may refer to such tests as **$\mathcal{T}$-$B$-$\rho$-tests**.
+We use $\mathcal{T}$ as a placeholder for any one of the above test notions. Once again, for any Hausdorff premeasure $\rho_s$ with $s > 0$ being {term}`left-c.e. <Lower-semicomputable>`, we simplify each of the above terms as **$\mathcal{T}$-$s$-tests**. And when $s = 1$, we might simply refer to them as **$\mathcal{T}$-tests**. Furthermore, any one of these test notions may be {term}`relativized <Relativization>` to an oracle $B \in 2^{\leq \omega}$, regarding computable-enumerability as in $B$. We may refer to such tests as **$\mathcal{T}$-$B$-$\rho$-tests**.
 
-A Martin-Löf-$\rho$-test (or ML-$\rho$-test) is the strictest notion of test we have defined, meaning from any Martin-Löf-$\rho$-test $\mathcal{U}$, one may produce a $\mathcal{T}$-$\rho$-test for any of the other test notions $\mathcal{T}$. In fact, such a $\mathcal{U}$ is already both a strong and vehement ML-$\rho$-test, and generates the collection $\mathcal{V} := \bigcup_n U_n$ which is a (strong) Solovay-$\rho$-test. Of course, any strong ML-$\rho$-test is also a vehement ML-$\rho$-test, and any Solovay-$\rho$-test is already a strong Solovay-$\rho$-test.
+A [Martin-Löf-$\rho$-test](<#term-Martin-Löf test>) (or ML-$\rho$-test) is the strictest notion of test we have defined, meaning from any Martin-Löf-$\rho$-test $\mathcal{U}$, one may produce a $\mathcal{T}$-$\rho$-test for any of the other test notions $\mathcal{T}$. In fact, such a $\mathcal{U}$ is already both a strong and vehement ML-$\rho$-test, and generates the collection $\mathcal{V} := \bigcup_n U_n$ which is a (strong) [Solovay-$\rho$-test](<#term-Solovay test>). Of course, any strong ML-$\rho$-test is also a vehement ML-$\rho$-test, and any Solovay-$\rho$-test is already a strong Solovay-$\rho$-test.
 
 ## Covers
 
@@ -88,9 +88,9 @@ Let us start by reviewing some definitions originally appearing in {cite:t}`KT01
 A countable collection $(X_i)_{i \in \omega}$ of sets **strongly covers** another set $X$ if each element of $X$ is also an element of infinitely many $X_i$.
 :::
 
-Note that in Definition [%s](#definition:test_coverings), we consider $X$ to be covered by a Solovay-type test if that test strongly covers $X$ in the sense of Definition [%s](#definition:strongly_covers).
+Note that in Definition [%s](#definition:test_coverings), we consider $X$ to be covered by a Solovay-type test if that test {term}`strongly covers` $X$ in the sense of Definition [%s](#definition:strongly_covers).
 
-We will also use the covering number $N(X, \delta)$ from Definition [%s](#definition:delta_ball_covering_number): the least number of open $\delta$-balls covering a bounded set $X \subseteq \mathbb{R}^m$.
+We will also use the {term}`covering number` $N(X, \delta)$ from Definition [%s](#definition:delta_ball_covering_number): the least number of open $\delta$-balls covering a bounded set $X \subseteq \mathbb{R}^m$.
 
 :::{prf:definition}
 :label: definition:C_delta_s_set
@@ -103,18 +103,18 @@ $$
 $$
 :::
 
-Suppose that $X \subseteq \mathbb{R}^m$ has $\dim_{\operatorname{H}} X = s$. Then any $(C, \delta, s)$-set will have no more points in $X$ than a constant times what any $\delta$-net on $X$ would. That is, $(C, \delta, s)$-sets are spread out such that they never dedicate many points to sets of small Hausdorff dimension.
+Suppose that $X \subseteq \mathbb{R}^m$ has $\dim_{\operatorname{H}} X = s$. Then any $(C, \delta, s)$-set will have no more points in $X$ than a constant times what any $\delta$-net on $X$ would. That is, $(C, \delta, s)$-sets are spread out such that they never dedicate many points to sets of small {term}`Hausdorff dimension`.
 
-Note that it is not vital that we use $r$-balls in these definitions for $N(X, \delta)$ or $(C, \delta, s)$-sets. For instance, replacing these with dyadic cubes of comparable side-lengths would produce roughly equivalent notions.
+Note that it is not vital that we use $r$-balls in these definitions for $N(X, \delta)$ or $(C, \delta, s)$-sets. For instance, replacing these with {term}`dyadic cubes <Dyadic cube>` of comparable side-lengths would produce roughly equivalent notions.
 
-Over Euclidean space, there is a relationship between Hausdorff dimension and $(C, \delta, s)$-sets. For instance, a set of Hausdorff dimension less than $s$ will have a $(C, \delta, s)$-set whose $\delta$-neighborhood strongly covers the set. The precise result originally appeared in {cite:t}`KT01` by N. Katz and T. Tao, but was simplified and slightly generalized by T. Orponen in {cite:t}`Orp21`.
+Over Euclidean space, there is a relationship between Hausdorff dimension and $(C, \delta, s)$-sets. For instance, a set of Hausdorff dimension less than $s$ will have a $(C, \delta, s)$-set whose [$\delta$-neighborhood](#term-neighborhood) strongly covers the set. The precise result originally appeared in {cite:t}`KT01` by N. Katz and T. Tao, but was simplified and slightly generalized by T. Orponen in {cite:t}`Orp21`.
 
 :::{prf:lemma} Lemma 7.5 of {cite:t}`KT01`; Lemma 2.1 of {cite:t}`Orp21`
 :label: lemma:Katz_Tao
-Let $0 < s \leq m$ and let $X \subseteq \mathbb{R}^m$ be a subset with $\dim_{\operatorname{H}} X < s$. Then, there exists a constant $C \geq 1$ depending only on $m$, $s$, and $\dim_{\operatorname{H}} X$ such that: for every $k \in \omega$, there exists a $(Ck^2, 2^{-k}, s)$-set $P_k$ such that the sequence $\p{B_{C_m \cdot 2^{-k}}(P_k)}_{k \in \omega}$ strongly covers $X$, where $C_m \geq 1$ only depends on $m$.
+Let $0 < s \leq m$ and let $X \subseteq \mathbb{R}^m$ be a subset with $\dim_{\operatorname{H}} X < s$. Then, there exists a constant $C \geq 1$ depending only on $m$, $s$, and $\dim_{\operatorname{H}} X$ such that: for every $k \in \omega$, there exists a $(Ck^2, 2^{-k}, s)$-set $P_k$ such that the sequence $\p{B_{C_m \cdot 2^{-k}}(P_k)}_{k \in \omega}$ {term}`strongly covers` $X$, where $C_m \geq 1$ only depends on $m$.
 :::
 
-The above lemma was leveraged by Orponen to generalize a weak form of the Marstrand-Mattila Projection Theorem for arbitrary subsets of Euclidean space (Theorem 1.3 of {cite:t}`Orp21`). We will present an effective proof of the Katz-Tao lemma later in Section [5.1](https://raymondtana.github.io/my_assets/documents/Raymond%20Tana%20PhD%20Dissertation.pdf#nameddest=section.5.1).
+The above lemma was leveraged by Orponen to generalize a weak form of the {term}`Marstrand-Mattila Projection Theorem` for arbitrary subsets of Euclidean space (Theorem 1.3 of {cite:t}`Orp21`). We will present an effective proof of the Katz-Tao lemma later in Section [5.1](https://raymondtana.github.io/my_assets/documents/Raymond%20Tana%20PhD%20Dissertation.pdf#nameddest=section.5.1).
 
 Also recall the related notion of an **optimal cover** originally by J. Miller {cite:p}`Mil11`.
 
@@ -127,11 +127,11 @@ Optimal covers witness the vehement $\rho$-weight of a set. In general, it is un
 
 :::{prf:lemma} Theorem 3.4.22 of {cite:t}`Hud13`
 :label: lemma:exists_optimal_cover_for_convex
-Let $\rho$ be a {term}`convex <Convex premeasure>` Hausdorff premeasure on $2^\omega$. Then, for all $S \subseteq 2^{<\omega}$, there exists a $\rho$-optimal cover of $S$.
+Let $\rho$ be a {term}`convex <Convex premeasure>` {term}`Hausdorff premeasure` on $2^\omega$. Then, for all $S \subseteq 2^{<\omega}$, there exists a [$\rho$-optimal cover](<#term-Optimal cover>) of $S$.
 
-In particular, if $\rho$ is also computable and $S$ is c.e., then one may find another c.e. set $A$ (uniformly in $\rho$ and $S$) such that $\widehat{A}$ is a $\rho$-optimal cover of $S$.
+In particular, if $\rho$ is also {term}`computable <Computable premeasure>` and $S$ is {term}`c.e. <Computably enumerable>`, then one may find another c.e. set $A$ (uniformly in $\rho$ and $S$) such that $\widehat{A}$ is a $\rho$-optimal cover of $S$.
 :::
 
 Essential to the proof of Lemma [%s](#lemma:exists_optimal_cover_for_convex) is the fact that whenever $\rho$ is convex and $\sigma \in 2^{<\omega}$, then $\seq{\sigma}$ is the $\operatorname{DW}_\rho$-minimal cover of $[\sigma]$ among all other collections $S \subseteq \bbrk{\sigma}$ covering $[\sigma]$.
 
-Observe that an optimal cover will necessarily be prefix-free by minimality. When $\rho = \rho^s$, simplify the term to an **$s$-optimal cover**. Optimal covers were originally employed by Miller to construct a $\Delta^0_2$-definable real with effective dimension equal to $1 / 2$ yet unable to compute any real of greater effective dimension {cite:p}`Mil11`. We will make use of optimal covers for effectivizing Lemma [%s](#lemma:Katz_Tao) in Section [5.1](https://raymondtana.github.io/my_assets/documents/Raymond%20Tana%20PhD%20Dissertation.pdf#nameddest=section.5.1).
+Observe that an optimal cover will necessarily be prefix-free by minimality. When $\rho = \rho^s$, simplify the term to an **$s$-optimal cover**. Optimal covers were originally employed by Miller to construct a $\Delta^0_2$-definable real with {term}`effective dimension` equal to $1 / 2$ yet unable to compute any real of greater effective dimension {cite:p}`Mil11`. We will make use of optimal covers for effectivizing Lemma [%s](#lemma:Katz_Tao) in Section [5.1](https://raymondtana.github.io/my_assets/documents/Raymond%20Tana%20PhD%20Dissertation.pdf#nameddest=section.5.1).

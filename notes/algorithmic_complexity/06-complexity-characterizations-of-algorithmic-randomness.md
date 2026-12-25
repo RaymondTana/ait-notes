@@ -14,8 +14,8 @@ We fix some notation for the quantitative discrepancy between a {term}`finitary 
 :label: definition:algorithmic_discrepancies
 Let $\rho$ be a premeasure on $2^\omega$. Define for any $\sigma \in 2^{<\omega}$ its:
 
-- **A priori discrepancy**: $\operatorname{\Delta M}_\rho(\sigma) := \operatorname{KM}(\sigma) + \log \rho([\sigma]) = \log \frac{\rho([\sigma])}{\mathbf{M}(\sigma)}$,
-- **Prefix discrepancy**: $\operatorname{\Delta P}_\rho(\sigma) := K(\sigma) + \log \rho([\sigma]) =^* \log \frac{\rho([\sigma])}{\mathbf{m}(\sigma)}$.
+- **{term}`A priori discrepancy`**: $\operatorname{\Delta M}_\rho(\sigma) := \operatorname{KM}(\sigma) + \log \rho([\sigma]) = \log \frac{\rho([\sigma])}{\mathbf{M}(\sigma)}$,
+- **{term}`Prefix discrepancy`**: $\operatorname{\Delta P}_\rho(\sigma) := K(\sigma) + \log \rho([\sigma]) =^* \log \frac{\rho([\sigma])}{\mathbf{m}(\sigma)}$.
 :::
 
 When $\rho = \rho_s$, simply write $\operatorname{\Delta M}_s$ and $\operatorname{\Delta P}_s$.
@@ -26,10 +26,10 @@ It turns out that these algorithmic discrepancies characterize the various $s$-d
 
 :::{prf:theorem}
 :label: theorem:complexity_characterizations_of_randomness
-Let $s \geq 0$ be left-c.e. and $x \in 2^\omega$. Then $x$ is:
+Let $s \geq 0$ be {term}`left-c.e. <Lower-semicomputable>` and $x \in 2^\omega$. Then $x$ is:
 
-- ML-$s$-random $\iff$ $x$ is weak Chaitin-$s$-random: $\operatorname{\Delta P}_s(\restrict{x}{r}) \geq O(1)$, {cite:p}`Tad02`;
-- Solovay-$s$-random $\iff$ $x$ is strong Chaitin-$s$-random: $\operatorname{\Delta P}_s(\restrict{x}{r}) \to \infty$, {cite:p}`Tad02; CST06`;
+- [ML-$s$-random](#term-random) $\iff$ $x$ is weak Chaitin-$s$-random: $\operatorname{\Delta P}_s(\restrict{x}{r}) \geq O(1)$, {cite:p}`Tad02`;
+- [Solovay-$s$-random](#term-random) $\iff$ $x$ is strong Chaitin-$s$-random: $\operatorname{\Delta P}_s(\restrict{x}{r}) \to \infty$, {cite:p}`Tad02; CST06`;
 - Strong ML-$s$-random $\iff$ $\operatorname{\Delta M}_s(\restrict{x}{r}) \geq O(1)$, {cite:p}`CST06`;
 - Vehement ML-$s$-random $\iff$ $x$ is strong ML-$s$-random;
 - Strong Solovay-$s$-random $\iff$ $\operatorname{\Delta M}_s(\restrict{x}{r}) \to \infty$, {cite:p}`MR09`.

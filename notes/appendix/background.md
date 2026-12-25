@@ -8,9 +8,9 @@ numbering:
 
 Statements of results from the literature that are cited in these notes or in later chapters of my [dissertation](https://raymondtana.github.io/my_assets/documents/Raymond%20Tana%20PhD%20Dissertation.pdf).
 
-:::{prf:theorem} Marstrand-Mattila Projection Theorem; cf. Theorem 5.8 in {cite:t}`Mat15`
+:::{prf:theorem} {term}`Marstrand-Mattila Projection Theorem`; cf. Theorem 5.8 in {cite:t}`Mat15`
 :label: theorem:marstrand_projection_original
-Let $0 < n < m$ and $X \subseteq \mathbb{R}^m$ be analytic. Then,
+Let $0 < n < m$ and $X \subseteq \mathbb{R}^m$ be {term}`analytic <Analytic set>`. Then,
 
 $$
 \begin{aligned}
@@ -37,13 +37,13 @@ Let $0 \leq s \leq m$, $\delta > 0$, $C \geq 1$, and $X \subset \mathbb{R}^m$ be
 :::{div}
 :class: roman-list
 1. $\mathcal{H}^s_{\operatorname{I}}(X_{\operatorname{bad}}) \leq C_m / L$, where $C_m$ only depends on $m$, and
-1. $X_{\operatorname{good}}$ is contained in the $\delta$-neighborhood of a $(CL, \delta, s)$-set.
+1. $X_{\operatorname{good}}$ is contained in the [$\delta$-neighborhood](#term-neighborhood) of a $(CL, \delta, s)$-set.
 :::
 ::::
 
 :::{prf:theorem} Theorem 1 in {cite:t}`Stu22_pinned`
 :label: theorem:Stull_pinned_distance_theorem
-Let $X \subseteq \mathbb{R}^2$ be an analytic set with Hausdorff dimension strictly greater than one. Then, for all $z \in \mathbb{R}^2$ outside a set of Hausdorff dimension at most one,
+Let $X \subseteq \mathbb{R}^2$ be an {term}`analytic set` with {term}`Hausdorff dimension` strictly greater than one. Then, for all $z \in \mathbb{R}^2$ outside a set of Hausdorff dimension at most one,
 
 $$
 \begin{aligned}
