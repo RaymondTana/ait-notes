@@ -50,7 +50,7 @@ There exists a constant $c \in \omega$ such that for any $\sigma, \tau, \zeta \i
 
 $$
 \begin{aligned}
-\Kc{\sigma, \tau}{\zeta} &= \Kc{\sigma}{\zeta} + \Kc{\tau}{\sigma, \K{\sigma}, \zeta} \pm c\\
+\Kc{\sigma, \tau}{\zeta} &= \Kc{\sigma}{\zeta} + \Kc{\tau}{\sigma, \Kc{\sigma}{\zeta}, \zeta} \pm c\\
 &= \Kc{\sigma}{\zeta} + \Kc{\tau}{\sigma, \zeta} \pm [O(\log \operatorname{len}(\sigma)) + c].
 \end{aligned}
 $$

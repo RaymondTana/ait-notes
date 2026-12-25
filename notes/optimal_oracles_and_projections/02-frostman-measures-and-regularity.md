@@ -1,14 +1,14 @@
 ---
 title: "Frostman Measures and Null Sets"
 label: section:Frostman_Measures_and_Regularity
-description: "Frostman measures, the mass distribution principle, and Frostman's lemma; how classical projection theorems use them; and four dimensions (capacitary, Frostman, optimality, Hausdorff) whose agreements separate analytic sets, measure-regular sets, and sets with optimal oracles."
+description: "Frostman measures, the mass distribution principle, and Frostman's lemma; how classical projection theorems use them; and new fractal dimensions (capacitary, Frostman, optimality) whose agreements separate analytic sets, measure regular sets, and sets with optimal oracles."
 ---
 
-The {term}`Marstrand-Mattila Projection Theorem` (Theorem [%s](#theorem:marstrand_projection_original)) and its various refinements have historically been stated for Borel or analytic sets {cite:p}`Mat17; FFJ14`. Without some sort of hypothesis on the set, Stull already showed that the Axiom of Choice and the Continuum Hypothesis together could build a counterexample (see Theorem 23 of {cite:t}`Stu21`). 
+The {term}`Marstrand-Mattila Projection Theorem` (Theorem [%s](#theorem:marstrand_projection_original)) and its various refinements have historically been stated for Borel or {term}`analytic sets <Analytic set>` {cite:p}`Mat17; FFJ14`. Without some sort of hypothesis on the set, Stull already showed that the Axiom of Choice and the Continuum Hypothesis together could build a counterexample (see Theorem 23 of {cite:t}`Stu21`). 
 
 But we also know that analyticity is too strong (at least, in the plane). The same conclusion holds for all {term}`weakly regular` sets {cite:p}`LS17`, and even more generally for every set with {term}`optimal Hausdorff oracles <Optimal Hausdorff oracle>` (Theorem [%s](#theorem:Marstrand_optimal_oracles)). How do these algorithmic hypotheses compare to the classical measure-theoretic conditions and conclusions of Marstrand–Mattila?
 
-The classical proofs of Marstrand-Mattila employ special measures which, in some sense, spread their mass relatively evenly. Given the discussion in Section [%s](#section:Measures_and_Hausdorff_Dimension), it won't be too surprising that such a condition will connect back to measure-regularity (see Definition [%s](#definition:measure_regular)). We will introduce two ways in which these so-called *Frostman measures* can interact with a set $X$: the measure might *be entirely supported on* $X$; or, more weakly, it might dedicate at least some non-zero mass to $X$. Even weaker: an {term}`oracle <Oracle>` which computes the measure may be hard to improve upon at many points of $X$. On this page, we'll show how each scenario defines a fractal dimension, forming a chain:
+The classical proofs of Marstrand-Mattila employ special measures which, in some sense, spread their mass relatively evenly. Given the discussion in Section [%s](#section:Measures_and_Hausdorff_Dimension), it won't be too surprising that such a condition will connect back to {term}`measure regularity <Measure regular>` (see Definition [%s](#definition:measure_regular)). We will introduce two ways in which these so-called *{term}`Frostman measures <Frostman measure>`* can interact with a set $X$: the measure might *be entirely supported on* $X$; or, more weakly, it might dedicate at least some non-zero mass to $X$. Even weaker: an {term}`oracle <Oracle>` which computes the measure may be hard to improve upon at many points of $X$. On this page, we'll show how each scenario defines a fractal dimension, forming a chain:
 
 $$
 \begin{aligned}
@@ -20,7 +20,7 @@ Each inequality can be strict.
 
 ## Conventions
 
-On this page, $\mu$ will always denote a finite Borel measure on $\mathbb{R}^m$, and $\mu^*$ its associated {term}`Method I outer measure` from Section [%s](#section:Measures_and_Hausdorff_Dimension), given by
+On this page, $\mu$ will always denote a {term}`finite Borel measure` on $\mathbb{R}^m$, and $\mu^*$ its associated {term}`Method I outer measure` from Section [%s](#section:Measures_and_Hausdorff_Dimension), given by
 $$
 \begin{aligned}
 \mu^*(X) = \inf \set{\mu(B)}{\text{$B \supseteq X$ is Borel}}.
@@ -35,7 +35,7 @@ $$
 (\mu \llcorner B)(E) = \mu(B \cap E) \geq \mu^*(X \cap B).
 $$
 
-If $K$ is a closed set which is $\mu$-{term}`conull <Conull set>` (i.e., $\mu(\mathbb{R}^m \setminus K) = 0$), we say $\mu$ is **supported** in $K$.
+If $K$ is a closed set which is [$\mu$-conull](<#term-Conull set>) (i.e., $\mu(\mathbb{R}^m \setminus K) = 0$), we say $\mu$ is **supported** in $K$.
 
 Where it makes sense, we prefer to show *classical* geometric measure-theoretic proofs in this section. Effective versions of these results will follow in later sections.
 
@@ -102,8 +102,8 @@ Energy and the Frostman condition are interchangeable up to an arbitrarily small
 :label: observation:energy_vs_frostman
 Let $s \geq 0$ and let $\mu$ be a finite Borel measure on $\mathbb{R}^m$.
 
-1. If $\mu$ is $s$-Frostman and $0 \leq s_- < s$, then $I_{s_-}(\mu) < +\infty$.
-2. If $I_s(\mu) < +\infty$, then for every $C > 0$, the restriction of $\mu$ to 
+1. If $\mu$ is [$s$-Frostman](<#term-Frostman measure>) and $0 \leq s_- < s$, then $I_{s_-}(\mu) < +\infty$.
+2. If $I_s(\mu) < +\infty$, then for every $C > 0$, the {term}`restriction` of $\mu$ to 
     $$
     F_C := \set{x \in \mathbb{R}^m}{\int \norm{x - y}^{-s} \, d\mu(y) \leq C}
     $$ 
@@ -136,10 +136,10 @@ That the Frostman exponent $s$ bounds {term}`Hausdorff dimension` from below is 
 
 :::{prf:lemma} Mass Distribution Principle; Cf. Theorem 9 of {cite:t}`Rei08`
 :label: lemma:mass_distribution_principle
-Let $s > 0$, let $\mu$ be a finite Borel measure on $\mathbb{R}^m$, and suppose $X \subseteq \mathbb{R}^m$ is visible to $\mu$. If either
+Let $s > 0$, let $\mu$ be a finite Borel measure on $\mathbb{R}^m$, and suppose $X \subseteq \mathbb{R}^m$ is {term}`visible` to $\mu$. If either
 
-1. $\mu$ is $s$-Frostman, or
-2. $\mu$ has finite $s$-energy,
+1. $\mu$ is [$s$-Frostman](<#term-Frostman measure>), or
+2. $\mu$ has finite [$s$-energy](#term-energy),
 
 then $\mathcal{H}^s(X) > 0$. In particular, $\dim_{\operatorname{H}} X \geq s$.
 :::
@@ -147,7 +147,7 @@ then $\mathcal{H}^s(X) > 0$. In particular, $\dim_{\operatorname{H}} X \geq s$.
 :::{dropdown} Proof
 1. **Assuming $\mu$ is $s$-Frostman**:
 
-    Take an arbitrary cover of $X$ by sets $X_n$ of diameters $d_n$. Any non-empty $X_n$ with $d_n = 0$ is a singleton, which is $\mu$-{term}`null <Null set>` since $s > 0$. Each of the other $X_n$ lies in an open ball $B_n$ of radius $2 d_n$ centered at one of its points, so $\mu(B_n) \leq^* (2 d_n)^s$. The union of these balls and singletons is a Borel set containing $X$. So, by the definition of $\mu^*$ and the {term}`subadditivity <Subadditivity>` of $\mu$:
+    Take an arbitrary cover of $X$ by sets $X_n$ of diameters $d_n$. Any non-empty $X_n$ with $d_n = 0$ is a singleton, which is [$\mu$-null](<#term-Null set>) since $s > 0$. Each of the other $X_n$ lies in an open ball $B_n$ of radius $2 d_n$ centered at one of its points, so $\mu(B_n) \leq^* (2 d_n)^s$. The union of these balls and singletons is a Borel set containing $X$. So, by the definition of $\mu^*$ and the {term}`subadditivity <Subadditivity>` of $\mu$:
     $$
     \begin{aligned}
     0 < \mu^*(X) \leq \sum_n \mu(B_n) \leq^* 2^s \cdot \sum_n d_n^s.
@@ -168,17 +168,17 @@ By Corollary [%s](#corollary:effective_vs_dyadic_local_dimension), if $\mu$ is $
 
 ## Frostman's Lemma
 
-The mass distribution principle turns a measure into a lower bound on dimension. Frostman's lemma embodies the converse.
+The {term}`mass distribution principle` turns a measure into a lower bound on dimension. {term}`Frostman's lemma` embodies the converse.
 
 :::{prf:theorem} Frostman's Lemma; Cf. Theorem 2.1 of {cite:t}`Mat17` and Theorem 18 of {cite:t}`Rei08`
 :label: theorem:Frostman_lemma
 Let $K \subseteq \mathbb{R}^m$ be compact and $s > 0$. 
 
-If $\mathcal{H}^s(K) > 0$, then there is a non-zero $s$-Frostman measure $\mu$ supported in $K$.
+If $\mathcal{H}^s(K) > 0$, then there is a non-zero [$s$-Frostman measure](<#term-Frostman measure>) $\mu$ {term}`supported` in $K$.
 :::
 
 :::{dropdown} Proof sketch
-The classical proof (Cf. Theorem 2.1 of {cite:t}`Mat17`) constructs $\mu$ as a weak-$*$ limit of measures $\mu_r$ supported in $K$ (after rescaling $K \subseteq (0, 1)^m$). At depth $r$, start by placing a point mass of weight $2^{-sr}$ inside each dyadic cube $Q \in \mathcal{Q}^m_r$ meeting $K$, then work upward from depth $r - 1$ to $0$, scaling down the mass inside any cube $Q \in \mathcal{Q}^m_n$ whenever it exceeds $2^{-sn}$. Every point of $K$ remains in a maximal cube of exact mass $2^{-sn}$, so the total mass $\mu_r(K)$ stays uniformly bounded away from $0$ by a constant multiple of the Method I outer measure $\mathcal{H}^{\rho_s}_{\operatorname{I}}(K) > 0$. By weak-$*$ compactness on $K$, a subsequential limit $\mu$ is non-zero, supported in $K$, and inherits the $s$-Frostman bound on balls from the dyadic bound $\mu_r(Q) \leq 2^{-sn}$.
+The classical proof (Cf. Theorem 2.1 of {cite:t}`Mat17`) constructs $\mu$ as a weak-$*$ limit of measures $\mu_r$ supported in $K$ (after rescaling $K \subseteq (0, 1)^m$). At depth $r$, start by placing a point mass of weight $2^{-sr}$ inside each {term}`dyadic cube` $Q \in \mathcal{Q}^m_r$ meeting $K$, then work upward from depth $r - 1$ to $0$, scaling down the mass inside any cube $Q \in \mathcal{Q}^m_n$ whenever it exceeds $2^{-sn}$. Every point of $K$ remains in a maximal cube of exact mass $2^{-sn}$, so the total mass $\mu_r(K)$ stays uniformly bounded away from $0$ by a constant multiple of the Method I outer measure $\mathcal{H}^{\rho_s}_{\operatorname{I}}(K) > 0$. By weak-$*$ compactness on $K$, a subsequential limit $\mu$ is non-zero, supported in $K$, and inherits the $s$-Frostman bound on balls from the dyadic bound $\mu_r(Q) \leq 2^{-sn}$.
 :::
 
 ## Capacitary Dimension
@@ -195,10 +195,10 @@ $$
 \end{aligned}
 $$
 
-Call $X$ **capacitary-regular** if $\dim_{\operatorname{cap}} X = \dim_{\operatorname{H}} X$.
+Call $X$ **capacitary regular** if $\dim_{\operatorname{cap}} X = \dim_{\operatorname{H}} X$.
 :::
 
-Recall from Proposition [%s](#proposition:hausdorff_g_delta_hull) that we can always enlarge $X$ to a $G_\delta$ set of the same Hausdorff dimension. Similarly, Proposition [%s](#proposition:packing_borel_hull) says we can always enlarge $X$ to an $F_{\sigma \delta}$ set of the same packing dimension. We ask: how much dimension can we retain if we insist on finding a Borel *subset* of $X$?
+Recall from Proposition [%s](#proposition:hausdorff_g_delta_hull) that we can always enlarge $X$ to a $G_\delta$ set of the same Hausdorff dimension. Similarly, Proposition [%s](#proposition:packing_borel_hull) says we can always enlarge $X$ to an $F_{\sigma \delta}$ set of the same {term}`packing dimension`. We ask: how much dimension can we retain if we insist on finding a Borel *subset* of $X$?
 
 :::{prf:observation}
 :label: observation_capacitary_dimension_from_F_sigma_subsets
@@ -223,13 +223,13 @@ To prove the first claim regarding Hausdorff dimension, recall that every $F_\si
 The second claim regarding packing dimension follows by the same argument.
 :::
 
-In fact, we could equivalently replace $F_\sigma$ by Borel in the maxima over $F \subseteq X$ above. Indeed, every Borel subset of $X$ is analytic, so by Proposition [%s](#theorem:Sigma_0_2_subsets_dimension) it contains an $F_\sigma$ subset preservingn both fractal dimensions.
+In fact, we could equivalently replace $F_\sigma$ by Borel in the maxima over $F \subseteq X$ above. Indeed, every Borel subset of $X$ is {term}`analytic <Analytic set>`, so by Theorem [%s](#theorem:Sigma_0_2_subsets_dimension) it contains an $F_\sigma$ subset preserving both fractal dimensions.
 
 We take the label *capacitary* from the literature (Cf. Definition 12 of {cite:t}`Rei08`), where this dimension is instead defined through capacities, or measures of the size of a set through the best-distributed measure it can carry.
 
 :::{prf:definition} Cf. Definition 11 of {cite:t}`Rei08`
 :label: definition:s_capacity
-Let $s \geq 0$ and $X \subseteq \mathbb{R}^m$. The **$s$-capacity** of $X$ is
+Let $s \geq 0$ and $X \subseteq \mathbb{R}^m$. The **[$s$-capacity](#term-capacity)** of $X$ is
 
 $$
 \begin{aligned}
@@ -259,9 +259,9 @@ $$
 ($\geq$): If $C_s(X) > 0$ for some $s > 0$, then by Definition [%s](#definition:s_capacity) we may fix a probability measure $\mu$ supported in some compact $K \subseteq X$ with $I_s(\mu) < +\infty$. Since $K$ is visible to $\mu$, the second part of the mass distribution principle [%s](#lemma:mass_distribution_principle) gives $\dim_{\operatorname{H}} K \geq s$. By Definition [%s](#definition:capacitary_dimension), $\dim_{\operatorname{cap}} X \geq s$.
 :::
 
-Under the Axiom of Determinacy, every set is capacitary-regular. Indeed, for every $0 < s < \dim_{\operatorname{H}} X$, there is a compact $K \subseteq X$ with $\dim_{\operatorname{H}} K \geq s$ by Corollary 1 of {cite:t}`CFJ20`.
+Under the Axiom of Determinacy, every set is {term}`capacitary regular`. Indeed, for every $0 < s < \dim_{\operatorname{H}} X$, there is a compact $K \subseteq X$ with $\dim_{\operatorname{H}} K \geq s$ by Corollary 1 of {cite:t}`CFJ20`.
 
-In contrast, under the Axiom of Choice, some sets can be highly capacitary-irregular. The [Bernstein set](https://en.wikipedia.org/wiki/Bernstein_set) counterexample discussed in Section [%s](#section:Measures_and_Hausdorff_Dimension) exemplifies this: any Bernstein set $X \subset [0,1]$ has full outer Lebesgue measure, so $\dim_{\operatorname{H}} X = 1$. Yet each of its compact subsets is countable, so $\dim_{\operatorname{cap}} X = 0$. The complement $[0,1] \setminus X$ is also a Bernstein set, so capacitary dimension is not even finitely stable: $[0,1]$ is the union of two sets of capacitary dimension $0$.
+In contrast, under the Axiom of Choice, some sets can be highly capacitary irregular. The [Bernstein set](https://en.wikipedia.org/wiki/Bernstein_set) counterexample discussed in Section [%s](#section:Measures_and_Hausdorff_Dimension) exemplifies this: any Bernstein set $X \subset [0,1]$ has full outer Lebesgue measure, so $\dim_{\operatorname{H}} X = 1$. Yet each of its compact subsets is countable, so $\dim_{\operatorname{cap}} X = 0$. The complement $[0,1] \setminus X$ is also a Bernstein set, so {term}`capacitary dimension` is not even finitely stable: $[0,1]$ is the union of two sets of capacitary dimension $0$.
 
 ## Frostman Dimension
 
@@ -277,7 +277,7 @@ $$
 \end{aligned}
 $$
 
-Call $X$ **Frostman-regular** if $\dim_{\operatorname{Frost}} X = \dim_{\operatorname{H}} X$.
+Call $X$ **Frostman regular** if $\dim_{\operatorname{Frost}} X = \dim_{\operatorname{H}} X$.
 :::
 
 Immediately, we can situate this fractal dimension amongst the others:
@@ -303,16 +303,16 @@ Hence, $X$ is visible to $\mu$.
 The right inequality is just the mass distribution principle [%s](#lemma:mass_distribution_principle).
 :::
 
-Once again, combining Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) and Frostman's lemma [%s](#theorem:Frostman_lemma) implies every analytic set is Frostman-regular. Since Hausdorff dimension may not exceed the ambient dimension in Euclidean space, so too will every set with positive outer Lebesgue measure be Frostman-regular: with $\dim_{\operatorname{Frost}} X = \dim_{\operatorname{H}} X = m$. 
+Once again, combining Theorem [%s](#theorem:compact_non_null_compact_s_set_subset) and Frostman's lemma [%s](#theorem:Frostman_lemma) implies every analytic set is {term}`Frostman regular`. Since Hausdorff dimension may not exceed the ambient dimension in Euclidean space, so too will every set with positive outer Lebesgue measure be Frostman regular: with $\dim_{\operatorname{Frost}} X = \dim_{\operatorname{H}} X = m$. 
 
 In particular, a Bernstein set $X \subset [0,1]$ has
 $$
 \dim_{\operatorname{cap}} X = 0 < 1 = \dim_{\operatorname{Frost}} X.
 $$
 
-Moreover, unlike capacitary dimension, Frostman dimension is countably stable. Indeed, $\mu^*$ is an outer measure, so $\mu^*\p{\bigcup_n X_n} \leq \sum_n \mu^*(X_n)$. If the union is visible to an $s$-Frostman measure, then so is some $X_n$, so $\dim_{\operatorname{Frost}} \bigcup_n X_n = \sup_n \dim_{\operatorname{Frost}} X_n$.
+Moreover, unlike capacitary dimension, {term}`Frostman dimension` is countably stable. Indeed, $\mu^*$ is an outer measure, so $\mu^*\p{\bigcup_n X_n} \leq \sum_n \mu^*(X_n)$. If the union is visible to an $s$-Frostman measure, then so is some $X_n$, so $\dim_{\operatorname{Frost}} \bigcup_n X_n = \sup_n \dim_{\operatorname{Frost}} X_n$.
 
-Recall from Section [%s](#section:Measures_and_Hausdorff_Dimension) that for a metric outer measure $\mu$ with $\mu(X) > 0$,
+Recall from Section [%s](#section:Measures_and_Hausdorff_Dimension) that for a {term}`metric outer measure` $\mu$ with $\mu(X) > 0$,
 
 $$
 \begin{aligned}
@@ -320,7 +320,7 @@ $$
 \end{aligned}
 $$ 
 
-where $\mu \llcorner X$ denotes the restriction of $\mu$ to $X$ sending $E \mapsto \mu(X \cap E)$. Both Frostman dimension and this one ask the same thing of a measure: after discarding its {term}`null sets <Null set>`, how much of the dimension of $X$ is left? Frostman dimension asks this of Frostman measures on $X$ only, while $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X)$ asks it of any metric outer measure on $X$. In fact, their answers agree: Frostman-regularity is exactly {term}`Hausdorff measure-regularity <Hausdorff measure-regular>` from Definition [%s](#definition:measure_regular).
+where $\mu \llcorner X$ denotes the restriction of $\mu$ to $X$ sending $E \mapsto \mu(X \cap E)$. Both Frostman dimension and this one ask the same thing of a measure: after discarding its {term}`null sets <Null set>`, how much of the dimension of $X$ is left? Frostman dimension asks this of Frostman measures on $X$ only, while $\overline{\dim}_{\operatorname{H}}(\mu \llcorner X)$ asks it of any metric outer measure on $X$. In fact, their answers agree: Frostman regularity is exactly {term}`Hausdorff measure regularity <Hausdorff measure regular>` from Definition [%s](#definition:measure_regular).
 
 :::{prf:theorem}
 :label: theorem:frostman_regular_iff_measure_regular
@@ -334,7 +334,7 @@ $$
 
 where the maximum is taken over all metric outer measures $\mu$ on $\mathbb{R}^m$.
 
-In particular, $X$ is Frostman-regular if and only if $X$ is Hausdorff measure-regular.
+In particular, $X$ is {term}`Frostman regular` if and only if $X$ is {term}`Hausdorff measure regular`.
 :::
 
 :::{dropdown} Proof
@@ -375,7 +375,7 @@ $$
 so $X$ is visible to $\mu \llcorner (X \cap F_n)$.
 :::
 
-This gives another classical explanation of Stull's original measure criterion (Corollary [%s](#corollary:Stull_measure_conditions)) but via Frostman measures: these types of measure-regularity hypotheses apply exactly when $X$ is visible to Frostman measures of every exponent below $\dim_{\operatorname{H}} X$.
+This gives another classical explanation of Stull's original measure criterion (Corollary [%s](#corollary:Stull_measure_conditions)) but via Frostman measures: these types of measure regularity hypotheses apply exactly when $X$ is visible to Frostman measures of every exponent below $\dim_{\operatorname{H}} X$.
 
 ## Frostman Measures and Projections
 
@@ -440,9 +440,9 @@ so the second part of Lemma [%s](#lemma:mass_distribution_principle), applied to
 Doing this for a sequence $0 < s_n \nearrow \min\seq{\dim_{\operatorname{Frost}} X, 1}$ and intersecting the resulting full-measure sets of $\theta \in [0, \pi]$ gives a full-measure set of directions on which $\dim_{\operatorname{H}}(p_\theta X) \geq \min\seq{\dim_{\operatorname{Frost}} X, 1}$.
 :::
 
-Since $p_\theta$ is {term}`Lipschitz <Lipschitz continuous>` and maps into $\mathbb{R}$, we always have $\dim_{\operatorname{H}}(p_\theta X) \leq \min\seq{\dim_{\operatorname{H}} X, 1}$. So for Frostman-regular sets, and in particular for analytic sets, this recovers the planar case of Theorem [%s](#theorem:marstrand_projection_original).
+Since $p_\theta$ is {term}`Lipschitz <Lipschitz continuous>` and maps into $\mathbb{R}$, we always have $\dim_{\operatorname{H}}(p_\theta X) \leq \min\seq{\dim_{\operatorname{H}} X, 1}$. So for Frostman regular sets, and in particular for analytic sets, this recovers the planar case of Theorem [%s](#theorem:marstrand_projection_original).
 
-For Frostman-regular sets (a.k.a., Hausdorff measure-regular sets by Theorem [%s](#theorem:frostman_regular_iff_measure_regular)), we already had this conclusion: they must have optimal Hausdorff oracles by the second part of Theorem [%s](#theorem:optimal_oracles_sufficient), and Theorem [%s](#theorem:Marstrand_optimal_oracles) applies. But the above proof is purely classical.
+For Frostman regular sets (a.k.a., Hausdorff measure regular sets by Theorem [%s](#theorem:frostman_regular_iff_measure_regular)), we already had this conclusion: they must have optimal Hausdorff oracles by the second part of Theorem [%s](#theorem:optimal_oracles_sufficient), and Theorem [%s](#theorem:Marstrand_optimal_oracles) applies. But the above proof is purely classical.
 
 ### The Fourier Transform and the Measure of Projections
 
@@ -493,7 +493,7 @@ contradicting $\mu_\theta \ll \lambda$.
 
 ## Optimality Dimensions
 
-Each of the above results has asked that $X$ be visible to some Frostman measure. Having optimal oracles asks for even less. Recall the {term}`improvement sets <Improvement set>` $N_X(A, B, \varepsilon)$ from Definition [%s](#definition:improvement_set).
+Each of the above results has asked that $X$ be visible to some {term}`Frostman measure`. Having {term}`optimal oracles <Optimal oracle>` asks for even less. Recall the {term}`improvement sets <Improvement set>` $N_X(A, B, \varepsilon)$ from Definition [%s](#definition:improvement_set).
 
 :::{prf:definition}
 :label: definition:optimality_dimension
@@ -507,19 +507,19 @@ $$
 $$
 where $A$ and $B$ range over all oracles.
 
-Call $X$ **Hausdorff optimality-regular** if $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$, and **packing optimality-regular** if $\operatorname{Dim}_{\operatorname{opt}} X = \dim_{\operatorname{P}} X$.
+Call $X$ **Hausdorff optimality regular** if $\dim_{\operatorname{opt}} X = \dim_{\operatorname{H}} X$, and **packing optimality regular** if $\operatorname{Dim}_{\operatorname{opt}} X = \dim_{\operatorname{P}} X$.
 :::
 
-Intuitively, optimality dimension measures how much of the dimension of $X$ a single oracle $A$ can protect against every additional oracle $B$. Of course, this is at most all of $X$ itself. In fact, we can place each optimality dimension in a total order amongst the rest, and achieve the supremum in the definition.
+Intuitively, {term}`optimality dimension` measures how much of the dimension of $X$ a single oracle $A$ can protect against every additional oracle $B$. Of course, this is at most all of $X$ itself. In fact, we can place each optimality dimension in two chains amongst the rest, and achieve the supremum in the definition.
 
 :::{prf:proposition}
 :label: proposition:optimality_dimension_properties
 Let $X \subseteq \mathbb{R}^m$ be nonempty.
 
-1. A single oracle $A$ attains both $\dim_{\operatorname{opt}} X$ and $\operatorname{Dim}_{\operatorname{opt}} X$.
+1. A single {term}`oracle` $A$ attains both $\dim_{\operatorname{opt}} X$ and $\operatorname{Dim}_{\operatorname{opt}} X$.
 2. $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$ and $\operatorname{Dim}_{\operatorname{opt}} X \leq \dim_{\operatorname{P}} X$.
 3. $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X \leq \operatorname{Dim}_{\operatorname{opt}} X$.
-4. $X$ is Hausdorff {term}`optimality-regular` if and only if $X$ has optimal Hausdorff oracles. Similarly, $X$ is packing optimality-regular if and only if it has optimal packing oracles.
+4. $X$ is {term}`Hausdorff optimality regular <Optimality regular>` if and only if $X$ has {term}`optimal Hausdorff oracles <Optimal Hausdorff oracle>`. Similarly, $X$ is {term}`packing optimality regular <Optimality regular>` if and only if it has {term}`optimal packing oracles <Optimal packing oracle>`.
 :::
 
 :::{dropdown} Proof
@@ -537,12 +537,40 @@ Let $X \subseteq \mathbb{R}^m$ be nonempty.
 
     For positive dimensions, attainment makes the equality equivalent to having an oracle that leaves a full-dimensional remainder after every improvement set is deleted. 
     
-    By the second part of Proposition [%s](#proposition:witness_condition_is_free), this says exactly that $A$ is {term}`fit <Fit oracle>` for $X$, which the first part of Proposition [%s](#proposition:witness_condition_is_free) identifes with $X$ having the corresponding optimal oracles.
+    By the second part of Proposition [%s](#proposition:witness_condition_is_free), this says exactly that $A$ is {term}`fit <Fit oracle>` for $X$, which the first part of Proposition [%s](#proposition:witness_condition_is_free) identifies with $X$ having the corresponding optimal oracles.
 :::
 
 In algorithmic terms, for an $s$-Frostman measure $\mu$, an oracle which {term}`lower-semicomputes <Lower-semicomputable>` $\mu$ on $\mathcal{Q}^m$ cannot be improved at $\mu$-almost every point (see Lemmas [%s](#lemma:coding_bound_from_measure) and [%s](#lemma:measure_bound_almost_everywhere)), and removing the $\mu$-null set from $X$ on which the oracle can be improved still leaves a set of dimension at least $s$.
 
-To clarify: having optimal Hausdorff oracles is not simply Hausdorff measure-regularity in disguise. The inequality $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$ can be maximally strict.
+:::{prf:proposition}
+:label: proposition:compact_versus_upper_dimensions_versus_optimality_dimension
+Let $X \subseteq \mathbb{R}^m$ be nonempty. Then
+$$
+\begin{aligned}
+\sup_{\substack{K \subseteq X \\ K \text{ compact}}} \dim_{\operatorname{H}} K &\leq \max_\mu \overline{\dim}_{\operatorname{H}}(\mu \llcorner X) \leq \dim_{\operatorname{opt}} X,\\
+\sup_{\substack{K \subseteq X \\ K \text{ compact}}} \dim_{\operatorname{P}} K &\leq \max_\mu \overline{\dim}_{\operatorname{P}}(\mu \llcorner X) \leq \operatorname{Dim}_{\operatorname{opt}} X,
+\end{aligned}
+$$
+where $\mu$ ranges over metric outer measures assigning $0 < \mu(X) < + \infty$.
+:::
+Note that the middle term for the Hausdorff variant is Frostman dimension, by Theorem [%s](#theorem:frostman_regular_iff_measure_regular).
+
+:::{dropdown} Proof
+For each dimension, the first inequality follows from the fact that each nonempty compact $K \subseteq X$ is both Hausdorff and packing measure regular (by Proposition [%s](#proposition:analytic_measure_regular)). Restricting a metric outer measure witnessing the corresponding measure regularity for $K$ to just $K$ itself, we see that a deletion of a {term}`null set` from $X$ leaves a subset of $K$ of full dimension. 
+
+For the second inequality, let $(\mu_n)_n$ represent an interleaving of two sequences of metric outer measures approaching the Hausdorff and packing middle suprema in the claim. Put
+$$
+\overline{\mu} := \sum_n 2^{-n - 1} \frac{\mu_n \llcorner X}{\mu_n(X)}.
+$$
+We have that $\overline{\mu}(X) = 1$ by normalization. And any $\overline{\mu}$-null subset of $X$ must be null for each $\mu_n$. So, both
+$$
+\overline{\dim}_{\operatorname{H}}(\overline{\mu} \llcorner X) \geq \sup_\mu \overline{\dim}_{\operatorname{H}}(\mu \llcorner X) \quad \text{and} \quad \overline{\dim}_{\operatorname{P}}(\overline{\mu} \llcorner X) \geq \sup_\mu \overline{\dim}_{\operatorname{P}}(\mu \llcorner X).
+$$
+
+Finally, Lemma [%s](#lemma:improvement_set_null) gives an oracle whose improvement sets are all $\overline{\mu}$-null. The second inequality thus comes out from restricting the deletions of null sets to just these improvement sets.
+:::
+
+To clarify: having optimal Hausdorff oracles is not simply Hausdorff measure regularity in disguise. The inequality $\dim_{\operatorname{Frost}} X \leq \dim_{\operatorname{opt}} X$ can be maximally strict.
 
 :::{prf:proposition} Cf. Theorem 7.6 of {cite:t}`Zin12`
 :label: proposition:universally_null_example
@@ -554,15 +582,15 @@ $$
 \end{aligned}
 $$
 
-In particular, $X$ has both optimal Hausdorff and packing oracles, yet is neither Hausdorff nor packing measure-regular.
+In particular, $X$ has both {term}`optimal Hausdorff <Optimal Hausdorff oracle>` and {term}`packing oracles <Optimal packing oracle>`, yet is neither {term}`Hausdorff <Hausdorff measure regular>` nor {term}`packing measure regular`.
 :::
 
 :::{dropdown} Proof
-Call a set $X \subseteq \mathbb{R}^m$ **universally null** if $\mu^*(X) = 0$ for every atomless finite Borel measure $\mu$ on $\mathbb{R}^m$. Under the Axiom of Choice (in ZFC), Theorem 7.6 of {cite:t}`Zin12` shows that every analytic set in $\mathbb{R}^m$ contains a universally null subset of the same Hausdorff dimension; in particular, there is a universally null $X \subseteq \mathbb{R}^m$ with $\dim_{\operatorname{H}} X = m$.
+Call a set $X \subseteq \mathbb{R}^m$ **universally null** if $\mu^*(X) = 0$ for every atomless finite Borel measure $\mu$ on $\mathbb{R}^m$. Under the Axiom of Choice (in ZFC), Theorem 7.6 of {cite:t}`Zin12` shows that every analytic set in $\mathbb{R}^m$ contains a {term}`universally null` subset of the same Hausdorff dimension; in particular, there is a universally null $X \subseteq \mathbb{R}^m$ with $\dim_{\operatorname{H}} X = m$.
 
-Any $s$-Frostman measure with $s > 0$ has no atoms, so it assigns $X$ zero outer measure. Hence $\dim_{\operatorname{Frost}} X = 0$. So, $X$ is not Frostman-regular. By Theorem [%s](#theorem:frostman_regular_iff_measure_regular), this is the same as saying $X$ is not Hausdorff measure-regular.
+Any $s$-Frostman measure with $s > 0$ has no atoms, so it assigns $X$ zero outer measure. Hence $\dim_{\operatorname{Frost}} X = 0$. So, $X$ is not Frostman regular. By Theorem [%s](#theorem:frostman_regular_iff_measure_regular), this is the same as saying $X$ is not Hausdorff measure regular.
 
-Nor is $X$ packing measure-regular. Take some metric outer measure $\nu$ assigning $0 < \nu(X) < +\infty$, and let $\tau$ denote the restriction of $\nu \llcorner X$ to just Borel sets. This $\tau$ is a finite Borel measure on $\mathbb{R}^m$ whose point masses lie in a countable set $S$. The restriction of $\tau$ to $\mathbb{R}^m \setminus$ is thus atomless, so universal nullity gives $\nu(X \setminus S) \leq \tau^*(X \setminus S) = 0$. Deleting $X \setminus S$ thus leaves a countable set. So, both upper dimensions of $\nu \llcorner X$ are zero.
+Nor is $X$ packing measure regular. Take some metric outer measure $\nu$ assigning $0 < \nu(X) < +\infty$, and let $\tau$ denote the restriction of $\nu \llcorner X$ to just Borel sets. This $\tau$ is a finite Borel measure on $\mathbb{R}^m$ whose point masses lie in a countable set $S$. The restriction of $\tau$ to $\mathbb{R}^m \setminus S$ is thus atomless, so universal nullity gives $\nu(X \setminus S) \leq \tau^*(X \setminus S) = 0$. Deleting $X \setminus S$ thus leaves a countable set. So, both {term}`upper dimensions <Dimensions of a measure>` of $\nu \llcorner X$ are zero.
 
 On the other hand, $m = \dim_{\operatorname{H}} X \leq \dim_{\operatorname{P}} X \leq m$, so $X$ is {term}`weakly regular` and thus has optimal oracles of both kinds by the fifth part of Theorem [%s](#theorem:optimal_oracles_sufficient). Finally, Proposition [%s](#proposition:optimality_dimension_properties), 
 
@@ -571,11 +599,11 @@ $$
 $$
 :::
 
-In particulr, weak regularity supplies optimal oracles even for sets which lose all their dimension under the deletion of $\mu$-null sets (constituting another proof of Theorem [%s](#theorem:frostman_regular_iff_measure_regular)). We've shown a genuinely different route not explained by the regularities-via-Frostman measures described here.
+In particular, weak regularity supplies optimal oracles even for sets which lose all their dimension under the deletion of $\mu$-null sets (constituting another proof of Theorem [%s](#theorem:frostman_regular_iff_measure_regular)). We've shown a genuinely different route not explained by the regularities-via-Frostman measures described here.
 
 The remaining inequality $\dim_{\operatorname{opt}} X \leq \dim_{\operatorname{H}} X$ is strict for the sets of Theorem [%s](#theorem:optimal_oracles_AC_CH), assuming the Axiom of Choice and the Continuum Hypothesis.
 
-Optimality dimension is exactly the quantity which Stull's algorithmic proof of the planar Marstrand-Mattila Projection Theorem uses.
+{term}`Hausdorff optimality dimension <Optimality dimension>` is exactly the quantity which Stull's algorithmic proof of the planar Marstrand-Mattila Projection Theorem uses.
 
 :::{prf:theorem} Cf. Theorem 22 of {cite:t}`Stu21`
 :label: theorem:Marstrand_optimality_dimension
@@ -636,9 +664,9 @@ $$
 
 We've also shown how:
 
-- Analytic sets are {term}`capacitary-regular`.
-- {term}`Frostman-regularity <Frostman-regular>` matches {term}`Hausdorff measure-regularity <Hausdorff measure-regular>`. 
-- Frostman-regularity drives classical proofs of both halves of the planar Marstrand–Mattila theorem (Theorems [%s](#theorem:projections_frostman_regular) and [%s](#theorem:projections_measure_part)). 
+- Analytic sets are {term}`capacitary regular`.
+- {term}`Frostman regularity <Frostman regular>` matches {term}`Hausdorff measure regularity <Hausdorff measure regular>`. 
+- Frostman regularity drives classical proofs of both halves of the planar Marstrand–Mattila theorem (Theorems [%s](#theorem:projections_frostman_regular) and [%s](#theorem:projections_measure_part)). 
 
 On this page, we have explored how fractal dimension via {term}`Frostman measures <Frostman measure>` compares to that via optimal oracles. Looking at Theorem [%s](#theorem:four_dimensions), the classical measure-theoretic picture offered on this page sits entirely on the left end of this chain of inequalities.
 
